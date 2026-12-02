@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../../lib/internal/Magento/Framework/ObjectManager/etc/config.xsd">
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="digimeatcuts_category_listing_data_source" xsi:type="string">Digital\Meatcuts\Model\ResourceModel\MeatcutsCategory\Grid\Collection</item>
+                <item name="digimeatcuts_cuts_listing_data_source" xsi:type="string">Digital\Meatcuts\Model\ResourceModel\MeatcutsCuts\Grid\Collection</item>
+                <item name="digimeatcuts_tips_listing_data_source" xsi:type="string">Digital\Meatcuts\Model\ResourceModel\MeatcutsCookingTips\Grid\Collection</item>
+                <item name="digimeatcuts_cutstype_listing_data_source" xsi:type="string">Digital\Meatcuts\Model\ResourceModel\MeatcutsCutstype\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+    <virtualType name="Digital\Meatcuts\Model\ResourceModel\MeatcutsCategory\Grid\Collection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">digital_meatcuts_category</argument>
+            <argument name="resourceModel" xsi:type="string">Digital\Meatcuts\Model\ResourceModel\MeatcutsCategory</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Digital\Meatcuts\Model\ResourceModel\MeatcutsCuts\Grid\Collection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">digital_meatcuts_cuts</argument>
+            <argument name="resourceModel" xsi:type="string">Digital\Meatcuts\Model\ResourceModel\MeatcutsCuts</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Digital\Meatcuts\Model\ResourceModel\MeatcutsCookingTips\Grid\Collection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">digital_meatcuts_cooking_tips</argument>
+            <argument name="resourceModel" xsi:type="string">Digital\Meatcuts\Model\ResourceModel\MeatcutsCookingTips</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Digital\Meatcuts\Model\ResourceModel\MeatcutsCutstype\Grid\Collection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">digital_meatcuts_cutstype</argument>
+            <argument name="resourceModel" xsi:type="string">Digital\Meatcuts\Model\ResourceModel\MeatcutsCutstype</argument>
+        </arguments>
+    </virtualType>
+</config>

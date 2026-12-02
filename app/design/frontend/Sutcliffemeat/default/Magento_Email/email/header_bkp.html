@@ -1,0 +1,39 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="initial-scale=1.0, width=device-width" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <style type="text/css">
+        {{var template_styles|raw}}
+        {{css file="css/email.css"}}
+    </style>
+    </head>
+    <body>
+{{inlinecss file="css/email-inline.css"}} 
+<!-- Begin wrapper table -->
+<table class="wrapper" width="100%">
+    <tr>
+        <td class="wrapper-inner" align="center">
+            <table class="main" align="center" style="border: 2px solid #10253f !important;">
+                <tr>
+                    <td class="header" bgcolor="#ffffff" align="center" style="border-bottom: 2px solid #10253f !important; text-align:center;">
+                        <a class="logo" href="{{store url=""}}">
+                            <img {{if logo_width}} width="{{var logo_width}}" {{else}} width="auto" {{/if}} {{if logo_height}} height="{{var logo_height}}" {{/if}} src="{{var logo_url}}" alt="{{var logo_alt}}" border="0" />
+                        </a>
+                    </td>
+                    <td valign="middle" bgcolor="#10253f" align="right" class="header-right-bg" style="border-bottom: 2px solid #10253f !important; text-align:right; padding: 15px;">
+                        <div class="header-right" style="float:right;">
+                            {{depend store_phone}}
+                            <p class="abn"><span style="display:inline; color:#fff; font-weight:bold;">ABN: 33 167 622 577</span></p>
+                            <p class="phone"><span style="display:inline; color:#ffffff; font-weight:bold;">Phone:</span> {{trans '<a style="color:#ffffff !important;" href="tel:%store_phone">%store_phone</a>' store_phone=$store_phone |raw}} </p>
+                            {{/depend}}
+                            {{depend store_email}}
+                            <p class="email" style="margin-bottom:0;"><span style="display:inline; color:#ffffff; font-weight:bold;">Email:</span> {{trans '<a style="color:#ffffff !important;" href="mailto:%store_email">%store_email</a>' store_email=$store_email |raw}} </p>
+                            {{/depend}}
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="main-content" style="padding:15px" colspan="2">
+                    <!-- Begin Content -->

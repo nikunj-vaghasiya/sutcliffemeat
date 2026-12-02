@@ -1,0 +1,26 @@
+<?php
+$isModuleEnabled = $block->getMeatcutsHelper()->isEnabled();
+$meatcutsHelper = $block->getMeatcutsHelper();
+if ($isModuleEnabled) {
+$meatcutsData = $block->getMeatcutsCollections();
+$categoryid = "";
+if ($block->getRequest()->getParam("categoryid")) {
+	$categoryid = $block->getRequest()->getParam("categoryid");
+}
+?>
+	<?php if ($meatcutsData->getSize() > 0) { ?>
+		<div class="meatcuts-tabs-main">
+			<ul class="meatcuts-tabs-links">
+				<?php foreach ($meatcutsData as $data) { ?>
+					<li class="">
+						<?php $categoryUrl = $block->getBaseUrl().$data->getUrl(); ?>
+						<a class="<?php echo ($data->getMeatcutId() == $categoryid) ? 'active' : ''; ?>" href="<?= $block->escapeUrl($categoryUrl) ?>" title="<?= $block->escapeHtml($data->getName()) ?>">
+							<?= /* @noEscape */ $data->getTabSvg() ?>
+							<span><?= $block->escapeHtml($data->getName()) ?></span>
+						</a>
+					</li>
+				<?php } ?>
+			</ul>
+		</div>
+	<?php } ?>
+<?php } ?>

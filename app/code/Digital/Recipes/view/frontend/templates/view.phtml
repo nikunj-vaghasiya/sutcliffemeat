@@ -1,0 +1,195 @@
+<?php 
+$recipes = $this->getRecipesCollection()[0];
+$imageDesktopUrl = $block->getImageFullPath($recipes['image_desktop']);
+$mediaUrl = $this->helper('\Magento\Cms\Helper\Wysiwyg\Images')->getBaseUrl();
+?>
+
+<div class="recipes-main">
+    <div class="recipes-left-section">
+        <div class="page-title-wrapper">
+            <h1 class="page-title">
+                <span class="base"><?= /* @noEscape */ $block->escapeHtml($recipes['title']) ?></span>
+            </h1>
+        </div>
+        <div class="cooking-timing">
+            <?php if($recipes['preptime']){ ?>
+                <div class="recipes-prep-time">
+                    <span><img src="<?= $mediaUrl.'wysiwyg/time-check.svg'; ?>"></span>Prep Time: <?= /* @noEscape */ $block->escapeHtml($recipes['preptime']) ?>
+                </div>
+            <?php } ?>
+
+            <?php if($recipes['cooktime']){ ?>
+                <div class="recipes-cook-time">
+                    <span><img src="<?= $mediaUrl.'wysiwyg/Cook-Time-icon.svg'; ?>"></span>Cook Time: <?= /* @noEscape */ $block->escapeHtml($recipes['cooktime']) ?>
+                </div>
+            <?php } ?>
+
+            <?php if($recipes['serves']){ ?>
+                <div class="recipes-serves">
+                    <span><img src="<?= $mediaUrl.'wysiwyg/Serves-icon.svg'; ?>"></span>Serves : <?= /* @noEscape */ $block->escapeHtml($recipes['serves']) ?>
+                </div>
+            <?php } ?>
+        </div>
+        <?php if($recipes['short_description']){ ?>
+            <div class="recipes-short-desc">
+                <?php echo $block->filterOutputHtml($recipes['short_description']); ?>
+            </div>
+        <?php } ?>
+        <div class="recipe-print-button">
+            <!-- <a href="<?//php echo $this->getBaseUrl().'recipes/view/indexprint?id='.$recipes['recipes_id']; ?>" target="_blank" class="action-o primary" title="<?//php echo 'Print this Recipe'; ?>"><?//php echo 'Print this Recipe'; ?>
+                <span><img src="<?//= $mediaUrl.'wysiwyg/print.svg'; ?>"></span>            
+            </a> -->
+        <a href="#" onclick="window.print(); return false;" class="action-o primary" title="Print this Recipe">
+        Print this Recipe<span><img src="<?= $mediaUrl.'wysiwyg/print.svg'; ?>"></span>            
+        </a>
+        </div>
+    </div>
+    <div class="recipes-right-section">
+        <img data-lazy="<?= /* @noEscape */ $imageDesktopUrl;?>" srcset="<?= /* @noEscape */ $imageDesktopUrl;?>" alt="<?= /* @noEscape */ $recipes['title'];?>">
+    </div>
+</div>
+<div class="recipesdetail-content section_padding pb-0">
+    <?php if($recipes['description']){ ?>
+        <div class="recipes-main-content">
+            <?php echo $block->filterOutputHtml($recipes['description']); ?>
+        </div>
+    <?php } ?>
+    <?php $productCollection = $block->getProductCollection(); ?>
+    <?php $product_count = '';
+    $pos = $block->getPositioned();
+    if (count($productCollection) > 0) { 
+        $product_count = count($productCollection); ?>
+        <form class="form-recipes-items section_padding pb-0" id="recipes-view-form" action="<?php echo $this->getBaseUrl().'recipes/index/addtocart';?>" method="post" novalidate="novalidate">
+            <div class="recipes-ralated-section">
+                <div class="sectiontitle text-left">
+                    <span class="subtitle">Related to this Recipes</span>
+                    <div class="block-title">
+                        <h2>Shop the ingredients...</h2>
+                    </div>
+                </div>
+                <div class="actions-toolbar">
+                    <div class="primary">                
+                        <button type="submit" data-role="all-tocart" title="<?php echo __('Add to Cart'); ?>" class="action tocart primary">
+                            <span><?php echo 'Add <span class="cart_product">'.$product_count.'</span> Items to Cart'; ?></span>
+                        </button>
+                    </div>            
+                </div>
+                <div class="recipes-ralated-products-section products wrapper grid products-grid">
+                    <ol class="recipes-product-list products list items product-items">
+                        <?php foreach ($productCollection as $k => $product) { ?>
+                            <li class="recipes-ralated-products-item item product product-item">
+                                <div class="pro-inner product-item-info">
+                                    <?php
+                                        $productImage = $block->getImage($product, 'category_page_grid');
+                                        if ($pos != null) {
+                                            $position = 'left:' . $productImage->getWidth() . 'px;'
+                                                . 'top:' . $productImage->getHeight() . 'px;';
+                                        }
+                                        ?>
+                                        <?php // Product Image ?>
+                                        <a href="<?= $escaper->escapeUrl($product->getProductUrl()) ?>"
+                                           class="product photo product-item-photo"
+                                           tabindex="-1">
+                                            <?= $productImage->toHtml() ?>
+                                            <div class="select-add-to-cart">
+                                                <input type="checkbox" class="checkbox related" checked="checked" id="related-checkbox<?= $block->escapeHtmlAttr($product->getId()) ?>"
+                                                name="recipes_related_products[]" value="<?= $block->escapeHtmlAttr($product->getId()) ?>" />
+                                                <span class="checkboxspan"></span>
+                                            </div>
+                                        </a>
+                                    <?php if($product->getSpecialPrice()): ?>
+                                        <span class="sales-banner">On Sale!</span>
+                                    <?php endif; ?>
+                                    <?php
+                                        $tierPriceInfo = null;
+
+                                        if ($product->getTypeId() === \Magento\ConfigurableProduct\Model\Product\Type\Configurable::TYPE_CODE) {
+                                            /** @var \Magento\ConfigurableProduct\Model\Product\Type\Configurable $configurableType */
+                                            $configurableType = $product->getTypeInstance();
+                                            $usedProducts = $configurableType->getUsedProducts($product);
+
+                                            $lowestTier = null;
+                                            $lowestPriceQty = null;
+                                            $lowestTierValue = null;
+
+                                            foreach ($usedProducts as $childProduct) {
+                                                $tierPrices = $childProduct->getTierPrice();
+
+                                                if (!empty($tierPrices)) {
+                                                    $lastTier = end($tierPrices);
+                                                    $priceQty = intval($lastTier['price_qty']);
+                                                    $tierPrice = $lastTier['price'] * $priceQty;
+
+                                                    // Get the lowest tier price (optional logic)
+                                                    if ($lowestTier === null || $tierPrice < $lowestTierValue) {
+                                                        $lowestTier = $lastTier;
+                                                        $lowestPriceQty = $priceQty;
+                                                        $lowestTierValue = $tierPrice;
+                                                    }
+                                                }
+                                            }
+
+                                            if ($lowestTier) {
+                                                $tierPriceInfo = [
+                                                    'qty' => $lowestPriceQty,
+                                                    'price' => $lowestTierValue
+                                                ];
+                                            }
+                                        } else {
+                                            $tierPrices = $product->getTierPrice();
+                                            if (!empty($tierPrices)) {
+                                                $lastTier = end($tierPrices);
+                                                $priceQty = intval($lastTier['price_qty']);
+                                                $tierPrice = $lastTier['price'] * $priceQty;
+
+                                                $tierPriceInfo = [
+                                                    'qty' => $priceQty,
+                                                    'price' => $tierPrice
+                                                ];
+                                            }
+                                        }
+                                    ?>
+
+                                    <?php if ($tierPriceInfo): ?>
+                                        <span class="tier-price">
+                                            <?= $tierPriceInfo['qty'] . ' for $' . number_format($tierPriceInfo['price'], 2) ?>
+                                        </span>
+                                    <?php endif; ?>   
+                                    <div class="product-info product-item-details">
+                                        <div class="product-name">
+                                            <strong class="product name product-item-name">
+                                                <a class="product-item-link" href="<?= $block->escapeUrl($product->getProductUrl()); ?>" 
+                                                    title="<?= $block->escapeHtml($product->getName()); ?>">
+                                                    <?= /* @noEscape */$product->getName(); ?>
+                                                </a>
+                                            </strong>
+                                            <?= $block->getReviewsSummaryHtml($product, \Magento\Catalog\Block\Product\ReviewRendererInterface::SHORT_VIEW) ?>
+                                            <?= /* @noEscape */ $block->getProductPrice($product); ?>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        <?php } ?>
+                    </ol>
+                </div>
+            </div>
+        </form>
+</div>
+<?php } ?>
+
+<script type="text/javascript">
+    require(['jquery'], function () {
+        jQuery(document).ready(function () {
+            jQuery('.recipes-ralated-products-item :input[type="checkbox"]').change(function() {
+                var sel_check = jQuery('.recipes-ralated-products-item :input[type="checkbox"]:checked').length;
+                if (sel_check < 1) {
+                    sel_check = '';
+                    jQuery('.tocart').prop('disabled', true);
+                } else {
+                    jQuery('.tocart').prop('disabled', false);
+                }
+                jQuery('.cart_product').html(sel_check);
+            });
+        });
+    });
+</script>

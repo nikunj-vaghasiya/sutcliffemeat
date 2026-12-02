@@ -1,0 +1,10 @@
+<!--@subject Tomorrow's Report - {{var tomorrow_date}} @-->
+{{template config_path="design/email/header_template"}}
+
+<p>Hello,</p>
+
+{{var message|raw}}
+
+<p>Delivery Date: {{var tomorrow_date}}</p>
+
+{{template config_path="design/email/footer_template"}}

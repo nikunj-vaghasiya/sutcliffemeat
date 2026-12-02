@@ -1,0 +1,16 @@
+<!--@subject {{trans "Your points at"}} {{var store.getFrontendName()}} {{trans "are about to expire"}}@-->
+
+{{template config_path="design/email/header_template"}}
+
+<p>{{trans "Dear"}} {{var customer.name}},</p>
+<p>{{trans "Please, note that your %transaction_amount at" transaction_amount=$transaction_amount}} <a href="{{store url=""}}">{{var store.getFrontendName()}}</a>
+    {{trans "will expire in"}} <b>{{var transaction_days_left}} {{trans "days"}}</b>. </p>
+<p>{{trans "To use points"}} <a href="{{store url="customer/account/login"}}">{{trans "login to your account"}}</a> {{trans "and spend points for new purchases."}}
+</p>
+{{trans "Thank you,"}}<br>
+<strong>{{var store.getFrontendName()}}</strong>
+
+<br><br>
+<span style="color:#d4c8c8;font-size:12px;">{{trans "To unsubscribe from points expiring notification click"}} <a style="color:#d4c8c8;text-decoration:underline;" href="{{var unsubscribe_url}}">{{trans "here"}}</a></span>
+
+{{template config_path="design/email/footer_template"}}

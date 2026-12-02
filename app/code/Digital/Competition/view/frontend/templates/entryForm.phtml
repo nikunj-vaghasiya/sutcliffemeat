@@ -1,0 +1,127 @@
+<?php $viewModel = $block->getViewModel(); ?>
+<?php $competitionName = $block->getData('competition_name'); ?>
+<?php $baseHelper = $this->helper(\Digital\Base\Helper\Data::class); ?>
+<?php $helper = $this->helper(\Digital\Competition\Helper\Data::class); ?>
+<?php $siteKey = $baseHelper->getCaptchaSitekey();?>
+<script src="https://www.google.com/recaptcha/api.js" defer></script>
+<form action="<?= $block->getUrl('competition/view/post') ?>" method="post" enctype="multipart/form-data" id="competition-entry-form" data-hasrequired="<?= $block->escapeHtmlAttr(__('* Required Fields')) ?>"
+          data-mage-init='{"validation":{}}'>
+    <fieldset class="fieldset space-y-4">
+        
+        <!-- Row: First Name & Last Name -->
+        <div class="two-filed-col">
+            <div class="field required">
+                <input type="hidden" name="competition_name" value="<?= $competitionName; ?>" />
+                <input type="text" name="first_name" id="first_name" class="input" value="<?= $block->escapeHtmlAttr($helper->getPostValue('first_name')) ?>" title="<?= $block->escapeHtmlAttr(__('First Name')) ?>" placeholder="<?= $block->escapeHtmlAttr(__('First Name *')) ?>" data-validate="{required:true}" />
+            </div>
+            <div class="field required">
+                <input type="text" name="last_name" id="last_name" class="input" value="<?= $block->escapeHtmlAttr($helper->getPostValue('last_name')) ?>" title="<?= $block->escapeHtmlAttr(__('Last Name')) ?>" placeholder="<?= $block->escapeHtmlAttr(__('Last Name')) ?>" />
+            </div>
+        </div>
+
+        <!-- Row: Mobile & Email -->
+        <div class="two-filed-col">
+            <div class="field required">
+                <input type="text" name="mobile" id="mobile" class="input" value="<?= $block->escapeHtmlAttr($helper->getPostValue('mobile')) ?>" pattern="[0-9]{10}" title="<?= $block->escapeHtmlAttr(__('Mobile')) ?>" placeholder="<?= $block->escapeHtmlAttr(__('Mobile')) ?>" />
+            </div>
+            <div class="field required">
+                <input type="email" name="email" id="email" class="input" value="<?= $block->escapeHtmlAttr($helper->getPostValue('email')) ?>" title="<?= $block->escapeHtmlAttr(__('Email')) ?>" placeholder="<?= $block->escapeHtmlAttr(__('Email *')) ?>" data-validate="{required:true}" />
+            </div>
+        </div>
+
+        <!-- Row: Store & File uploader -->
+        <div class="two-filed-col">
+            <div class="field required">
+                <select title="<?= $block->escapeHtmlAttr(__('Store')) ?>" name="store" id="store" data-validate="{required:true}">
+                  <option value=""><?= $block->escapeHtmlAttr(__('Store *')) ?></option>
+                  <option value="Blacktown">Blacktown</option>
+                  <option value="Erina Fair – The Corner">Erina Fair – The Corner</option>
+                  <option value="Glendale Butcher">Glendale Butcher</option>
+                  <option value="North Willoughby">North Willoughby</option>
+                  <option value="Penrith Nepean">Penrith Nepean</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="file"><?= __('Upload Image') ?></label>
+                <input type="file" name="image" id="image" class="input" title="<?= $block->escapeHtmlAttr(__('Image')) ?>"/>
+                <small>Note: Upload File Type: .jpg, .png, .jpeg Upload File Size Less Than 2 MB</small>
+            </div>
+        </div>
+
+        <!-- Row: Comment -->
+        <div class="field required">
+            <textarea name="answer" id="answer" rows="3" maxlength="5000" oninput="limitWords(this, 25)" title="<?= $block->escapeHtmlAttr(__('Answer')) ?>" class="input" placeholder="<?= $block->escapeHtmlAttr(__('Answer (max 25 words) *')) ?>" data-validate="{required:true}"><?= $block->escapeHtmlAttr($helper->getPostValue('answer')) ?></textarea>
+            <small id="wordCount">0 / 25 words</small>
+        </div>
+        <div class="field required">
+            <input type="checkbox" name="terms_and_conditions" data-validate='{"required":true}'>
+            <label for="terms_and_conditions">I accept terms and conditions.*</label>
+        </div>
+
+        <div class="field required">
+            <input type="checkbox" name="marketing_communication" data-validate='{"required":true}'>
+            <label for="marketing_communication">I would like to opt in for marketing communication.*</label>
+        </div>
+        <div class="field required gcaptcha_wrap">
+          <div class="g-recaptcha" data-sitekey="<?= $escaper->escapeUrl($siteKey); ?>"></div>
+          <div class="recaptcha-error-message validation-advice" style="display:none;" >
+            <?= $escaper->escapeHtml(__('Please verify that you are not a robot.')) ?>
+          </div>
+        </div>
+        <input type="hidden" name="recaptcha_response" id="contactrecaptchaResponse">
+        <!-- Submit Button -->
+        <div class="action">
+            <button type="submit" class="action primary"><?= __('Submit') ?></button>
+        </div>
+    </fieldset>
+</form>
+
+<script>
+require(['jquery'], function ($) {
+$(document).ready(function () {      
+jQuery("#competition-entry-form").submit(function( event ) {
+    var buttonElement = jQuery(this).find(':button[type=submit]');
+        buttonElement.prop('disabled', true);
+        buttonElement.addClass('disabled');
+        buttonElement.addClass('disabled');
+        buttonElement.html('<span>Please wait...</span>');
+
+    var response = grecaptcha.getResponse();
+    console.log(response.length);
+        if (response.length == 0  ) {
+          jQuery('.recaptcha-error-message').show();
+          buttonElement.removeClass('disabled');
+          buttonElement.removeAttr("disabled");
+          buttonElement.html('<span>Submit</span>');
+          return false;
+        } else {
+           jQuery('.recaptcha-error-message').hide();
+        }
+        if (!jQuery(this).valid()) {
+          buttonElement.removeClass('disabled');
+          buttonElement.removeAttr("disabled");
+          buttonElement.html('<span>Submit</span>');
+          return false;
+        }
+
+      });
+      var onSuccess = function(response) {
+           var errorDivs = document.getElementsByClassName("recaptcha-error");
+           if (errorDivs.length) {
+           errorDivs[0].className = "";
+           }
+           var errorMsgs = document.getElementsByClassName("recaptcha-error-message");
+           if (errorMsgs.length) {
+           errorMsgs[0].parentNode.removeChild(errorMsgs[0]);
+           }
+         };
+});
+  });    
+function limitWords(textarea, maxWords) {
+    const words = textarea.value.trim().match(/\b\w+\b/g) || [];
+    if (words.length > maxWords) {
+        textarea.value = words.slice(0, maxWords).join(" ");
+    }
+    document.getElementById('wordCount').innerText = `${words.length} / ${maxWords} words`;
+}
+</script>

@@ -1,0 +1,67 @@
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\CatalogGraphQl\DataProvider\Product\LayeredNavigation\Builder\Attribute">
+        <plugin name="Amasty_ShopbyGraphQl::add-option-data"
+                type="Amasty\ShopbyGraphQl\Plugin\CatalogGraphQl\DataProvider\Product\LayeredNavigation\Builder\AttributePlugin" />
+    </type>
+
+    <type name="Magento\CatalogGraphQl\DataProvider\Product\SearchCriteriaBuilder">
+        <plugin name="Amasty_ShopbyGraphQl::modify_filter"
+                type="Amasty\ShopbyGraphQl\Plugin\CatalogGraphQl\DataProvider\Product\SearchCriteriaBuilderPlugin" />
+    </type>
+
+    <type name="Magento\CatalogGraphQl\Model\Resolver\Products\FilterArgument\ProductEntityAttributesForAst" >
+        <arguments>
+            <argument name="additionalAttributes" xsi:type="array">
+                <item name="rating_summary" xsi:type="string">rating_summary</item>
+                <item name="stock_status" xsi:type="string">stock_status</item>
+                <item name="am_is_new" xsi:type="string">am_is_new</item>
+                <item name="other_field_to_sort" xsi:type="string">am_on_sale</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="Amasty\ShopbyGraphQl\Model\FilterBuilder">
+        <arguments>
+            <argument name="adapters" xsi:type="array">
+                <item name="custom" xsi:type="object">Amasty\ShopbyGraphQl\Model\FilterBuilder\Custom</item>
+                <item name="options" xsi:type="object">Amasty\ShopbyGraphQl\Model\FilterBuilder\Options</item>
+                <item name="custom_price" xsi:type="object">Amasty\ShopbyGraphQl\Model\FilterBuilder\CustomPrice</item>
+                <item name="filter_sorting" xsi:type="object">Amasty\ShopbyGraphQl\Model\FilterBuilder\FilterSorting</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="Amasty\ShopbyGraphQl\Model\Attribute\Options\OptionsProvider">
+        <arguments>
+            <argument name="options" xsi:type="array">
+                <item name="stock_status" xsi:type="array">
+                    <item name="0" xsi:type="const">Amasty\Shopby\Model\Layer\Filter\Stock::FILTER_DEFAULT</item>
+                    <item name="1" xsi:type="const">Amasty\Shopby\Model\Layer\Filter\Stock::FILTER_IN_STOCK</item>
+                    <item name="2" xsi:type="const">Amasty\Shopby\Model\Layer\Filter\Stock::FILTER_OUT_OF_STOCK</item>
+                </item>
+                <item name="am_on_sale" xsi:type="array">
+                    <item name="0" xsi:type="number">0</item>
+                    <item name="1" xsi:type="const">Amasty\Shopby\Model\Layer\Filter\OnSale::FILTER_ON_SALE</item>
+                </item>
+                <item name="am_is_new" xsi:type="array">
+                    <item name="0" xsi:type="const">Amasty\Shopby\Model\Layer\Filter\IsNew::FILTER_NOT_NEW</item>
+                    <item name="1" xsi:type="const">Amasty\Shopby\Model\Layer\Filter\IsNew::FILTER_NEW</item>
+                </item>
+                <item name="rating_summary" xsi:type="array">
+                    <item name="0" xsi:type="number">1</item>
+                    <item name="1" xsi:type="number">2</item>
+                    <item name="2" xsi:type="number">3</item>
+                    <item name="3" xsi:type="number">4</item>
+                    <item name="4" xsi:type="number">5</item>
+                    <item name="5" xsi:type="const">Amasty\Shopby\Model\Layer\Filter\Rating::INVALID_RATING</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="Magento\CatalogGraphQl\DataProvider\Product\LayeredNavigation\AttributeOptionProvider">
+        <plugin name="Amasty_ShopbyGraphQl::AddCustomFilterOptions"
+                type="Amasty\ShopbyGraphQl\Plugin\CatalogGraphQl\DataProvider\Product\LayeredNavigation\AttributeOptionProvider\AddCustomFilterOptions" />
+    </type>
+</config>

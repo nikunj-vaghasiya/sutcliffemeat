@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<csp_whitelist xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Csp:etc/csp_whitelist.xsd">
+    <policies>
+        <policy id="script-src">
+            <values>
+                <value id="google_tag_manager" type="host">www.googletagmanager.com</value>
+                <value id="google_analytics" type="host">www.google-analytics.com</value>
+                <value id="google_ad_services" type="host">www.googleadservices.com</value>
+                <value id="googleads_doubleclick" type="host">googleads.g.doubleclick.net</value>
+                <value id="analytics_google" type="host">analytics.google.com</value>
+                <!-- Server-side GTM -->
+                <value id="stptrk_script" type="host">stptrk.sutcliffemeat.com.au</value>
+                <!-- Meta CAPI client param builder -->
+                <value id="capi_parambuilder_script" type="host">capi-automation.s3.us-east-2.amazonaws.com</value>
+                <!-- Feefo reviews widget -->
+                <value id="feefo_script" type="host">api.feefo.com</value>
+            </values>
+        </policy>
+        <policy id="img-src">
+            <values>
+                <value id="google_analytics_img" type="host">www.google-analytics.com</value>
+                <value id="googleads_doubleclick_img" type="host">googleads.g.doubleclick.net</value>
+                <!-- Server-side GTM pixels -->
+                <value id="stptrk_img" type="host">stptrk.sutcliffemeat.com.au</value>
+                <!-- Google Ads remarketing / audience pixels (ccTLDs) -->
+                <value id="google_com_img" type="host">www.google.com</value>
+                <value id="google_coin_img" type="host">www.google.co.in</value>
+                <value id="google_comau_img" type="host">www.google.com.au</value>
+            </values>
+        </policy>
+        <policy id="connect-src">
+            <values>
+                <value id="google_analytics_connect" type="host">www.google-analytics.com</value>
+                <value id="analytics_google_connect" type="host">analytics.google.com</value>
+                <!-- Server-side GTM -->
+                <value id="stptrk_connect" type="host">stptrk.sutcliffemeat.com.au</value>
+                <!-- Google Ads conversion collect + ccTLD attribution -->
+                <value id="doubleclick_connect" type="host">*.doubleclick.net</value>
+                <value id="google_coin_connect" type="host">www.google.co.in</value>
+                <value id="google_comau_connect" type="host">www.google.com.au</value>
+                <!-- Meta CAPI gateway (TEMP wildcards — replace with capi.sutcliffemeat.com.au) -->
+            </values>
+        </policy>
+    </policies>
+</csp_whitelist>

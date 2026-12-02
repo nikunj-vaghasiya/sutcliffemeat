@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+	<system>
+        <section id="digitalconfig" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>General Configuration</label>
+            <tab>digital</tab>
+            <resource>Digital_Base::digital_config</resource>
+            <group id="cms_page" translate="label" type="text" sortOrder="7" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Cms Page Default Banner</label>
+                <field id="defaultbanner" translate="label" type="image" sortOrder="2" showInDefault="1" showInWebsite="1" >
+                    <label>Cms Page Banner</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Image</backend_model>
+                    <upload_dir config="system/filesystem/media" scope_info="1">wysiwyg/cms</upload_dir>
+                    <base_url type="media" scope_info="1">wysiwyg/cms</base_url>
+                    <comment><![CDATA[Image Dimension : W1920px * H350px]]></comment>
+                </field>
+            </group>
+        </section>
+	</system>
+</config>

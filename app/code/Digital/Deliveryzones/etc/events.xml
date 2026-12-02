@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework/Event/etc/events.xsd">
+    <event name="sales_order_place_after">
+        <observer name="set_delivery_zone" instance="Digital\Deliveryzones\Observer\SetDeliveryZone"/>
+    </event>
+    <event name="sales_order_save_after">
+        <observer name="sync_delivery_zone_to_grid" instance="Digital\Deliveryzones\Observer\OrderSaveToGridObserver" />
+    </event>
+</config>

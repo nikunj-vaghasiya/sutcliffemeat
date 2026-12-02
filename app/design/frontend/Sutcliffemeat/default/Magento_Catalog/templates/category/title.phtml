@@ -1,0 +1,23 @@
+<?php
+$helper = $this->helper('Digital\Base\Helper\Data');
+$dynamicH1 = $helper->isDynamicHeading();
+$categoryH1 = $helper->getCategoryH1();
+$pageHeading = $categoryH1 ?: $block->getPageHeading();
+?>
+<?php if ($block->getPageHeading() && $dynamicH1) : ?>
+    <div class="page-title-wrapper">
+        <h2 class="page-title">
+            <span class="base" data-ui-id="page-title-wrapper">
+                <?= $block->escapeHtml($pageHeading) ?>
+            </span>
+        </h2>
+    </div>
+    <?php else : ?>
+    <div class="page-title-wrapper">
+        <h1 class="page-title">
+            <span class="base" data-ui-id="page-title-wrapper">
+                <?= $block->escapeHtml($pageHeading) ?>
+            </span>
+        </h1>
+    </div>
+<?php endif; ?>

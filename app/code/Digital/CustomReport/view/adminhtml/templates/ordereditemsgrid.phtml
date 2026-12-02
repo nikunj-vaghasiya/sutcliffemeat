@@ -1,0 +1,181 @@
+<div class="admin__data-grid-export">
+    <label for="gridProductsSold_export" class="admin__control-support-text">
+      <?= $escaper->escapeHtml(__('Export to:')); ?>
+    </label>
+    <select name="gridProductsSold_export" id="gridProductsSold_export" class="admin__control-select">
+      <!-- <option value="csv"><? // $escaper->escapeHtml(__('CSV')); ?></option> -->
+      <option value="pdf"><?= $escaper->escapeHtml(__('PDF')); ?></option>
+    </select>
+    <button id="grid-export-btn" title="Export" type="button" class="action-default scalable task">
+      <span><?= $escaper->escapeHtml(__('Export')); ?></span>
+    </button>
+</div>
+
+<?php if ($block->getCollection()): ?>
+    <div class="admin__data-grid-wrap admin__data-grid-wrap-static">          
+      <table class="data-grid" id="gridProductsSold_table">
+        <thead>
+            <tr>
+              <th class="data-grid-th" style="text-align: center;"><span><?= __('Product Code'); ?></span></th>
+              <th class="data-grid-th" style="text-align: center;"><span><?= __('Item Name'); ?></span></th>
+              <th class="data-grid-th" style="text-align: center;"><span><?= __('Qty'); ?></span></th>
+              <th class="data-grid-th" style="text-align: center;"><span><?= __('Weight'); ?></span></th>
+          </tr>
+        </thead> 
+
+        <tbody style="text-align:center;" id="menu_table_data">
+          <tr>
+            <td class="empty-text a-center" id="empty_record_msg" colspan="13">
+              <?= $escaper->escapeHtml(__('We could not find any records.')); ?>      
+              </td>
+            </tr>
+          </tbody> 
+      </table>
+    </div>
+
+<script>
+ require([
+        'jquery'
+    ], function($){
+
+        jQuery(document).ready(function(){
+              
+
+          jQuery("#submitBtn").click(function() {
+
+            var exportType = jQuery("#gridProductsSold_export").val();
+            var date_from = jQuery("#sales_report_date_from").val();
+            var date_to = jQuery("#sales_report_date_to").val();
+            var postcode = jQuery("#sales_report_postcode").val();
+            // alert("called");
+            // var shippingDescription = jQuery("#sales_report_shipping_description_date").val();
+            
+            // if(jQuery('#sales_report_shipping_description_date').val() == '')
+            // {
+            //   alert('Please select the date.');
+            //   return false;
+            // }
+
+            if (date_from === '' && date_to === '') {
+                alert('Please select "Date From" and "Date To"');
+                return false;
+            }
+
+            // If Date From filled → Date To must also be filled
+            if (date_from !== '' && date_to === '') {
+                alert('Please select "Date To" when "Date From" is selected.');
+                return false;
+            }
+             
+            window.bakeryDataurl = '<?= /** @noEscape */ $block->getUrl('*/*/index')?>';
+              jQuery.ajax({
+                url: bakeryDataurl+'?isAjax=true',
+                showLoader: true,
+                dataType: 'json',
+                data: jQuery('#filter_form').serialize(),
+                type: "POST",
+                success: function(result){
+                     jQuery('#menu_table_data').html(result.reportdata);
+                }
+             });
+           });        
+
+             jQuery("#grid-export-btn").click(function() {
+
+
+              var exportType = jQuery("#gridProductsSold_export").val();
+              var date_from = jQuery("#sales_report_date_from").val();
+              var date_to = jQuery("#sales_report_date_to").val();
+              var postcode = jQuery("#sales_report_postcode").val();
+              // var shippingDescription = jQuery("#sales_report_shipping_description_date").val();
+              // var date_from = convertToMysqlDatetimeFormat(jQuery("#sales_report_date_from").val());
+              // var date_to = convertToMysqlDatetimeFormat(jQuery("#sales_report_date_to").val());
+
+
+              // if(jQuery('#sales_report_shipping_description_date').val() == '')
+              // {
+              //   alert('Please select from date.');
+              //   return false;
+              // }
+
+              if (date_from === '' && date_to === '') {
+                alert('Please select "Date From" and "Date To"');
+                  return false;
+              }
+
+              // If Date From filled → Date To must also be filled
+              if (date_from !== '' && date_to === '') {
+                  alert('Please select "Date To" when "Date From" is selected.');
+                  return false;
+              }
+
+
+              if (exportType === 'csv') {
+                  window.bakeryCsvurl = '<?= /** @noEscape */ $block->getUrl('*/*/exportordereditemcsv')?>';
+
+                  var showRecord = 0;
+
+                  if(jQuery("#empty_record_msg").length == 0) {
+                    var showRecord = 1;
+                  }
+
+                  jQuery.ajax({
+                    url: bakeryCsvurl+'?isAjax=true',
+                    showLoader: true,
+                    cache: false,              
+                    data: 'postcode='+postcode+'&shippingDescription='+shippingDescription,
+                    type: "POST",
+                    success: function (response) {
+                        if(response.downloadUrl) {                      
+                            window.location  = response.downloadUrl;
+                        }                     
+                    }
+                  });
+
+              } else if (exportType === 'pdf') {
+                 var pdfUrl = '<?= /** @noEscape */ $block->getUrl("*/*/exportordereditempdf") ?>';
+                  // pdfUrl += '?postcode=' + encodeURIComponent(postcode) +
+                  //           '&shippingDescription=' + encodeURIComponent(shippingDescription);
+                  pdfUrl += '?postcode=' + postcode +
+                  '&date_from=' + date_from +
+                  '&date_to=' + date_to;
+
+                  window.location.href = pdfUrl;
+              }
+            });
+        });
+        function convertToMysqlDatetimeFormat(input) {
+            var parts = input.split(' ');
+            var dateParts = parts[0].split('/');
+            var timePart = parts[1] || '00:00:00';
+
+            if (dateParts.length === 3) {
+                return dateParts[2] + '-' + dateParts[1] + '-' + dateParts[0] + ' ' + timePart;
+            }
+            return input;
+        }
+    });       
+
+</script>     
+
+    <?php if ($block->canDisplayContainer()): ?>
+
+    <script>
+      require([
+        "jquery",
+        "validation",
+        "mage/mage",
+        "mage/adminhtml/grid"
+      ], function(jQuery){
+
+        //<![CDATA[
+
+        <?= $escaper->escapeJs($escaper->escapeHtml($block->getJsObjectName())) ?> = new varienGrid('<?= $escaper->escapeJs($escaper->escapeHtml($block->getId())) ?>', '<?= $escaper->escapeJs($escaper->escapeUrl($block->getGridUrl())) ?>', '<?= $escaper->escapeJs($escaper->escapeHtml($block->getVarNamePage())) ?>', '<?= $escaper->escapeJs($escaper->escapeHtml($block->getVarNameSort())) ?>', '<?= $escaper->escapeJs($escaper->escapeHtml($block->getVarNameDir())) ?>', '<?= $escaper->escapeJs($escaper->escapeHtml($block->getVarNameFilter())) ?>');
+
+        <?= $escaper->escapeJs($escaper->escapeHtml($block->getJsObjectName())) ?>.useAjax = '<?php if ($block->getUseAjax()):
+            echo $escaper->escapeJs($escaper->escapeHtml($block->getUseAjax()));
+          endif; ?>';
+      });
+    </script>
+  <?php endif; ?>
+<?php endif; ?>

@@ -1,0 +1,87 @@
+<?php
+/** @var \Mirasvit\RewardsCustomerAccount\Block\Widget\Referral $block */
+
+$collection    = $block->getReferralCollection();
+$addToAnyScript = $block->getAddToAnyScript();
+?>
+<div class="block block-rewards-account-summary order-details-items invitations">
+    <div class="invite">
+        <div class="column-referral">
+            <div class="mst-referral-widget">
+                <div class="block-content">
+                    <div class="block">
+                        <div class="block-title">
+                            <span><span><?= $block->escapeHtml(__('Share with your friends')) ?></span></span>
+                        </div>
+                        <div class="block-content">
+                            <?php if ($block->isCustomerLoggedIn()): ?>
+                                <div class="a2a_kit a2a_kit_size_32 a2a_default_style" data-url= <?= $block->escapeUrl($block->getShareUrl()) ?>></div>
+                                <form action="<?= $block->escapeUrl($block->getUrl('rewards/referral/post')) ?>" method="POST"
+                                      enctype="multipart/form-data" id="referralForm">
+                                    <?= $block->getBlockHtml('formkey') ?>
+                                    <div class="table-wrapper orders-recent">
+                                        <?= $block->getChildHtml('rewards.notification') ?>
+                                        <table class="data-table table">
+                                            <strong><?= $block->escapeHtml(__('Send Invitations to your friends and get Rewards')) ?></strong>
+                                            <tbody>
+
+                                            <?php for ($i = 1; $i <= 3; $i++): ?>
+                                                <tr class="first odd">
+                                                    <td data-th="<?= $block->escapeHtml(__('Name')) ?>">
+                                                        <input name="name[<?= /* @noEscape */ $i ?>]" id="name<?= /* @noEscape */ $i ?>"
+                                                               class="input-text <?= $i == 1 ? 'required-entry' : '' ?>" type="text" placeholder="Friend name"/>
+                                                    </td>
+                                                    <td data-th="<?= $block->escapeHtml(__('Email')) ?>" class="last">
+                                                        <input name="email[<?= /* @noEscape */ $i ?>]" id="email<?= /* @noEscape */ $i ?>"
+                                                               class="input-text validate-email <?= $i == 1 ? 'required-entry' : '' ?>" type="text" placeholder="Friend e-mail"/>
+                                                    </td>
+                                                </tr>
+                                            <?php endfor ?>
+                                            </tbody>
+                                        </table>
+                                        <br>
+                                        <div class="field field-name-lastname required">
+                                            <p class="rewards-referral-link">
+                                                <?= $block->escapeHtml(__('Send this link to your friends %1', $block->getShareUrl())) ?>
+                                            </p>
+                                            <label for="message" class="label">
+                                                <span><?= $block->escapeHtml(__('Message')) ?></span>
+                                            </label>
+                                            <div class="control">
+                                                <textarea style="width: 100%" name="message" id='message' class="required-entry"></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="buttons-set">
+                                            <button type="submit" title="<?= $block->escapeHtml(__('Send Invitations')) ?>" class="action primary">
+                                                <span><span><?= $block->escapeHtml(__('Send Invitations')) ?></span></span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            <?php else: ?>
+                                <div class="a2a_kit a2a_kit_size_32 a2a_default_style" data-url= <?= $block->escapeUrl($block->getHomeUrl()) ?>></div>
+                                <span><span><?= $block->escapeHtml(__('Register to refer friends and get rewards')) ?></span></span>
+                            <?php endif; ?>
+
+                            <script>
+                                require.config({
+                                    deps:     [
+                                        'jquery',
+                                        "mage/mage"
+                                    ],
+                                    callback: function ($) {
+                                        'use strict';
+                                        var dataForm = $('#referralForm');
+                                        dataForm.mage('validation', {});
+                                    }
+                                });
+                            </script>
+
+                            <?= /* @noEscape */ $addToAnyScript ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">digital_competition_entry_form.digital_competition_entry_listing_data_source</item>
+        </item>
+        <item name="label" xsi:type="string" translate="true">Customer Entry Information</item>
+        <item name="template" xsi:type="string">templates/form/collapsible</item>
+        <item name="reverseMetadataMerge" xsi:type="boolean">true</item>
+    </argument>
+    <settings>
+        <buttons>
+            <button name="back" class="Digital\Competition\Block\Adminhtml\Entry\Back"/>
+        </buttons>
+        <namespace>digital_competition_entry_form</namespace>
+        <dataScope>data</dataScope>
+        <deps>
+            <dep>digital_competition_entry_form.digital_competition_entry_listing_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="digital_competition_entry_listing_data_source">
+        <argument name="data" xsi:type="array">
+            <item name="js_config" xsi:type="array">
+                <item name="component" xsi:type="string">Magento_Ui/js/form/provider</item>
+            </item>
+        </argument>
+        <settings>
+            <validateUrl path="competition/competition/validate"/>
+            <submitUrl path="competition/competition/save"/>
+        </settings>
+        <dataProvider class="Digital\Competition\Model\Entry\DataProvider" name="digital_competition_entry_listing_data_source">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>entry_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+
+    <fieldset name="general" sortOrder="5">
+        <settings>
+            <collapsible>false</collapsible>
+            <label/>
+        </settings>
+        <field name="id" formElement="hidden">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">digital_competition</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+            </settings>
+        </field>
+        <field name="first_name" sortOrder="10" formElement="input">
+            <settings>
+                <dataType>string</dataType>
+                <disabled>1</disabled>
+                <label translate="true">First Name</label>
+            </settings>
+        </field>
+        <field name="last_name" sortOrder="20">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="formElement" xsi:type="string">input</item>
+                    <item name="label" xsi:type="string" translate="true">last_name</item>
+                    <item name="dataScope" xsi:type="string">last_name</item>
+                    <item name="disabled" xsi:type="boolean">true</item>
+                    <item name="imports" xsi:type="array">
+                        <!-- Disable email field when last_name is empty -->
+                        <item name="visible" xsi:type="string">!${ $.parentName }.last_name:value</item>
+                    </item>
+                </item>
+            </argument>
+        </field>    
+        <field name="mobile" sortOrder="30">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="formElement" xsi:type="string">input</item>
+                    <item name="label" xsi:type="string" translate="true">mobile</item>
+                    <item name="dataScope" xsi:type="string">mobile</item>
+                    <item name="disabled" xsi:type="boolean">true</item>
+                    <item name="imports" xsi:type="array">
+                        <!-- Disable email field when mobile is empty -->
+                        <item name="visible" xsi:type="string">!${ $.parentName }.mobile:value</item>
+                    </item>
+                </item>
+            </argument>
+        </field>
+        <field name="email" sortOrder="40" formElement="input">
+            <settings>
+                <dataType>string</dataType>
+                <disabled>1</disabled>
+                <label translate="true">Email</label>
+            </settings>
+        </field>
+        <field name="store" sortOrder="50" formElement="input">
+            <settings>
+                <dataType>string</dataType>
+                <disabled>1</disabled>
+                <label translate="true">Store</label>
+            </settings>
+        </field>
+        <field name="competition_name" sortOrder="70" formElement="input">
+            <settings>
+                <dataType>string</dataType>
+                <disabled>1</disabled>
+                <label translate="true">Competition Name</label>
+            </settings>
+        </field>
+        <field name="image" sortOrder="80" formElement="input">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="label" xsi:type="string" translate="true">Image</item>
+                    <item name="componentType" xsi:type="string">field</item>
+                    <item name="formElement" xsi:type="string">input</item>
+                    <item name="dataScope" xsi:type="string">image</item>
+                    <item name="elementTmpl" xsi:type="string">Digital_Competition/image-preview</item>
+                    <item name="disabled" xsi:type="boolean">true</item>
+                    <item name="sortOrder" xsi:type="number">80</item>
+                    <item name="imports" xsi:type="array">
+                        <!-- Disable email field when image is empty -->
+                        <item name="visible" xsi:type="string">!${ $.parentName }.image:value</item>
+                    </item>
+                </item>
+            </argument>
+        </field>
+        <field name="competition_name" sortOrder="90" formElement="input">
+            <settings>
+                <dataType>string</dataType>
+                <disabled>1</disabled>
+                <label translate="true">Competition Name</label>
+            </settings>
+        </field>
+        <field name="answer" sortOrder="100" formElement="textarea">
+            <settings>
+                <dataType>string</dataType>
+                <disabled>1</disabled>
+                <label translate="true">Answer</label>
+            </settings>
+        </field>
+        <!-- <field name="answer">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="label" xsi:type="string" translate="true">Answer</item>
+                    <item name="formElement" xsi:type="string">textarea</item>
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="dataScope" xsi:type="string">answer</item>
+                    <item name="rows" xsi:type="number">5</item>
+                    <item name="sortOrder" xsi:type="number">90</item>
+                </item>
+            </argument>
+        </field> -->
+
+        <!-- <field name="image" sortOrder="90" formElement="imageUploader">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">digital_competition</item>
+                    <item name="template" xsi:type="string">ui/form/element/uploader/uploader</item>
+                    <item name="sortOrder" xsi:type="number">107</item>
+                </item>
+            </argument>
+            <settings>
+                <elementTmpl>ui/form/element/uploader/image</elementTmpl>
+                <dataType>string</dataType>
+                <label translate="true">Banner Image</label>
+                <visible>true</visible>
+                <notice>Allowed image types: jpg, jpeg, png | Recommended Dimensions: W1920px * H350px</notice>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+            <formElements>
+                <imageUploader>
+                    <settings>
+                        <required>true</required>
+                        <uploaderConfig>
+                            <param xsi:type="url" name="url" path="competition/image/upload"/>
+                        </uploaderConfig>
+                        <previewTmpl>Magento_Catalog/image-preview</previewTmpl>
+                        <openDialogTitle>Media Gallery</openDialogTitle>
+                        <initialMediaGalleryOpenSubpath>competition/competition</initialMediaGalleryOpenSubpath>
+                        <allowedExtensions>jpg jpeg png</allowedExtensions>
+                        <maxFileSize>2097152</maxFileSize>
+                    </settings>
+                </imageUploader>
+            </formElements>
+        </field> -->
+    </fieldset>
+</form>

@@ -1,0 +1,784 @@
+<?php
+
+/**
+
+ * Copyright © Magento, Inc. All rights reserved.
+
+ * See COPYING.txt for license details.
+
+ */
+
+
+
+use Magento\Catalog\ViewModel\Product\Listing\PreparePostData;
+
+use Magento\Framework\App\ActionInterface;
+
+
+
+/* @var $block \Magento\Catalog\Block\Product\AbstractProduct */
+
+/** @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer */
+
+?>
+
+
+
+<?php
+
+switch ($type = $block->getType()) {
+
+
+
+    case 'related-rule':
+
+        if ($exist = $block->hasItems()) {
+
+            $type = 'related';
+
+            $class = $type;
+
+
+
+            $image = 'related_products_list';
+
+            $title = __('Related Products');
+
+            $items = $block->getAllItems();
+
+            $limit = $block->getPositionLimit();
+
+            $shuffle = (int) $block->isShuffled();
+
+            $isWeightedRandom = (int) $block->getRotation()->isWeightedRandom($block->getProductListType());
+
+            $canItemsAddToCart = $block->canItemsAddToCart();
+
+
+
+            $showAddTo = true;
+
+            $showCart = false;
+
+            $templateType = null;
+
+            $description = false;
+
+        }
+
+        break;
+
+
+
+    case 'related':
+
+        /** @var \Magento\Catalog\Block\Product\ProductList\Related $block */
+
+        if ($exist = $block->getItems()->getSize()) {
+
+            $type = 'related';
+
+            $class = $type;
+
+
+
+            $image = 'related_products_list';
+
+            $title = __('Related Products');
+
+            $items = $block->getItems();
+
+            $limit = 0;
+
+            $shuffle = 0;
+
+            $isWeightedRandom = 0;
+
+            $canItemsAddToCart = $block->canItemsAddToCart();
+
+
+
+            $showAddTo = true;
+
+            $showCart = true;
+
+            $templateType = null;
+
+            $description = false;
+
+        }
+
+        break;
+
+
+
+    case 'upsell-rule':
+
+        if ($exist = $block->hasItems()) {
+
+            $type = 'upsell';
+
+            $class = $type;
+
+
+
+            $image = 'upsell_products_list';
+
+            $title = __('We found other products you might like!');
+
+            $items = $block->getAllItems();
+
+            $limit = $block->getPositionLimit();
+
+            $shuffle = (int) $block->isShuffled();
+
+            $isWeightedRandom = (int) $block->getRotation()->isWeightedRandom($block->getProductListType());
+
+
+
+            $showAddTo = false;
+
+            $showCart = false;
+
+            $templateType = null;
+
+            $description = false;
+
+            $canItemsAddToCart = false;
+
+        }
+
+        break;
+
+
+
+    case 'upsell':
+
+        /** @var \Magento\Catalog\Block\Product\ProductList\Upsell $block */
+
+        if ($exist = count($block->getItemCollection()->getItems())) {
+
+            $type = 'upsell';
+
+            $class = $type;
+
+
+
+            $image = 'upsell_products_list';
+
+            $title = __('We found other products you might like!');
+
+            $items = $block->getItemCollection()->getItems();
+
+            $limit = $block->getItemLimit('upsell');
+
+            $shuffle = 0;
+
+            $isWeightedRandom = 0;
+
+
+
+            $showAddTo = false;
+
+            $showCart = false;
+
+            $templateType = null;
+
+            $description = false;
+
+            $canItemsAddToCart = false;
+
+        }
+
+        break;
+
+
+
+    case 'crosssell-rule':
+
+        /** @var \Magento\Catalog\Block\Product\ProductList\Crosssell $block */
+
+        if ($exist = $block->hasItems()) {
+
+            $type = 'crosssell';
+
+            $class = $type;
+
+
+
+            $image = 'cart_cross_sell_products';
+
+            $title = __('More Choices:');
+
+            $items = $block->getItemCollection();
+
+
+
+            $showAddTo = true;
+
+            $showCart = true;
+
+            $templateType = \Magento\Catalog\Block\Product\ReviewRendererInterface::SHORT_VIEW;
+
+            $description = false;
+
+            $canItemsAddToCart = false;
+
+        }
+
+        break;
+
+
+
+    case 'crosssell':
+
+        /** @var \Magento\Catalog\Block\Product\ProductList\Crosssell $block */
+
+        if ($exist = count($block->getItems())) {
+
+            $type = 'crosssell';
+
+            $class = $type;
+
+
+
+            $image = 'cart_cross_sell_products';
+
+            $title = __('More Choices:');
+
+            $items = $block->getItems();
+
+
+
+            $showAddTo = true;
+
+            $showCart = true;
+
+            $templateType = \Magento\Catalog\Block\Product\ReviewRendererInterface::SHORT_VIEW;
+
+            $description = false;
+
+            $canItemsAddToCart = false;
+
+        }
+
+        break;
+
+
+
+    case 'new':
+
+        if ($exist = $block->getProductCollection()) {
+
+            $type = 'new';
+
+            $mode = 'grid';
+
+            $type = $type . ' ' . $mode;
+
+
+
+            $class = 'widget' . ' ' . $type;
+
+
+
+            $image = 'new_products_content_widget_grid';
+
+            $title = __('New Products');
+
+            $items = $exist;
+
+
+
+            $showAddTo = true;
+
+            $showCart = true;
+
+            $templateType = \Magento\Catalog\Block\Product\ReviewRendererInterface::SHORT_VIEW;
+
+            $description = ($mode == 'list') ? true : false;
+
+            $canItemsAddToCart = false;
+
+        }
+
+        break;
+
+
+
+    default:
+
+        $exist = null;
+
+}
+
+$_item = null;
+
+?>
+
+
+
+<?php if ($exist):?>
+
+
+
+    <?php if ($type == 'related' || $type == 'upsell'):?>
+
+        <?php if ($type == 'related'):?>
+
+<div class="block section_padding pb-0 <?= $block->escapeHtmlAttr($class) ?>"
+
+     data-mage-init='{"relatedProducts":{"relatedCheckbox":".related.checkbox"}}'
+
+     data-limit="<?= $block->escapeHtmlAttr($limit) ?>"
+
+     data-shuffle="<?= /* @noEscape */ $shuffle ?>"
+
+     data-shuffle-weighted="<?= /* @noEscape */ $isWeightedRandom ?>">
+
+    <?php else:?>
+
+    <div class="block section_padding pb-0 <?= $block->escapeHtmlAttr($class) ?>"
+
+         data-mage-init='{"upsellProducts":{}}'
+
+         data-limit="<?= $block->escapeHtmlAttr($limit) ?>"
+
+         data-shuffle="<?= /* @noEscape */ $shuffle ?>"
+
+         data-shuffle-weighted="<?= /* @noEscape */ $isWeightedRandom ?>">
+
+        <?php endif; ?>
+
+        <?php else:?>
+
+        <div class="block section_padding pb-0 <?= $block->escapeHtmlAttr($class) ?>">
+
+            <?php endif; ?>
+
+            <div class="product-header-main">
+
+                <div class="product-header-left">
+
+                    <div class="sectiontitle text-left">
+
+                        <span class="subtitle" id="block-<?= $block->escapeHtmlAttr($class) ?>-heading" role="heading"
+
+                        aria-level="2"><?= $block->escapeHtml($title) ?></span>
+
+                        <?php if ($type == 'related' && $canItemsAddToCart):?>
+
+                            <div class="block-title">
+
+                                <h2><?= $block->escapeHtml(__('You May Also Like')) ?></h2>
+
+                            </div>
+
+                        <?php endif; ?>
+
+                    </div>
+
+                </div>
+
+                <div class="product-header-right">
+
+                    <div class="swiper-button-prev related-swiper-prev"></div>
+
+                    <div class="swiper-button-next related-swiper-next"></div> 
+
+                </div>
+
+            </div>
+
+            <div class="block-content content" aria-labelledby="block-<?= $block->escapeHtmlAttr($class) ?>-heading">
+
+                <div class="product-swiper wrapper grid products-grid products-<?= $block->escapeHtmlAttr($type) ?> swiper related-swiper" data-mage-init='{"swiperrelatedslider": {}}'>
+
+                    <ol class="products list items product-items swiper-wrapper">
+
+                        <?php foreach ($items as $_item):?>
+
+                            <?php $available = ''; ?>
+
+                            <?php if (!$_item->isComposite() && $_item->isSaleable() && $type == 'related'):?>
+
+                                <?php if (!$_item->getRequiredOptions()):?>
+
+                                    <?php $available = 'related-available'; ?>
+
+                                <?php endif; ?>
+
+                            <?php endif; ?>
+
+                            <?php if ($type == 'related' || $type == 'upsell'):?>
+
+                                <li class="item product product-item swiper-slide"
+
+                                id="product-item_<?= /* @noEscape */ $_item->getId() ?>"
+
+                                data-shuffle-group="<?= $block->escapeHtmlAttr($_item->getPriority()) ?>" >
+
+                                <?= /* @noEscape */ $secureRenderer->renderStyleAsTag(
+
+                                    'display:none;',
+
+                                    'li#product-item_' . $_item->getId()
+
+                                ) ?>
+
+                            <?php else:?>
+
+                                <li class="item product product-item swiper-slide">
+
+                            <?php endif; ?>
+
+                            <div class="product-item-info <?= /* @noEscape */ $available ?>">
+
+                                <?= /* @noEscape */ '<!-- ' . $image . '-->' ?>
+
+                                <a href="<?= $block->escapeUrl($block->getProductUrl($_item)) ?>"
+
+                                   class="product photo product-item-photo">
+
+                                    <?= $block->getImage($_item, $image)->toHtml() ?>
+
+                                </a>
+                                 <?php if($_item->getSpecialPrice()): ?>
+                                    <span class="sales-banner">On Sale!</span>
+                                <?php endif; ?>    
+                                <?php
+                                    $tierPriceInfo = null;
+
+                                    // Handle configurable and simple product types
+                                    if ($_item->getTypeId() === \Magento\ConfigurableProduct\Model\Product\Type\Configurable::TYPE_CODE) {
+                                        /** @var \Magento\ConfigurableProduct\Model\Product\Type\Configurable $configurableType */
+                                        $configurableType = $_item->getTypeInstance();
+                                        $usedProducts = $configurableType->getUsedProducts($_item);
+
+                                        $lowestTier = null;
+                                        $lowestTierValue = null;
+                                        $lowestQty = null;
+
+                                        foreach ($usedProducts as $childProduct) {
+                                            $tierPrices = $childProduct->getTierPrice();
+                                            if (!empty($tierPrices)) {
+                                                $lastTier = end($tierPrices);
+                                                $priceQty = intval($lastTier['price_qty']);
+                                                $tierPrice = $lastTier['price'] * $priceQty;
+
+                                                if ($lowestTier === null || $tierPrice < $lowestTierValue) {
+                                                    $lowestTier = $lastTier;
+                                                    $lowestTierValue = $tierPrice;
+                                                    $lowestQty = $priceQty;
+                                                }
+                                            }
+                                        }
+
+                                        if ($lowestTier) {
+                                            $tierPriceInfo = [
+                                                'qty' => $lowestQty,
+                                                'price' => $lowestTierValue
+                                            ];
+                                        }
+
+                                    } else {
+                                        $tierPrices = $_item->getTierPrice();
+                                        if (!empty($tierPrices)) {
+                                            $lastTier = end($tierPrices);
+                                            $priceQty = intval($lastTier['price_qty']);
+                                            $tierPrice = $lastTier['price'] * $priceQty;
+
+                                            $tierPriceInfo = [
+                                                'qty' => $priceQty,
+                                                'price' => $tierPrice
+                                            ];
+                                        }
+                                    }
+                                ?>
+
+                                <?php if ($tierPriceInfo): ?>
+                                    <span class="tier-price">
+                                        <?= $tierPriceInfo['qty'] . ' for $' . number_format($tierPriceInfo['price'], 2); ?>
+                                    </span>
+                                <?php endif; ?>
+
+                                <div class="product details product-item-details">
+
+                                    <strong class="product name product-item-name"><a
+
+                                                class="product-item-link"
+
+                                                title="<?= $block->escapeHtmlAttr($_item->getName()) ?>"
+
+                                                href="<?= $block->escapeUrl($block->getProductUrl($_item)) ?>">
+
+                                            <?= $block->escapeHtml($_item->getName()) ?></a>
+
+                                    </strong>
+
+
+
+                                    <?= /* @noEscape */ $block->getProductPrice($_item) ?>
+
+
+
+                                    <?php if ($templateType):?>
+
+                                        <?= $block->getReviewsSummaryHtml($_item, $templateType) ?>
+
+                                    <?php endif; ?>
+
+
+
+                                    <?php if ($canItemsAddToCart && !$_item->isComposite() && $_item->isSaleable()
+
+                                        && $type == 'related'):?>
+
+                                        <?php if (!$_item->getRequiredOptions()):?>
+
+                                            <div class="field choice related">
+
+                                                <input
+
+                                                    type="checkbox"
+
+                                                    class="checkbox related"
+
+                                                    id="related-checkbox<?= $block->escapeHtmlAttr($_item->getId()) ?>"
+
+                                                    name="related_products[]"
+
+                                                    value="<?= $block->escapeHtmlAttr($_item->getId()) ?>" />
+
+                                                <label class="label"
+
+                                                       for="related-checkbox<?= $block->escapeHtmlAttr($_item->getId())
+
+                                                        ?>"><span><?= $block->escapeHtml(__('Add to Cart')) ?></span>
+
+                                                </label>
+
+                                            </div>
+
+                                        <?php endif; ?>
+
+                                    <?php endif; ?>
+
+
+
+                                    <?php if ($showAddTo || $showCart):?>
+
+                                        <?php // phpcs:disable ?>
+
+                                        <div class="product-item-inner">
+
+                                        <div class="product actions product-item-actions">
+
+                                            <?php if ($showCart):?>
+
+                                                <div class="actions-primary">
+
+                                                <?php if ($_item->isSaleable()):?>
+
+                                                    <?php if (!$_item->getTypeInstance()->isPossibleBuyFromList($_item)):?>
+
+                                                        <button
+
+                                                                class="action tocart primary"
+
+                                                                data-mage-init='{"redirectUrl": {"url": "<?= $block->escapeUrl($block->getAddToCartUrl($_item)) ?>"}}' type="button" title="<?= $block->escapeHtmlAttr(__('Add to Cart')) ?>">
+
+                                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+                                                            <g clip-path="url(#clip0_1_1371)">
+
+                                                            <path d="M18.9275 3.3975C18.6931 3.1162 18.3996 2.88996 18.0679 2.73485C17.7363 2.57973 17.3745 2.49955 17.0083 2.5H3.535L3.5 2.2075C3.42837 1.59951 3.13615 1.03894 2.67874 0.632065C2.22133 0.225186 1.63052 0.000284828 1.01833 0L0.833333 0C0.61232 0 0.400358 0.0877974 0.244078 0.244078C0.0877974 0.400358 0 0.61232 0 0.833333C0 1.05435 0.0877974 1.26631 0.244078 1.42259C0.400358 1.57887 0.61232 1.66667 0.833333 1.66667H1.01833C1.22244 1.66669 1.41945 1.74163 1.57198 1.87726C1.72451 2.0129 1.82195 2.19979 1.84583 2.4025L2.9925 12.1525C3.11154 13.1665 3.59873 14.1015 4.36159 14.78C5.12445 15.4585 6.10988 15.8334 7.13083 15.8333H15.8333C16.0543 15.8333 16.2663 15.7455 16.4226 15.5893C16.5789 15.433 16.6667 15.221 16.6667 15C16.6667 14.779 16.5789 14.567 16.4226 14.4107C16.2663 14.2545 16.0543 14.1667 15.8333 14.1667H7.13083C6.61505 14.1652 6.11233 14.0043 5.69161 13.7059C5.27089 13.4075 4.95276 12.9863 4.78083 12.5H14.7142C15.6911 12.5001 16.6369 12.1569 17.3865 11.5304C18.1361 10.9039 18.6417 10.0339 18.815 9.0725L19.4692 5.44417C19.5345 5.08417 19.5198 4.71422 19.4262 4.36053C19.3326 4.00684 19.1623 3.67806 18.9275 3.3975ZM17.8333 5.14833L17.1783 8.77667C17.0743 9.35417 16.7704 9.87666 16.3199 10.2527C15.8694 10.6287 15.301 10.8342 14.7142 10.8333H4.51583L3.73167 4.16667H17.0083C17.1307 4.16594 17.2518 4.19218 17.3629 4.24355C17.4741 4.29491 17.5725 4.37012 17.6513 4.46384C17.73 4.55756 17.7872 4.66748 17.8186 4.78578C17.8501 4.90409 17.8551 5.02787 17.8333 5.14833Z" fill="#10253F"></path>
+
+                                                            <path d="M5.83329 20C6.75377 20 7.49996 19.2538 7.49996 18.3333C7.49996 17.4129 6.75377 16.6667 5.83329 16.6667C4.91282 16.6667 4.16663 17.4129 4.16663 18.3333C4.16663 19.2538 4.91282 20 5.83329 20Z" fill="#10253F"></path>
+
+                                                            <path d="M14.1667 20C15.0871 20 15.8333 19.2538 15.8333 18.3333C15.8333 17.4129 15.0871 16.6667 14.1667 16.6667C13.2462 16.6667 12.5 17.4129 12.5 18.3333C12.5 19.2538 13.2462 20 14.1667 20Z" fill="#10253F"></path>
+
+                                                            </g>
+
+                                                            <defs>
+
+                                                            <clipPath id="clip0_1_1371">
+
+                                                            <rect width="20" height="20" fill="white"></rect>
+
+                                                            </clipPath>
+
+                                                            </defs>
+
+                                                            </svg>
+
+                                                        </button>
+
+                                                    <?php else :?>
+
+                                                        <?php
+
+                                                        /** @var $viewModel PreparePostData */
+
+                                                        $viewModel = $block->getViewModel();
+
+                                                        $postArray = $viewModel->getPostData(
+
+                                                            $block->escapeUrl($block->getAddToCartUrl($_item)),
+
+                                                            ['product' => $_item->getEntityId()]
+
+                                                        );
+
+                                                        $value = $postArray['data'][ActionInterface::PARAM_NAME_URL_ENCODED];
+
+                                                        ?>
+
+                                                        <form data-role="tocart-form"
+
+                                                              data-product-sku="<?= $block->escapeHtmlAttr($_item->getSku()) ?>"
+
+                                                              action="<?= $block->escapeUrl($block->getAddToCartUrl($_item)) ?>"
+
+                                                              method="post">
+
+                                                            <input type="hidden" name="product"
+
+                                                                   value="<?= /* @noEscape */ (int)$_item->getEntityId() ?>">
+
+                                                            <input type="hidden"
+
+                                                                   name="<?= /* @noEscape */ ActionInterface::PARAM_NAME_URL_ENCODED?>"
+
+                                                                   value="<?= /* @noEscape */ $value ?>">
+
+                                                            <?= $block->getBlockHtml('formkey') ?>
+
+                                                            <button type="submit"
+
+                                                                    title="<?= $block->escapeHtmlAttr(__('Add to Cart')) ?>"
+
+                                                                    class="action tocart primary">
+
+                                                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+                                                            <g clip-path="url(#clip0_1_1371)">
+
+                                                            <path d="M18.9275 3.3975C18.6931 3.1162 18.3996 2.88996 18.0679 2.73485C17.7363 2.57973 17.3745 2.49955 17.0083 2.5H3.535L3.5 2.2075C3.42837 1.59951 3.13615 1.03894 2.67874 0.632065C2.22133 0.225186 1.63052 0.000284828 1.01833 0L0.833333 0C0.61232 0 0.400358 0.0877974 0.244078 0.244078C0.0877974 0.400358 0 0.61232 0 0.833333C0 1.05435 0.0877974 1.26631 0.244078 1.42259C0.400358 1.57887 0.61232 1.66667 0.833333 1.66667H1.01833C1.22244 1.66669 1.41945 1.74163 1.57198 1.87726C1.72451 2.0129 1.82195 2.19979 1.84583 2.4025L2.9925 12.1525C3.11154 13.1665 3.59873 14.1015 4.36159 14.78C5.12445 15.4585 6.10988 15.8334 7.13083 15.8333H15.8333C16.0543 15.8333 16.2663 15.7455 16.4226 15.5893C16.5789 15.433 16.6667 15.221 16.6667 15C16.6667 14.779 16.5789 14.567 16.4226 14.4107C16.2663 14.2545 16.0543 14.1667 15.8333 14.1667H7.13083C6.61505 14.1652 6.11233 14.0043 5.69161 13.7059C5.27089 13.4075 4.95276 12.9863 4.78083 12.5H14.7142C15.6911 12.5001 16.6369 12.1569 17.3865 11.5304C18.1361 10.9039 18.6417 10.0339 18.815 9.0725L19.4692 5.44417C19.5345 5.08417 19.5198 4.71422 19.4262 4.36053C19.3326 4.00684 19.1623 3.67806 18.9275 3.3975ZM17.8333 5.14833L17.1783 8.77667C17.0743 9.35417 16.7704 9.87666 16.3199 10.2527C15.8694 10.6287 15.301 10.8342 14.7142 10.8333H4.51583L3.73167 4.16667H17.0083C17.1307 4.16594 17.2518 4.19218 17.3629 4.24355C17.4741 4.29491 17.5725 4.37012 17.6513 4.46384C17.73 4.55756 17.7872 4.66748 17.8186 4.78578C17.8501 4.90409 17.8551 5.02787 17.8333 5.14833Z" fill="#10253F"></path>
+
+                                                            <path d="M5.83329 20C6.75377 20 7.49996 19.2538 7.49996 18.3333C7.49996 17.4129 6.75377 16.6667 5.83329 16.6667C4.91282 16.6667 4.16663 17.4129 4.16663 18.3333C4.16663 19.2538 4.91282 20 5.83329 20Z" fill="#10253F"></path>
+
+                                                            <path d="M14.1667 20C15.0871 20 15.8333 19.2538 15.8333 18.3333C15.8333 17.4129 15.0871 16.6667 14.1667 16.6667C13.2462 16.6667 12.5 17.4129 12.5 18.3333C12.5 19.2538 13.2462 20 14.1667 20Z" fill="#10253F"></path>
+
+                                                            </g>
+
+                                                            <defs>
+
+                                                            <clipPath id="clip0_1_1371">
+
+                                                            <rect width="20" height="20" fill="white"></rect>
+
+                                                            </clipPath>
+
+                                                            </defs>
+
+                                                            </svg>
+
+                                                            </button>
+
+                                                        </form>
+
+                                                    <?php endif; ?>
+
+                                                <?php else:?>
+
+                                                    <?php if ($_item->isAvailable()):?>
+
+                                                        <div class="stock available">
+
+                                                            <span><?= $block->escapeHtml(__('In stock')) ?></span>
+
+                                                        </div>
+
+                                                    <?php else:?>
+
+                                                        <div class="stock unavailable">
+
+                                                            <span><?= $block->escapeHtml(__('Out of stock')) ?></span>
+
+                                                        </div>
+
+                                                    <?php endif; ?>
+
+                                                <?php endif; ?>
+
+                                                </div>
+
+                                            <?php endif; ?>
+
+
+
+                                            <?php if ($showAddTo):?>
+
+                                                <div class="secondary-addto-links actions-secondary"
+
+                                                     data-role="add-to-links">
+
+                                                    <?php if ($addToBlock = $block->getChildBlock('addto')):?>
+
+                                                        <?= $addToBlock->setProduct($_item)->getChildHtml() ?>
+
+                                                    <?php endif; ?>
+
+                                                </div>
+
+                                            <?php endif; ?>
+
+                                        </div>
+
+                                        </div>
+
+                                        <?php // phpcs:enable ?>
+
+                                    <?php endif; ?>
+
+                                </div>
+
+                            </div>
+
+                            </li>
+
+                        <?php endforeach ?>
+
+                    </ol>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <?php if (!$block->isRedirectToCartEnabled() && $_item):?>
+
+            <script type="text/x-magento-init">
+
+            {
+
+                "[data-role=tocart-form], .form.map.checkout": {
+
+                    "catalogAddToCart": {
+
+                        "product_sku": "<?= $block->escapeJs($_item->getSku()) ?>"
+
+                    }
+
+                }
+
+            }
+
+            </script>
+
+        <?php endif;?>
+
+        <?php endif;?>
+

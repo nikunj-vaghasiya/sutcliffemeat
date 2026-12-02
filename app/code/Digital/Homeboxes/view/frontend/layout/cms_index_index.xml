@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="Digital_Base::css/swiper-bundle.min.css"/>
+        <!-- <css src="Digital_Homeboxes::css/swiperboxes.css"/> -->
+        <!-- <css src="Digital_Homeboxes::css/homeboxes.css"/> -->
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <container name="homeboxes" htmlTag="section" htmlClass="digital-homeboxes" after="usp-section">
+                <block class="Digital\Homeboxes\Block\Boxes" ifconfig="homeboxes_section/general/enable" name="homeboxes.block.slider" template="Digital_Homeboxes::boxes.phtml"/>
+            </container>
+        </referenceContainer>
+    </body>
+</page>

@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../Magento/Backend/etc/menu.xsd">
+    <menu>
+			
+        <add id="Digital_Deliverydays::parent" title="Delivery Days" module="Digital_Deliverydays" sortOrder="26" resource="Digital_Deliverydays::parent" parent="Digital_Base::23Digital"/>
+		
+		<add id="Digital_Deliverydays::deliverydays" title="Manage Delivery Days" module="Digital_Deliverydays" sortOrder="27" action="deliverydays/deliverydays" resource="Digital_Deliverydays::deliverydays" parent="Digital_Deliverydays::parent" />
+		
+    </menu>
+</config>

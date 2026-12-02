@@ -1,0 +1,14 @@
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+<body>
+    <!-- <referenceBlock name="product.price.render.wishlist">
+        <arguments>
+            <argument name="price_type_code" xsi:type="string">final_price</argument>
+            <argument name="price_label" xsi:type="boolean">false</argument>
+        </arguments>
+    </referenceBlock> -->
+    <referenceBlock name="customer.wishlist.item.review" remove="true" />
+    <referenceBlock name="customer.wishlist.item.options" remove="true" />
+    <!-- <referenceBlock name="customer.wishlist.button.update" remove="true" /> -->
+    <referenceBlock name="customer.wishlist.item.comment" remove="true" />
+</body>
+</page>

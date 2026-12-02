@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../Config/etc/system_file.xsd">
+<system>
+	<section id="suppliers_section" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+		<label>Suppliers</label>
+		<tab>digital</tab>
+		<!-- resource tag name which we have to defined in the acl.xml -->
+		<resource>Digital_Suppliers::settings</resource>
+		<group id="general" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+			<label>Configuration</label>
+			<field id="enable" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+				<label>Enable</label>
+				<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+			</field>
+			<field id="title" translate="label" type="text" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1">
+	            <label>Title</label>
+	            <comment>Entered title visible on frontend section, if empty then title removed from frontend.</comment>
+	        </field>
+	        <field id="suppliers_limit" translate="label" type="text" sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="1">
+	            <label>Suppliers Limit</label>
+	            <comment>Enter The limit of suppliers to display on frontend.</comment>
+	            <validate>validate-no-empty</validate>
+	        </field>
+	        <field id="main_banner" translate="label" type="image" sortOrder="7" showInDefault="1" showInWebsite="1" showInStore="1">
+                        <label>Main Banner</label>
+                        <backend_model>Magento\Config\Model\Config\Backend\Image</backend_model>
+                        <upload_dir config="system/filesystem/media" scope_info="1">wysiwyg/enquiry</upload_dir>
+                        <base_url type="media" scope_info="1">wysiwyg/enquiry</base_url>
+                        <comment>Image Dimension: W1920px * H350px</comment>
+                </field>
+		</group>
+	</section>
+</system>
+</config>

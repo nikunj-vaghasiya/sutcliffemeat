@@ -1,0 +1,245 @@
+Add,Add
+"Match Expression","Match Expression"
+"Replace Expression","Replace Expression"
+"Replace Char","Replace Char"
+"Find word","Find word"
+"Replace with","Replace with"
+Word,Word
+"Search Indexes","Search Indexes"
+"Products Boost Rules","Products Boost Rules"
+"Manage Synonyms","Manage Synonyms"
+"Manage Stopwords","Manage Stopwords"
+"Manage Landing Pages","Manage Landing Pages"
+Configuration,Configuration
+"Child block %1 does not exist","Child block %1 does not exist"
+"Score Rules","Score Rules"
+"Validate Search","Validate Search"
+"The search index has been deleted.","The search index has been deleted."
+"This search index no longer exists.","This search index no longer exists."
+"Edit Search Index ""%1""","Edit Search Index ""%1"""
+"New Search Index","New Search Index"
+"%1 reindex successfully completed.","%1 reindex successfully completed."
+"You have saved the search index.","You have saved the search index."
+"This rule no longer exists.","This rule no longer exists."
+"You have applied the rule.","You have applied the rule."
+"All rules were applied..","All rules were applied.."
+"The rule was removed","The rule was removed"
+"Please select rule","Please select rule"
+"Rule ""%1""","Rule ""%1"""
+"New Rule","New Rule"
+"You have saved the rule.","You have saved the rule."
+"%1 item(s) was removed","%1 item(s) was removed"
+"Please select item(s)","Please select item(s)"
+"Imported %1 stopword(s).","Imported %1 stopword(s)."
+"%1 errors.","%1 errors."
+%1,%1
+"This stopword no longer exists.","This stopword no longer exists."
+"Stopword ""%1""","Stopword ""%1"""
+"New Stopword","New Stopword"
+"Import Stopwords","Import Stopwords"
+"You have saved the stopword.","You have saved the stopword."
+"Imported %1 synonym(s).","Imported %1 synonym(s)."
+"Import Synonyms","Import Synonyms"
+Title,Title
+"Content Heading","Content Heading"
+Content,Content
+"Meta Title","Meta Title"
+"Meta Description","Meta Description"
+Tags,Tags
+"Short Content","Short Content"
+"Full Content","Full Content"
+"Short Answer","Short Answer"
+"Full Answer","Full Answer"
+"Post Title","Post Title"
+"Post Content","Post Content"
+"Post Excerpt","Post Excerpt"
+"Short Definiton","Short Definiton"
+Definition,Definition
+"Meta Keywords","Meta Keywords"
+"Attribute value (option)","Attribute value (option)"
+Name,Name
+Description,Description
+"Page Title","Page Title"
+"CMS Block","CMS Block"
+"Query Text","Query Text"
+"Short Description","Short Description"
+"Created At / Jan-Feb","Created At / Jan-Feb"
+"Created At / Feb-Jan","Created At / Feb-Jan"
+"Brand Label","Brand Label"
+ID,ID
+"Event Location","Event Location"
+"Registrant First Name","Registrant First Name"
+"Registrant Last Name","Registrant Last Name"
+"Co-Registrant First Name","Co-Registrant First Name"
+"Co-Registrant Last Name","Co-Registrant Last Name"
+"Registrant email","Registrant email"
+"Page Keywords","Page Keywords"
+"Page Description","Page Description"
+"Expression does not contain field '%1'","Expression does not contain field '%1'"
+"Invalid regular expression: ""%1"".","Invalid regular expression: ""%1""."
+"AND (preferable)","AND (preferable)"
+OR,OR
+"Enabled (*word*)","Enabled (*word*)"
+"Enabled at end (word*)","Enabled at end (word*)"
+"Enabled at start (*word)","Enabled at start (*word)"
+Disabled,Disabled
+Relevance,Relevance
+Search,Search
+"Conditions Combination","Conditions Combination"
+"Product Attribute","Product Attribute"
+"The page you requested was not found, but we have searched for relevant content.","The page you requested was not found, but we have searched for relevant content."
+"Unable to save the following synonym group: %1","Unable to save the following synonym group: %1"
+"The term %1 can't use only special symbols.","The term %1 can't use only special symbols."
+"Search across %1 products","Search across %1 products"
+"found %1 products","found %1 products"
+"There are products that match a few boost rules. Please adjust your rules to avoid overlap.","There are products that match a few boost rules. Please adjust your rules to avoid overlap."
+"The file is empty or doesn't exists.","The file is empty or doesn't exists."
+"File is too large. Please use CLI interface (bin/magento mirasvit:search:synonym --file EN.csv --store 1)","File is too large. Please use CLI interface (bin/magento mirasvit:search:synonym --file EN.csv --store 1)"
+Back,Back
+Delete,Delete
+"Are you sure you want to do this?","Are you sure you want to do this?"
+Reset,Reset
+"Save and Continue Edit","Save and Continue Edit"
+Save,Save
+Edit,Edit
+Reindex,Reindex
+"Delete index?","Delete index?"
+Ready,Ready
+"Reindex Required","Reindex Required"
+"Apply the rule only for the following products: ","Apply the rule only for the following products: "
+Preview,Preview
+"Apply Now","Apply Now"
+Apply,Apply
+"Delete rule?","Delete rule?"
+"initial score","initial score"
+"product popularity (orders)","product popularity (orders)"
+"product rating (reviews)","product rating (reviews)"
+"Increase by","Increase by"
+"Decrease by","Decrease by"
+times,times
+points,points
+Import,Import
+"Delete stopword?","Delete stopword?"
+"Add after","Add after"
+Registrant,Registrant
+"%1 %2","%1 %2"
+Co-Registrant,Co-Registrant
+"Event Date","Event Date"
+Location,Location
+"Read more","Read more"
+"Search In","Search In"
+"Please select other tab to see more results","Please select other tab to see more results"
+"Search Tips","Search Tips"
+"Double-check your spelling.","Double-check your spelling."
+"Try using separate words.","Try using separate words."
+"Try searching for an item that is less specific.","Try searching for an item that is less specific."
+"You can always narrow your search results later","You can always narrow your search results later"
+"Search ultimate","Search ultimate"
+"Search engine configuration","Search engine configuration"
+"Search engine type","Search engine type"
+"Query handling and processing","Query handling and processing"
+"Manage how search queries are interpreted and processed to enhance search accuracy and user experience. It includes settings for wildcard searches, automatic keyword replacements, and search logic configurations.","Manage how search queries are interpreted and processed to enhance search accuracy and user experience. It includes settings for wildcard searches, automatic keyword replacements, and search logic configurations."
+"Wildcard and query adjustments","Wildcard and query adjustments"
+"Fine-tune how partial words, special characters, and keyword modifications affect search results.","Fine-tune how partial words, special characters, and keyword modifications affect search results."
+"Wildcard search","Wildcard search"
+"Wildcard Exceptions","Wildcard Exceptions"
+"List of keywords where wildcard search doesn’t apply.","List of keywords where wildcard search doesn’t apply."
+"Automatic keyword replacement","Automatic keyword replacement"
+"Define a list of words to be automatically replaced in search queries. Multiple keywords can be added in the ""Find Word"" column, separated by commas.","Define a list of words to be automatically replaced in search queries. Multiple keywords can be added in the ""Find Word"" column, separated by commas."
+"Long-tail search expressions","Long-tail search expressions"
+"Optimizes searches with dashes or special characters (requires reindexing). <a href=""https://mirasvit.com/blog/how-to-enhance-the-search-by-sku-in-magento-2-with-long-tail-search.html"" target=""_blank"">Learn more</a>","Optimizes searches with dashes or special characters (requires reindexing). <a href=""https://mirasvit.com/blog/how-to-enhance-the-search-by-sku-in-magento-2-with-long-tail-search.html"" target=""_blank"">Learn more</a>"
+"Search logic","Search logic"
+"Control how search queries are matched against indexed data to refine search precision and relevance.","Control how search queries are matched against indexed data to refine search precision and relevance."
+"Search query match mode","Search query match mode"
+"Defines whether the search is based on a partial query or a full match.","Defines whether the search is based on a partial query or a full match."
+"Set <b>AND</b> to show results where all requested keywords are found in the respective attributes. Set <b>OR</b> to show results when at least one of the requested keywords is found.","Set <b>AND</b> to show results where all requested keywords are found in the respective attributes. Set <b>OR</b> to show results when at least one of the requested keywords is found."
+"Search results and display","Search results and display"
+"Search refinements and visibility","Search refinements and visibility"
+"Customize how search results appear.","Customize how search results appear."
+"Highlight keywords in results","Highlight keywords in results"
+"Highlights matched keywords for better visibility.","Highlights matched keywords for better visibility."
+"Show ""Search in"" filter","Show ""Search in"" filter"
+"Enables filtering search results by category.","Enables filtering search results by category."
+"Display search indexes as tabs (result threshold)","Display search indexes as tabs (result threshold)"
+"Displays search results as tabs based on content type (e.g., products, CMS pages) when results exceed a defined threshold. To always display results in tabs, enter 0 or leave the field empty.","Displays search results as tabs based on content type (e.g., products, CMS pages) when results exceed a defined threshold. To always display results in tabs, enter 0 or leave the field empty."
+"Category page search","Category page search"
+"Manage search functionality on category pages.","Manage search functionality on category pages."
+"Show search bar on category pages","Show search bar on category pages"
+"Adds a search bar to category pages.","Adds a search bar to category pages."
+"Minimum products for category search bar","Minimum products for category search bar"
+"Defines the minimum product count required to display the search bar.","Defines the minimum product count required to display the search bar."
+"Navigation and redirection","Navigation and redirection"
+"Redirection rules","Redirection rules"
+"Define automatic redirection behaviors.","Define automatic redirection behaviors."
+"Redirect 404 pages to search results","Redirect 404 pages to search results"
+"Redirects users from 404 pages to relevant search results.","Redirects users from 404 pages to relevant search results."
+"Auto-redirect for single result","Auto-redirect for single result"
+"Automatically navigates to a product if it’s the only match.","Automatically navigates to a product if it’s the only match."
+"SEO and external search","SEO and external search"
+"Optimize search visibility for external engines.","Optimize search visibility for external engines."
+"Enable Google sitelinks search","Enable Google sitelinks search"
+"Adds a Sitelink Search Box to the Google search results page.","Adds a Sitelink Search Box to the Google search results page."
+"Multi-store and cross-store search","Multi-store and cross-store search"
+"Manage search functionality across multiple store views, allowing customers to find relevant results across different stores.","Manage search functionality across multiple store views, allowing customers to find relevant results across different stores."
+"Enable cross-store search","Enable cross-store search"
+"Displays results in tabs for each store view. <i>Note:</i> Works only on the search results page. Autocomplete remains store-specific.","Displays results in tabs for each store view. <i>Note:</i> Works only on the search results page. Autocomplete remains store-specific."
+Stores,Stores
+"Content indexing and search optimization","Content indexing and search optimization"
+"Configure content indexing settings to enhance search accuracy and performance.","Configure content indexing settings to enhance search accuracy and performance."
+"Index CMS widgets","Index CMS widgets"
+"Includes Magento CMS widgets in search results.","Includes Magento CMS widgets in search results."
+"Normalize accented characters","Normalize accented characters"
+"Converts accented characters to plain text for Elasticsearch.","Converts accented characters to plain text for Elasticsearch."
+"Search tracking and analytics","Search tracking and analytics"
+"Ignored IPs for tracking","Ignored IPs for tracking"
+"Excludes specified IPs from search analytics.","Excludes specified IPs from search analytics."
+"Set <b>213.180.203.242,114.119.135.84</b> to exclude a few specified IPs from analytics","Set <b>213.180.203.242,114.119.135.84</b> to exclude a few specified IPs from analytics"
+"General Information","General Information"
+Type,Type
+Active,Active
+Position,Position
+"Sort By","Sort By"
+"Searchable Content","Searchable Content"
+"Search by parent categories names","Search by parent categories names"
+"Search by child products","Search by child products"
+"For bundles, grouped and configurable products","For bundles, grouped and configurable products"
+"Search by product id","Search by product id"
+"Search by custom options","Search by custom options"
+"Exclude out of stock products","Exclude out of stock products"
+"Database Connection Name","Database Connection Name"
+"Table Prefix","Table Prefix"
+"Url Template","Url Template"
+Attribute,Attribute
+"Available attributes only with the option ""Visible in Advanced Search"" equal ""Yes""","Available attributes only with the option ""Visible in Advanced Search"" equal ""Yes"""
+"Ignored Categories","Ignored Categories"
+"Include Empty Categories","Include Empty Categories"
+"Ignored CMS Pages","Ignored CMS Pages"
+"Add New Index","Add New Index"
+Status,Status
+"Conditions are applicable for attributes with ""Use for Promo Rule Conditions"" option enabled only","Conditions are applicable for attributes with ""Use for Promo Rule Conditions"" option enabled only"
+from,from
+To,To
+to,to
+Store,Store
+"Score Factor","Score Factor"
+" After the initial search, all products have a score between 0...100 points. The score depends on the relevance to the search query. You can change it here."," After the initial search, all products have a score between 0...100 points. The score depends on the relevance to the search query. You can change it here."
+Conditions,Conditions
+"Apply Rules","Apply Rules"
+"Add New Rule","Add New Rule"
+"Is Active","Is Active"
+"Active From","Active From"
+"Active To","Active To"
+"Store View","Store View"
+Thumbnail,Thumbnail
+"Attribute Set","Attribute Set"
+SKU,SKU
+Price,Price
+Quantity,Quantity
+Stopword,Stopword
+Dictionary,Dictionary
+"Add New Stopword","Add New Stopword"
+"Delete items","Delete items"
+"Are you sure you want to delete selected items?","Are you sure you want to delete selected items?"
+Validation,Validation
+"Search term","Search term"
+"Entity ID","Entity ID"

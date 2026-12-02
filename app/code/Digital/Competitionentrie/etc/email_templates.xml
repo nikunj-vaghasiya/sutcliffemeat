@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="competitionentrie_view_email_template" label="Competitionentrie Enquiry Email" file="competition_form.html" type="html" module="Digital_Competitionentrie" area="frontend"/>
+     <template id="competitionentrie_view_admin_email" label="Competitionentrie Enquiry Email to Admin" file="competition_email_admin.html" type="html" module="Digital_Competitionentrie" area="frontend"/>
+</config>

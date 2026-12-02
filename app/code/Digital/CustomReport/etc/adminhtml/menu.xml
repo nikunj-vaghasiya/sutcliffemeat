@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+
+  <menu>
+
+	<add id="Digital_CustomReport::parent" title="Custom Reports" module="Digital_CustomReport" sortOrder="150" resource="Digital_CustomReport::bakeryreport" parent="Digital_Base::23Digital" />
+
+
+    <add id="Digital_CustomReport::report_orderitemreport" title="Manage Pick List" module="Digital_CustomReport" sortOrder="11" parent="Digital_CustomReport::parent" action="digitalcustomreport/ordereditem" resource="Digital_CustomReport::bakeryreport" />
+
+ </menu>
+
+</config>
+

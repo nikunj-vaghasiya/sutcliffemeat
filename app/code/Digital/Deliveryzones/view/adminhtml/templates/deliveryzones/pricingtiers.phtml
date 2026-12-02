@@ -1,0 +1,185 @@
+
+<?php 	$deliveryzones_id = $this->getRequest()->getParam('deliveryzones_id');
+
+		$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+
+		$DeliveryzonesCollection = $objectManager->create('Digital\Deliveryzones\Model\ResourceModel\Deliveryzonesprice\Collection')
+                                    ->addFieldToFilter('zone_id', $deliveryzones_id);
+          
+
+?>
+
+
+
+<div class="field field-box">
+
+            <div class="field-box-inner pricingtiers">
+
+                <div class="input-box-file" id="tdynamic_field">
+
+                	<?php $c = 0; foreach($DeliveryzonesCollection as $post_item){
+
+                		  if($post_item['cartvalue']!='' && $post_item['price']!='')
+
+                		  { $c++; ?>
+
+                		  	<div id="<?php echo 'trow'.$c; ?>" class="filetext <?php echo 'filename'.$c; ?>">
+
+
+                            <div class="input-wrap">
+                		  		<input name="<?php echo 'cartvalue'.$c; ?>" id="<?php echo 'cartvalue'.$c; ?>" title="Minimum Cart Value" class="input-text" type="text" data-validate="{required:true}" placeholder="Minimum Cart Value*" maxlength="50" value="<?php echo $post_item['cartvalue']; ?>">
+                            </div>
+
+
+                            <div class="input-wrap">
+                		  		<input name="<?php echo 'price'.$c; ?>" id="<?php echo 'price'.$c; ?>" title="Price" class="input-text" type="text" data-validate="{required:true}" placeholder="Price*" maxlength="8" value="<?php echo $post_item['price']; ?>" >
+                            </div>
+
+
+                		  		<div class="delete-more"><a class="tbtn_remove" id="<?php echo $c; ?>" href="javascript:void(0);" title="Remove">Remove</a></div>
+
+                		  	</div>
+
+
+
+                	<?php }  } ?>
+
+                        
+
+                </div>
+
+                <?php if($deliveryzones_id){ ?>
+                <div class="add-delete-btns cf">
+                    <div class="add-more"><a href="javascript:void(0);" id="tadd" title="Add more">Add Row</a></div>
+                </div>
+                <?php } ?>
+
+            </div>            
+
+        </div>
+
+
+
+        <?php $counter = 10; ?>
+
+      <input type="hidden" name="tcounter" id="tcounter" value="<?= $block->escapeHtmlAttr($counter); ?>"  />
+
+
+
+
+
+<script type="text/javascript">        
+
+ 
+
+    jQuery(document).ready(function(){
+
+         var i = <?php echo $c; ?>;  
+
+         var counter = <?php echo $counter; ?>;
+
+          jQuery('#tadd').click(function(){
+
+           if(i<counter){  
+
+           i++;
+
+jQuery('#tdynamic_field').append('<div id="trow'+i+'" class="filetext filename'+i+'"><div class="input-wrap"><input name="cartvalue'+i+'" id="cartvalue'+i+'" title="Minimum Cart Value" class="input-text" type="text" data-validate="{required:true}" placeholder="Minimum Cart Value*" maxlength="10" /></div><div class="input-wrap"> <input name="price'+i+'" id="price'+i+'" title="Price" class="input-text" type="text" data-validate="{required:true}" placeholder="Price*" maxlength="10"></div><div class="delete-more" ><a class="tbtn_remove" id="'+i+'" href="javascript:void(0);" title="Remove">Remove</a></div>');  
+
+            
+
+            if(i>=counter){
+
+                jQuery(this).hide();
+
+            }
+
+
+
+            }
+
+            else{
+
+                jQuery(this).hide();
+
+            }    
+
+        });
+
+    
+
+          jQuery(document).on('click', '.tbtn_remove', function(){  
+
+            i--;
+
+           var button_id = jQuery(this).attr("id");   
+
+              jQuery('#trow'+button_id+'').remove();  
+
+              jQuery("#tadd").show();
+
+        });
+
+    });
+
+</script>
+
+
+
+<style>
+
+	.filetext { float: left; width: 100%; }
+
+	.delete-more { float: right; width: 50%; margin: -20px 0;}
+
+	.add-more a {
+
+	min-width: 160px;
+
+    height: 40px;
+
+    background: #0d243e;
+
+    line-height: 40px;
+
+    color: #fff;
+
+    text-transform: uppercase;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    padding: 0 15px;
+
+    display: inline-block;
+
+    vertical-align: top;
+
+    -webkit-transition: all .5sease;
+
+    -moz-transition: all .5s ease;
+
+    transition: all .5sease;
+
+    position: relative;
+
+    text-align: center;
+
+    float: right;
+
+    margin: 20px 0;
+
+}
+
+.field-box-inner .input-box-file .filetext label.mage-error { width: auto; margin-bottom: 5px; position: absolute; left: 10px; padding: 3px 5px; }
+.field-box-inner .input-box-file .filetext input { margin-bottom: 4px; }
+.field-box-inner .input-box-file .filetext { display: flex; flex-wrap: wrap; float: none; margin: 0 -10px 25px -10px; align-items: center; }
+.field-box-inner .input-box-file .filetext .input-wrap { position: relative; width: 250px; }
+.field-box-inner .input-box-file .filetext .input-wrap input { width: 100%; margin-bottom: 0 !important; }
+.field-box-inner .input-box-file .filetext > * { padding: 0 10px; }
+.field-box-inner .input-box-file .filetext .delete-more { width: auto !important; float: none; margin: 0; }
+
+</style>

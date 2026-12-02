@@ -1,0 +1,56 @@
+<?php
+$isModuleEnabled = $block->getMeatcutsHelper()->isEnabled();
+$meatcutsHelper = $block->getMeatcutsHelper();
+
+if ($isModuleEnabled) {
+$cutsData = $block->getCutsCollections();
+?>
+	<?= $this->getChildHtml('meatcuts_nav_tabs') ?>
+	<div class="meatcuts-content-main">
+		<div class="meatcuts-left-section">
+			<div class="cuts-main-image">
+				<?php if ($cutsData->getImage()) { ?>
+					<?php $imageUrl = $meatcutsHelper->getMeatcutsCutsImage($cutsData->getImage()); ?>
+					<img src="<?= $block->escapeUrl($imageUrl) ?>" alt="<?= $block->escapeHtml($cutsData->getName()) ?>" />
+				<?php } ?>
+			</div>
+		</div>
+		<div class="meatcuts-right-section">
+			<div class="page-title-wrapper">
+				<h2 class="page-title-wrapper"><span><?= $block->escapeHtml($cutsData->getTitle()) ?></span></h2>
+			</div>
+			<div class="meatcuts-desctiption">
+				<?= $meatcutsHelper->getFilterHtmlContent($cutsData->getContent()) ?>
+			</div>
+			<?php if ($cutsData->getCookingTips() != "" && !is_null($cutsData->getCookingTips())) { ?>
+			<div class="cooking-tips-main">
+			    <div class="tips-title">
+			        <span>Cooking Tips</span>
+			    </div>
+			    <?php $cookingTipsData = $block->getCookingTipsCollections($cutsData->getCookingTips()); ?>
+					<div class="tips-contain">
+						<?php foreach ($cookingTipsData as $tips) { ?>
+							<div class="tips-contain-wraper">
+		                        <span class="img">
+		                        	<?php if ($tips->getImage()) { ?>
+										<?php $tipsImageUrl = $meatcutsHelper->getMeatcutsTipsImage($tips->getImage()); ?>
+										<img src="<?= $block->escapeUrl($tipsImageUrl) ?>" alt="<?= $block->escapeHtml($tips->getTitle()) ?>">
+									<?php } ?>
+		                        </span>
+		                        <span class="tips-label"><?= $block->escapeHtml($tips->getTitle()) ?></span>
+		                    </div>
+						<?php } ?>
+					</div>
+			</div>
+			<?php } ?>
+			<div class="meatcuts-back-btn">
+				<?php $categoryData = $block->getCutsCategoryCollections(); ?>
+				<?php $categoryUrl = $block->getBaseUrl().$categoryData->getUrl(); ?>
+				<a href="<?= $block->escapeUrl($categoryUrl) ?>" class="action back">
+					<svg class="back-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20"><g id="_01_align_center" data-name="01 align center"><path d="M24,13l0-2-21.445.031L6.877,6.707,5.463,5.293.877,9.879a3,3,0,0,0,0,4.242l4.586,4.586,1.414-1.414L2.615,13.031Z"></path></g></svg>
+					<span>Return to the <?= $block->escapeHtml($categoryData->getName()) ?> section</span>
+				</a>
+			</div>
+		</div>
+	</div>
+<?php } ?>

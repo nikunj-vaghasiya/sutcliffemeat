@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <title>Careers</title>
+        <css src="Digital_Base::css/swiper-bundle.min.css"/>
+        <css src="css/cms-page.css"/>
+        <css src="css/homepage.css" />
+    </head>
+    <body>
+        <referenceContainer name="content">
+        	<container name="div.contact.form" htmlTag="div" htmlClass="contactus-form">
+            	<block cacheable="false" class="Digital\Careers\Block\CareersForm" name="contactus.form" template="Digital_Careers::form.phtml" after="Contactus">
+                    <arguments>
+                        <argument name="view_model" xsi:type="object">Digital\Careers\ViewModel\UserDataProvider</argument>
+                    </arguments>
+                </block>
+            </container>
+
+             <container name="free-delivery-section" htmlTag="section" htmlClass="free-delivery-section content_img_wrapper" after="free-delivery-section"> 
+                <block class="Magento\Cms\Block\Block" name="free_delivery">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">free_delivery</argument>
+                    </arguments>
+                </block>
+            </container>
+
+            <container name="discover-difference-section" htmlTag="section" htmlClass="discover-difference-section section_padding content_img_wrapper" after="category.top.section"> 
+                <block class="Magento\Cms\Block\Block" name="discover_difference">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">discover_the_difference</argument>
+                    </arguments>
+                </block>
+            </container>
+        </referenceContainer>
+        <referenceBlock name="breadcrumbs">
+            <action method="addCrumb">
+                <argument name="crumbName" xsi:type="string">Home</argument>
+                <argument name="crumbInfo" xsi:type="array">
+                    <item name="title" xsi:type="string">Home</item>
+                    <item name="label" xsi:type="string">Home</item>
+                    <item name="link" xsi:type="string">{{baseUrl}}</item>
+                </argument>
+            </action>
+            <action method="addCrumb">
+                <argument name="crumbName" xsi:type="string">Careers</argument>
+                <argument name="crumbInfo" xsi:type="array">
+                    <item name="title" xsi:type="string">Careers</item>
+                    <item name="label" xsi:type="string">Careers</item>
+                </argument>
+            </action>
+        </referenceBlock>
+
+        <referenceBlock name="page.top">
+            <container name="category.top.section" label="category.top.section" as="category.top.section" htmlTag="div" htmlClass="category-top-section" before="breadcrumbs">                    
+                <block class="Digital\Careers\Block\CareersForm" name="main.banner" template="Digital_Careers::main-banner.phtml" cacheable="false" />
+                <container name="category.top.section.breadcrumbs" label="category.top.section.breadcrumbs" as="category.top.section.breadcrumbs" htmlTag="div" htmlClass="category-breadcrumbs-wrapper" after="-">
+                        
+                </container>
+            </container>
+        </referenceBlock>
+        
+        <move element="page.main.title" destination="category.top.section.breadcrumbs" before="-"/>
+
+
+
+        
+    </body>
+</page>

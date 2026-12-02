@@ -1,0 +1,10 @@
+<?php
+/**
+ * @var \Amasty\Storelocator\Block\View\Location $block
+ */
+$location = $block->getCurrentLocation();
+?>
+
+<?php if ($location && $location->getDescription()): ?>
+        <?= $location->getDescription(); ?>
+<?php endif; ?>

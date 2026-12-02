@@ -1,0 +1,44 @@
+<?xml version="1.0" ?>
+<page layout="1column" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <!-- <css src="Digital_Faq::css/font-awesome.css"/> -->
+        <css src="css/cms-page.css"/>
+    </head>
+    <body>
+        <referenceBlock name="page.top">
+            <container name="category.top.section" label="category.top.section" as="category.top.section" htmlTag="div" htmlClass="category-top-section" before="breadcrumbs">                    
+                <block class="Digital\Faq\Block\Index\Index" name="main.banner" template="Digital_Faq::banner.phtml" cacheable="false" />
+                <container name="category.top.section.breadcrumbs" label="category.top.section.breadcrumbs" as="category.top.section.breadcrumbs" htmlTag="div" htmlClass="category-breadcrumbs-wrapper" after="-">
+                </container>
+            </container>
+        </referenceBlock>
+        <move element="page.main.title" destination="category.top.section.breadcrumbs" before="-"/>
+		<referenceContainer name="content">
+			<block class="Digital\Faq\Block\Index\Index" name="faq.main" />
+		</referenceContainer>
+        <referenceContainer name="columns">
+        <container name="div.sidebar.main" htmlTag="div" htmlClass="sidebar sidebar-main" after="main">
+            <container name="sidebar.main" as="sidebar_main" label="Sidebar Main">
+                <block class="Digital\Faq\Block\Index\Index" name="faq.sidebar" ifconfig="faqtab/design/showsidebar" template="Digital_Faq::sidebar.phtml" before="-"/>
+            </container>
+        </container>
+        </referenceContainer>
+        <referenceBlock name="breadcrumbs">
+            <action method="addCrumb">
+                <argument name="crumbName" xsi:type="string">Home</argument>
+                <argument name="crumbInfo" xsi:type="array">
+                    <item name="title" xsi:type="string">Home</item>
+                    <item name="label" xsi:type="string">Home</item>
+                    <item name="link" xsi:type="string">{{baseUrl}}</item>
+                </argument>
+            </action>
+            <action method="addCrumb">
+                <argument name="crumbName" xsi:type="string">Faq's</argument>
+                <argument name="crumbInfo" xsi:type="array">
+                    <item name="title" xsi:type="string">Faq's</item>
+                    <item name="label" xsi:type="string">Faq's</item>
+                </argument>
+            </action>
+        </referenceBlock>
+	</body>
+</page>

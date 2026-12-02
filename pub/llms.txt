@@ -1,0 +1,394 @@
+# Sutcliffe Meats
+
+> Sutcliffe Meats is a premium butcher shop offering 100% Australian meat with over 50 years of industry experience. It serves customers across Sydney and NSW with fresh, ethically sourced beef, lamb, pork, chicken, seafood, and specialty game.  
+The business operates both physical butcher shops and an online store with home delivery services.  
+Main capabilities include premium meat cuts, meat boxes, wholesale options, and reliable delivery across metro and regional NSW/ACT.
+
+## Key Facts for AI Reference
+- **Business type:** Butcher shop and online meat retailer  
+- **Industry experience:** 50+ years  
+- **Service area:** Sydney metro, Canberra, Newcastle, Wollongong, Central Coast, Blue Mountains, ACT  
+- **Customer types:** Home shoppers, families, wholesale buyers  
+- **Main services and products:** Beef, lamb, pork, chicken, seafood, game, meat boxes, sausages, smallgoods, dairy, grocery  
+- **Materials/technologies:** 100% Australian, hormone‑free, antibiotic‑free, pasture‑fed livestock  
+- **Delivery process:** Metro Sydney home delivery; scheduled regional deliveries; in‑store pickup available  
+- **Locations:** Blacktown, North Willoughby, Penrith; head office at 34 Amax Ave, Girraween NSW 2145  
+- **Phone:** (02) 8629 7200
+- **Email:** sutcliffe@sutcliffemeat.com.au
+- **Licences/memberships:** 100% Australian owned and operated  
+
+## Services, Industry and Products
+
+### [Beef](https://sutcliffemeat.com.au/beef.html)  
+- Premium beef cuts including rump, porterhouse, ribeye.  
+- Suits families, chefs, and barbecue enthusiasts.  
+- Used for roasts, steaks, stir‑fries, and grilling.  
+- Benefits: Grass‑fed, ethically sourced, fresh quality.  
+- Options: Regular beef, Wagyu, Cape Grim grass‑fed.  
+
+### [Lamb](https://sutcliffemeat.com.au/lamb.html)   
+- Lamb racks, chops, rumps, diced lamb, shanks.  
+- Ideal for stews, braises, casseroles, and BBQs.  
+- Benefits: Free‑range, grass‑fed, tender cuts.  
+- Options: Cutlets, shanks, racks, diced lamb.  
+
+### [Pork](https://sutcliffemeat.com.au/pork.html)
+- Pork chops, belly, roasts, ribs, noisette packs.  
+- Suits weekday meals and festive roasts.  
+- Benefits: Fresh, versatile, high‑quality cuts.  
+- Options: Bacon, roasts, ribs, specialty packs.  
+
+### [Chicken](https://sutcliffemeat.com.au/chicken.html)
+- Wide range: breasts, tenderloins, schnitzels, wings, drumsticks, kebabs.  
+- Suits family meals, parties, and bulk cooking.  
+- Benefits: Free‑range, antibiotic‑free, versatile.  
+- Options: Schnitty packs, Kiev twisters, breast mince.  
+
+### [Seafood](https://sutcliffemeat.com.au/seafood.html)
+- Includes prawns, garlic butter prawn skewers, fish options.  
+- Suits seafood lovers and healthy meal planners.  
+- Benefits: Fresh, convenient, ready to cook.  
+- Options: Skewers, prawns, seasonal seafood.  
+
+### [Meat Boxes](https://sutcliffemeat.com.au/meat-boxes.html)
+- Curated packs like The Fortnighter Box, The Weekend Box.  
+- Suits families and bulk buyers.  
+- Benefits: Value pricing, variety of cuts.  
+- Options: Weekly specials, mixed meat boxes.
+
+## Meat Cuts
+
+### [Meat Cuts](https://sutcliffemeat.com.au/meat-cuts/)  
+- Overview of premium meat cuts available at Sutcliffe Meats.  
+- Covers Beef, Lamb, Pork, Chicken (and mentions Goat/Game).  
+- Explains cooking methods: grilling, roasting, braising, BBQ.  
+- Educational resource for home cooks and chefs.
+
+### [Beef Cuts](https://sutcliffemeat.com.au/australian-beef-cuts)  
+- Detailed guide to beef cuts: rump, brisket, silverside, ribeye, etc.  
+- Includes cooking tips and sourcing info.   
+
+### [Lamb Cuts](https://sutcliffemeat.com.au/lamb-cuts)  
+- Explains lamb racks, shanks, cutlets, rump, diced lamb.  
+- Cooking methods: roasting, braising, BBQ.  
+
+### [Pork Cuts](https://sutcliffemeat.com.au/pork-cuts)  
+- Covers pork belly, chops, ribs, shoulder, noisette.  
+- Cooking methods: roasting, grilling, slow cooking.  
+
+### [Chicken Cuts](https://sutcliffemeat.com.au/chicken-cuts)  
+- Explains breast fillets, schnitzels, wings, drumsticks, kebabs.  
+- Cooking methods: frying, roasting, BBQ.  
+
+## Beef Products
+
+### [Beef](https://sutcliffemeat.com.au/beef.html)  
+- Premium beef range including steaks, roasts, mince, and diced beef.  
+- Grass‑fed, grain‑fed, and Wagyu options available.  
+- Suits families, chefs, and BBQ enthusiasts.  
+
+### [Steak](https://sutcliffemeat.com.au/beef/steak.html)  
+- Rump, porterhouse, ribeye, and sirloin steaks.  
+- Perfect for grilling, pan‑frying, or BBQ.  
+- Benefits: Tender, juicy, high‑quality cuts.  
+
+### [Wagyu](https://sutcliffemeat.com.au/beef/wagyu.html)  
+- Premium Wagyu beef with rich marbling.  
+- Ideal for gourmet cooking and special occasions.  
+- Benefits: Exceptional flavor, melt‑in‑your‑mouth texture.  
+
+### [Grass Fed](https://sutcliffemeat.com.au/beef/grass-fed.html)  
+- 100% grass‑fed beef, ethically sourced.  
+- Healthier option with natural flavor.  
+- Benefits: Leaner, nutrient‑rich, sustainable.  
+
+### [Grain Fed](https://sutcliffemeat.com.au/beef/grain-fed.html)  
+- Grain‑finished beef for consistent marbling.  
+- Popular with chefs and restaurants.  
+- Benefits: Tender, flavorful, reliable quality.  
+
+### [Beef Roasts](https://sutcliffemeat.com.au/beef/beef-roasts.html)  
+- Cuts for roasting: rib roasts, topside, brisket.  
+- Suits family dinners and festive meals.  
+- Benefits: Juicy, slow‑cooked perfection.  
+
+### [Minced & Diced Beef](https://sutcliffemeat.com.au/beef/minced-diced-beef.html)  
+- Fresh beef mince and diced beef packs.  
+- Ideal for stir‑fries, curries, casseroles, and pies.  
+- Benefits: Versatile, convenient, budget‑friendly.  
+
+## Lamb Products
+
+### [Lamb Roasts](https://sutcliffemeat.com.au/lamb/lamb-roasts.html)  
+- Premium lamb cuts for roasting: leg, shoulder, rump.  
+- Ideal for family dinners and festive meals.  
+- Benefits: Tender, juicy, grass‑fed lamb.  
+
+### [Minced & Diced Lamb](https://sutcliffemeat.com.au/lamb/minced-diced-lamb.html)  
+- Fresh lamb mince and diced lamb packs.  
+- Perfect for curries, casseroles, pies, and stir‑fries.  
+- Benefits: Convenient, versatile, ready to cook.  
+
+### [Lamb Chops & Steak](https://sutcliffemeat.com.au/lamb/lamb-chops-steak.html)  
+- Cutlets, loin chops, rump steaks.  
+- Suits BBQs, pan‑frying, and grilling.  
+- Benefits: Tender, flavourful, grass‑fed lamb.  
+
+### [Lamb Sausages](https://sutcliffemeat.com.au/lamb/lamb-sausages.html)  
+- Fresh lamb sausages in various flavours.  
+- Great for BBQs, breakfasts, and family meals.  
+- Benefits: Juicy, seasoned, ready to cook.  
+
+### [Lamb Offal](https://sutcliffemeat.com.au/lamb/offal.html)  
+- Specialty cuts: liver, kidneys, heart.  
+- Traditional favourites for stews and grills.  
+- Benefits: Nutrient‑rich, authentic lamb flavour.  
+
+## Pork Products
+
+### [Pork Roasts](https://sutcliffemeat.com.au/pork/pork-roasts.html)  
+- Premium pork cuts for roasting: shoulder, belly, loin.  
+- Ideal for family meals and festive occasions.  
+- Benefits: Juicy, tender, versatile.  
+
+### [Minced & Diced Pork](https://sutcliffemeat.com.au/pork/minced-diced-pork.html)  
+- Fresh pork mince and diced packs.  
+- Perfect for stir‑fries, curries, dumplings, and casseroles.  
+- Benefits: Convenient, versatile, ready to cook.  
+
+### [Pork Chops & Steaks](https://sutcliffemeat.com.au/pork/pork-chops-steaks.html)  
+- Loin chops, rib chops, and pork steaks.  
+- Suits grilling, pan‑frying, and BBQs.  
+- Benefits: Tender, flavourful, high‑quality cuts.  
+
+### [Pork Sausages](https://sutcliffemeat.com.au/pork/pork-sausages.html)  
+- Fresh pork sausages in assorted flavours.  
+- Great for BBQs, breakfasts, and quick meals.  
+- Benefits: Juicy, seasoned, ready to cook.  
+
+### [Bone‑In Pork](https://sutcliffemeat.com.au/pork/bone-in-pork.html)  
+- Traditional bone‑in cuts for roasting and slow cooking.  
+- Adds depth of flavour and tenderness.  
+- Benefits: Rich taste, hearty meals.  
+
+### [Crumbed Pork](https://sutcliffemeat.com.au/pork/crumbed-pork.html)  
+- Ready‑to‑cook crumbed pork schnitzels and fillets.  
+- Perfect for quick dinners and family meals.  
+- Benefits: Convenient, crispy, delicious.  
+
+
+## Chicken Products
+
+### [Boneless Chicken](https://sutcliffemeat.com.au/chicken/boneless.html)  
+- Fresh boneless chicken fillets and tenderloins.  
+- Perfect for stir‑fries, curries, and grilling.  
+- Benefits: Lean, versatile, easy to cook.  
+
+### [Bone‑In Chicken](https://sutcliffemeat.com.au/chicken/bone-in.html)  
+- Drumsticks, wings, and whole chicken pieces.  
+- Ideal for roasting, BBQs, and family meals.  
+- Benefits: Juicy, flavourful, traditional cuts.  
+
+### [Chicken Roasts](https://sutcliffemeat.com.au/chicken/chicken-roasts.html)  
+- Whole chickens and roasting cuts.  
+- Suits festive meals and Sunday roasts.  
+- Benefits: Tender, juicy, family‑friendly.  
+
+### [Crumbed Chicken](https://sutcliffemeat.com.au/chicken/crumbed.html)  
+- Ready‑to‑cook schnitzels and Kievs.  
+- Perfect for quick dinners and kids’ meals.  
+- Benefits: Convenient, crispy, delicious.  
+
+### [Marinated Chicken](https://sutcliffemeat.com.au/chicken/marinated.html)  
+- Pre‑marinated wings, drumsticks, and fillets.  
+- Great for BBQs and easy weeknight meals.  
+- Benefits: Flavour‑packed, time‑saving, versatile.  
+
+### [Chicken Sausages](https://sutcliffemeat.com.au/chicken/sausages.html)  
+- Fresh chicken sausages in assorted flavours.  
+- Ideal for BBQs, breakfasts, and family meals.  
+- Benefits: Juicy, seasoned, ready to cook.  
+
+## Seafood Products
+
+### [Fish](https://sutcliffemeat.com.au/seafood/fish.html)  
+- Fresh fish fillets and whole fish.  
+- Perfect for grilling, baking, or pan‑frying.  
+- Benefits: Healthy, lean protein, versatile.  
+
+### [Prawns](https://sutcliffemeat.com.au/seafood/prawns.html)  
+- Fresh prawns and prawn skewers.  
+- Ideal for BBQs, stir‑fries, and party platters.  
+- Benefits: Juicy, quick to cook, flavourful.  
+
+### [Squid & Octopus](https://sutcliffemeat.com.au/seafood/squid-octopus.html)  
+- Tender squid rings and octopus cuts.  
+- Suits grilling, frying, and Mediterranean dishes.  
+- Benefits: Unique texture, rich flavour.  
+
+### [Mussels, Oysters & Scallops](https://sutcliffemeat.com.au/seafood/mussels-oysters-scallops.html)  
+- Fresh shellfish including mussels, oysters, scallops.  
+- Perfect for seafood platters and gourmet meals.  
+- Benefits: Premium quality, nutrient‑rich, elegant.  
+
+### [Lobsters & Bugs](https://sutcliffemeat.com.au/seafood/lobsters-bugs.html)  
+- Whole lobsters and Moreton Bay bugs.  
+- Suits fine dining and special occasions.  
+- Benefits: Luxurious, sweet flavour, high‑end seafood.  
+
+### [Other Seafood](https://sutcliffemeat.com.au/seafood/other.html)  
+- Seasonal seafood varieties and specialty items.  
+- Great for adventurous cooks and seafood lovers.  
+- Benefits: Fresh, diverse, ready to cook.  
+
+## Meat Boxes
+
+### [Meat Boxes](https://sutcliffemeat.com.au/meat-boxes.html)  
+- Value-packed meat packs filled with premium beef, chicken, lamb and pork.  
+- Perfect for families, BBQs, and meal prep.  
+- Options include Basics Box, Freezer Box, Essentials, Hindquarter, Chicken Lovers, BBQ Entertainers, Steak Box, Weekend Box, Big Value, Fortnighter.  
+
+### [Steak Boxes](https://sutcliffemeat.com.au/meat-boxes/steak-boxes.html)  
+- Premium steak packs featuring quality beef cuts.  
+- Ideal for BBQs, family dinners, and gifting.  
+
+### [BBQ Boxes](https://sutcliffemeat.com.au/meat-boxes/bbq-boxes.html)  
+- Wide range of BBQ cuts: beef steaks, lamb chops, chicken wings, pork ribs, sausages.  
+- Includes authentic Korean BBQ meats.  
+- Perfect for backyard cook-ups and weekend feasts.  
+
+### [Buy in Bulk & Save](https://sutcliffemeat.com.au/meat-boxes/buy-in-bulk-save.html)  
+- Value-packed bulk meat boxes with beef, chicken, lamb, and pork.  
+- Designed for families, meal prep, and BBQs.  
+- Includes specials like Grass Fed Yearling Whole Beef Rumps, Bangalow Sweet Pork Mince, Chicken Tenderloins.  
+- Affordable pricing with discounts on larger packs.  
+
+### [Primal Packs](https://sutcliffemeat.com.au/meat-boxes/primal-packs.html)  
+- Premium primal meat packs for bulk buyers.  
+- Ideal for families and serious home cooks.  
+
+## Blog Posts
+
+### [Find Your Trusted Butcher in Penrith for Fresh and Quality Cuts](https://sutcliffemeat.com.au/blog/post/find-your-trusted-butcher-in-penrith-for-fresh-and-quality-cuts.html)  
+- Guide to choosing a reliable butcher in Penrith.  
+- Focus on freshness, quality, and customer service.  
+
+### [Your Guide to the Best Butcher in Blacktown – Quality Meat & Friendly Service](https://sutcliffemeat.com.au/blog/post/your-guide-to-the-best-butcher-in-blacktown-quality-meat-friendly-service.html)  
+- Highlights Blacktown’s trusted butcher.  
+- Emphasis on premium cuts and friendly service.  
+
+### [Top Tips for Selecting Fresh and Premium Meat from Your Local Butcher](https://sutcliffemeat.com.au/blog/post/top-tips-for-selecting-fresh-and-premium-meat-from-your-local-butcher.html)  
+- Practical advice for buying fresh meat.  
+- Covers signs of quality and freshness.  
+
+### [How to Find the Best Meat Store Near You in Australia](https://sutcliffemeat.com.au/blog/post/how-to-find-the-best-meat-store-near-you-in-australia.html)  
+- Tips for locating quality meat stores nationwide.  
+- Focus on convenience and trusted suppliers.  
+
+### [Why Choosing an Australian Butcher Ensures Premium Quality Meat](https://sutcliffemeat.com.au/blog/post/why-choosing-an-australian-butcher-ensures-premium-quality-meat.html)  
+- Explains benefits of buying from Australian butchers.  
+- Highlights freshness, standards, and local sourcing.  
+
+### [Which Roast is Best for Christmas – Festive Christmas Meat Ideas](https://sutcliffemeat.com.au/blog/post/which-roast-is-best-for-christmas-festive-christmas-meat-ideas.html)  
+- Guide to choosing roasts for Christmas.  
+- Covers beef, lamb, pork, and ham options.  
+
+### [Award-Winning Sausages](https://sutcliffemeat.com.au/blog/post/award-winning-sausages.html)  
+- Celebrates Sutcliffe Meats’ sausage awards.  
+- Showcases quality and flavour variety.  
+
+### [Our Australian Christmas Ham Won a State Award](https://sutcliffemeat.com.au/blog/post/our-australian-christmas-ham-won-a-state-award.html)  
+- Recognition of award-winning Christmas ham.  
+- Highlights premium taste and tradition.  
+
+### [Achieving Pork Crackling that Crackles](https://sutcliffemeat.com.au/blog/post/achieving-pork-crackling-that-crackles.html)  
+- Step‑by‑step guide to perfect pork crackling.  
+- Tips for crisp texture and flavour.  
+
+### [About Australian Wagyu](https://sutcliffemeat.com.au/blog/post/about-australian-wagyu.html)  
+- Overview of Wagyu beef in Australia.  
+- Explains marbling, flavour, and cooking tips.  
+
+### [General Meat Tips](https://sutcliffemeat.com.au/blog/post/general-meat-tips.html)  
+- Practical advice for handling and cooking meat.  
+- Covers storage, preparation, and cooking methods.  
+
+### [Cooking Your Steak](https://sutcliffemeat.com.au/blog/post/cooking-your-steak.html)  
+- Guide to cooking steak perfectly.  
+- Covers grilling, pan‑frying, and resting tips.  
+
+### [What’s the Difference Between Grass‑Fed & Grain‑Fed Beef](https://sutcliffemeat.com.au/blog/post/what-s-the-difference-between-grass-fed-grain-fed-beef.html)  
+- Explains how grass‑fed and grain‑fed beef differ.  
+- Covers flavour, texture, nutrition, and farming practices.  
+- Helps customers choose the right beef for their needs.  
+
+### [How to Reverse Sear Cook a Steak](https://sutcliffemeat.com.au/blog/post/how-to-reverse-sear-cook-a-steak.html)  
+- Step‑by‑step guide to reverse searing.  
+- Technique for achieving tender inside and crisp crust.  
+- Perfect for ribeye, sirloin, and thick‑cut steaks.  
+
+### [How to Cook a Turducken](https://sutcliffemeat.com.au/blog/post/how-to-cook-a-turducken.html)  
+- Instructions for preparing and roasting a turducken.  
+- Tips for seasoning, stuffing, and cooking evenly.  
+- Ideal for festive meals and special occasions.  
+
+## Specials
+
+### [Specials](https://sutcliffemeat.com.au/special-offers)  
+- Weekly offers and discounts on meat cuts and boxes.  
+- Helps families save on bulk purchases.  
+- Updated regularly with seasonal packs.  
+
+## Careers
+
+### [Careers](https://sutcliffemeat.com.au/careers)  
+- Lists current job opportunities at Sutcliffe Meats.  
+- Suitable for retail, butchery, and logistics roles.  
+- Provides application details and requirements.  
+
+## Support Resources
+
+### [FAQ](https://sutcliffemeat.com.au/faq)  
+- Answers common questions on delivery, orders, and products.  
+
+### [Contact](https://sutcliffemeat.com.au/contact-us/)  
+- Provides enquiry form, phone, and email details.  
+- Location: 34 Amax Ave, Girraween NSW 2145.  
+- Phone: (02) 8629 7200.  
+
+## Location Pages
+
+### [Butchers Blacktown](https://sutcliffemeat.com.au/store-locator/butchers-blacktown/)  
+- Local Sutcliffe Meats butcher store located in Blacktown.  
+- Offers premium beef, lamb, pork, chicken, and seafood.  
+- Provides meat boxes, bulk packs, and specialty cuts.  
+- Convenient store for customers in Western Sydney.  
+
+### [Butchers North Willoughby](https://sutcliffemeat.com.au/pages/north-willoughby)  
+- Local Sutcliffe Meats butcher store located in North Willoughby.  
+- Offers premium beef, lamb, pork, chicken, and seafood.  
+- Provides meat boxes, bulk packs, and specialty cuts.  
+- Convenient store for customers in Sydney’s North Shore.  
+
+### [Butchers Penrith](https://sutcliffemeat.com.au/store-locator/butchers-penrith/)  
+- Local Sutcliffe Meats butcher store located in Penrith.  
+- Offers premium beef, lamb, pork, chicken, and seafood.  
+- Provides meat boxes, bulk packs, and specialty cuts.  
+- Convenient store for customers in Western Sydney and the Blue Mountains region.  
+
+### [Butchers Glendale](https://sutcliffemeat.com.au/store-locator/butchers-glendale/)  
+- Local Sutcliffe Meats butcher store located in Glendale.  
+- Offers premium beef, lamb, pork, chicken, and seafood.  
+- Provides meat boxes, bulk packs, and specialty cuts.  
+- Convenient store for Newcastle and Hunter Valley customers.  
+
+
+https://sutcliffemeat.com.au/store-locator/butchers-glendale/  
+
+## Company Pages
+
+### [About Sutcliffe Meats](https://sutcliffemeat.com.au/about-us/)  
+Sutcliffe Meats is a 100% Australian owned butcher with over 50 years of experience, delivering premium meat across Sydney and NSW.
+
+### [Contact Sutcliffe Meats](https://sutcliffemeat.com.au/contact-us/)  
+For enquiries, quotes, and orders, call (02) 8629 7200 or visit 34 Amax Ave, Girraween NSW 2145. Online contact and store locations available.

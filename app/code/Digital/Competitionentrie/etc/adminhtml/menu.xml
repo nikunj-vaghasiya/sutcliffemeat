@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+	<menu>
+		<add id="Digital_Competitionentrie::parent" title="Competition Entry" module="Digital_Competitionentrie" sortOrder="2" resource="Digital_Competitionentrie::parent" parent="Digital_Base::23Digital" />
+		<add id="Digital_Competitionentrie::manage" title="Manage Competition Entry Enquiries" module="Digital_Competitionentrie" sortOrder="1" parent="Digital_Competitionentrie::parent" action="competitionentrie/index/" resource="Digital_Competitionentrie::manage" />
+		<add id="Digital_Competitionentrie::settings" title="Configuration" module="Digital_Competitionentrie" sortOrder="2" parent="Digital_Competitionentrie::parent" action="adminhtml/system_config/edit/section/competitionentrie" resource="Digital_Competitionentrie::settings"/>
+	</menu>
+</config>

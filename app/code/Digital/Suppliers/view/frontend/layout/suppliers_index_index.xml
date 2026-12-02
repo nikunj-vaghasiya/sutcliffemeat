@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <title>Sutcliffe Meat Suppliers</title>
+        <meta name="title" content="Sutcliffe Meats - Premium Butcher - Suppliers"/>
+        <meta name="description" content="Our 100% Australian range includes beef, chicken, lamb, pork and game sourced from the best Australian suppliers."/>
+        <css src="css/cms-page.css"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <container name="suppliers" htmlTag="section" htmlClass="digital-suppliers">
+                <block class="Digital\Suppliers\Block\Suppliers" name="suppliers.block.slider" template="Digital_Suppliers::suppliers.phtml" />
+            </container>
+        </referenceContainer>
+        <referenceBlock name="page.top">
+            <container name="category.top.section" label="category.top.section" as="category.top.section" htmlTag="div" htmlClass="category-top-section" before="breadcrumbs">                    
+                <block class="Digital\Suppliers\Block\Suppliers" name="main.banner" template="Digital_Suppliers::main-banner.phtml" cacheable="false" />
+                <container name="category.top.section.breadcrumbs" label="category.top.section.breadcrumbs" as="category.top.section.breadcrumbs" htmlTag="div" htmlClass="category-breadcrumbs-wrapper" after="-">
+                        
+                </container>
+            </container>
+        </referenceBlock>
+        <referenceBlock name="breadcrumbs">
+            <action method="addCrumb">
+                <argument name="crumbName" xsi:type="string">Home</argument>
+                <argument name="crumbInfo" xsi:type="array">
+                    <item name="title" xsi:type="string">Home</item>
+                    <item name="label" xsi:type="string">Home</item>
+                    <item name="link" xsi:type="string">{{baseUrl}}</item>
+                </argument>
+            </action>
+            <action method="addCrumb">
+                <argument name="crumbName" xsi:type="string">Suppliers</argument>
+                <argument name="crumbInfo" xsi:type="array">
+                    <item name="title" xsi:type="string">Suppliers</item>
+                    <item name="label" xsi:type="string">Suppliers</item>
+                </argument>
+            </action>
+        </referenceBlock>
+        <move element="page.main.title" destination="category.top.section.breadcrumbs" before="-"/>
+    </body>
+</page>

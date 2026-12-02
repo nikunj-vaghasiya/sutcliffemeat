@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+   <preference for="Digital\Suppliers\Api\Data\SuppliersInterface" type="Digital\Suppliers\Model\Suppliers"/>
+   <preference for="Digital\Suppliers\Api\SuppliersRepositoryInterface" type="Digital\Suppliers\Model\SuppliersRepository"/>
+   <preference for="Magento\Ui\Controller\Adminhtml\Bookmark\Save" type="Digital\Suppliers\Controller\Adminhtml\Bookmark\Save" />
+   <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+      <arguments>
+         <argument name="collections" xsi:type="array">
+            <item name="digital_suppliers_listing_data_source" xsi:type="string">Digital\Suppliers\Model\ResourceModel\Suppliers\Grid\Collection</item>
+            <item name="digital_suppliers_grid_data_source" xsi:type="string">Digital\Suppliers\Model\ResourceModel\Suppliers\Grid\Collection</item>
+         </argument>
+      </arguments>
+   </type>
+   <type name="Digital\Suppliers\Model\ResourceModel\Suppliers\Grid\Collection">
+     <arguments>
+         <argument name="mainTable" xsi:type="string">digital_suppliers</argument>
+         <argument name="eventPrefix" xsi:type="string">digital_suppliers_grid_collection</argument>
+         <argument name="eventObject" xsi:type="string">suppliers_grid_collection</argument>
+         <argument name="resourceModel" xsi:type="string">Digital\Suppliers\Model\ResourceModel\Suppliers</argument>
+     </arguments>
+   </type>
+</config>

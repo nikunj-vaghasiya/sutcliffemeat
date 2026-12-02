@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Magento\Captcha\Model\DefaultModel" type="Digital\Base\Model\Captcha\DefaultModel"/>
+    <preference for="Magento\Checkout\Model\Session" type="Digital\Base\Model\Session" />
+    <preference for="Magento\Sales\Model\Order\Pdf\Invoice" type="Digital\Base\Model\Order\Pdf\Invoice" />
+    <preference for="Magento\Sales\Model\Order\Pdf\Items\Invoice\DefaultInvoice" type="Digital\Base\Model\Order\Pdf\Items\Invoice\DefaultInvoice" />
+</config>

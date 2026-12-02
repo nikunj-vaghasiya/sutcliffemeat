@@ -1,0 +1,12 @@
+<?php 
+$items = $this->getSuppliersCollection()->getItems();
+?>
+
+<div class="suppliers-main">
+	<?php foreach ($items as $suppliers) { ?>
+		<div class="main-content">
+			<?php echo 
+			$block->filterOutputHtml($suppliers->getDescription()); ?>
+		</div>
+	<?php } ?>
+</div>

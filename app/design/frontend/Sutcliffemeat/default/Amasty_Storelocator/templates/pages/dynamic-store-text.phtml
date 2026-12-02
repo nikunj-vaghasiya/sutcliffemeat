@@ -1,0 +1,32 @@
+<?php
+/** Get current location */
+$location = $block->getCurrentLocation();
+
+if (!$location) {
+    return;
+}
+
+/** Location ID */
+$locationId = (int) $location->getId();
+
+/** Map CMS blocks */
+$cmsBlocks = [
+    1 => 'find_a_store_view_text_below_title_erina',
+    2 => 'find_a_store_view_text_below_title_blacktown',
+    3 => 'find_a_store_view_text_below_title_penrith',
+    4 => 'find_a_store_view_text_below_title_glendale',
+    5 => 'find_a_store_view_text_below_title_willoughby'
+];
+
+/** Fallback */
+$fallbackBlock = 'find_a_store_view_text_below_title';
+
+/** Decide block */
+$blockId = $cmsBlocks[$locationId] ?? $fallbackBlock;
+
+/** Render CMS block */
+echo $block->getLayout()
+    ->createBlock(\Magento\Cms\Block\Block::class)
+    ->setBlockId($blockId)
+    ->toHtml();
+?>

@@ -1,0 +1,9 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../module-core/src/Core/etc/manual.xsd">
+    <link action="rewards_earning_rule_index" title="Learn more about Earning Rules" url="https://mirasvit.com/manual/reward-points/configuration/earning-rules"/>
+    <link action="rewards_spending_rule_index" title="Learn more about Spending Rules" url="https://mirasvit.com/manual/reward-points/configuration/spending-rules"/>
+    <link action="rewards_notification_rule_index" title="Learn more about Notification Rules" url="https://mirasvit.com/manual/reward-points/configuration/notification-rules"/>
+    <link action="rewards_tier_index" title="Learn more about Tiers" url="https://mirasvit.com/manual/reward-points/configuration/tiers"/>
+    <link action="rewards_referral_index" title="Learn more about Referrals" url="https://mirasvit.com/manual/reward-points/how-to/build-referral-program"/>
+    <link action="rewards_report_view" title="Learn more about Report Generation" url="https://mirasvit.com/manual/reward-points/how-to/generate-reports" position="bottom"/>
+</config>

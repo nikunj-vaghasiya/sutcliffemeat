@@ -1,0 +1,56 @@
+.competition-view-index main.page-main {
+    max-width: 700px !important;
+    padding: 50px 20px 120px 20px !important;
+    margin: 0 auto;
+}
+
+.competition-view-index main.page-main .main-content h2:first-child {
+    margin: 0 0 10px 0;
+}
+
+.competition-view-index .competition-main {
+    text-align: center;
+}
+
+.competition-view-index main.page-main .columns {
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    border-radius: 20px;
+    padding: 30px 30px;
+}
+.competition-view-index form .action {
+    padding: 0 !important;
+    display: flex !important;
+    justify-content: center;
+}
+
+.competition-view-index form .action button.action {
+    padding: 0 20px !important;
+    min-width: 180px;
+    text-align: center !important;
+}
+.competition-view-index form .field {
+    position: relative;
+}
+.competition-view-index form .field input[type=checkbox] + label{display: block !important;}
+.competition-view-index form .field input[type=checkbox] {
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    opacity: 0;
+    z-index: 22;
+    cursor: pointer;
+    margin-top: 0 !important;
+    vertical-align: top;
+    top: 0;
+}
+@media (max-width:1199px){
+    .competition-view-index main.page-main {
+        padding: 50px 20px 70px 20px !important;
+    }
+}
+@media (max-width:767px){
+    .competition-view-index main.page-main .columns {
+        border-radius: 15px;
+        padding: 20px 20px;
+    }    
+}

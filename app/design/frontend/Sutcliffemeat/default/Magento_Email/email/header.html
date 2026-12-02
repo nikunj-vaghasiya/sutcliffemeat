@@ -1,0 +1,48 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="initial-scale=1.0, width=device-width" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <style type="text/css">
+        {{var template_styles|raw}}
+        {{css file="css/email.css"}}
+    </style>
+    </head>
+    <body>
+{{inlinecss file="css/email-inline.css"}} 
+<!-- Begin wrapper table -->
+<table class="wrapper" width="100%">
+    <tr>
+        <td class="wrapper-inner" align="center">
+            <table class="main" align="center" style="">                
+                <tr>
+                    <td colspan="3" class="header" bgcolor="#ffffff" align="center" style="text-align: center;padding: 25px;">
+                        <a class="logo" href="{{store url=""}}">
+                            <img {{if logo_width}} width="{{var logo_width}}" {{else}} width="auto" {{/if}} {{if logo_height}} height="{{var logo_height}}" {{/if}} src="{{var logo_url}}" alt="{{var logo_alt}}" border="0" />
+                        </a>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="3" bgcolor="#10253F" align="center" style="text-align: center;">
+                        <div style="display: block;padding: 7px;text-align: center;">
+                            <p style="vertical-align: middle; margin: 0;display: inline-block;font-weight: 400;font-size: 14px;line-height: 16px;color: #FFFFFF;"><img style="margin-right: 7px;display: inline-block;vertical-align: middle;position: relative;top:5px;" src="{{view url='Magento_Email/images/check-circle.png'}}" height="16" width="16" /> <span style="display: inline-block;vertical-align: middle;">Finest Quality</span></p>
+                            <p style="vertical-align: middle; margin: 0;display: inline-block;font-weight: 400;font-size: 14px;line-height: 16px;color: #FFFFFF;margin-left: 50px;"><img style="margin-right: 7px;display: inline-block;vertical-align: middle;position: relative;top:5px;" src="{{view url='Magento_Email/images/check-circle.png'}}" height="16" width="16" /> <span style="display: inline-block;vertical-align: middle;">100% Australian Owned</span></p>
+                            <p style="vertical-align: middle; margin: 0;display: inline-block;font-weight: 400;font-size: 14px;line-height: 16px;color: #FFFFFF;margin-left: 50px;"><img style="margin-right: 7px;display: inline-block;vertical-align: middle;position: relative;top:5px;" src="{{view url='Magento_Email/images/check-circle.png'}}" height="16" width="16" /> <span style="display: inline-block;vertical-align: middle;">Paddock To Plate</span></p>
+                        </div>                        
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="3" bgcolor="#F3F4F5" style="text-align: center;" align="center">
+                        <div style="display: block;padding:20px 25px;text-align: center;">
+                            <a href="{{store url=""}}special-offers" style="display: inline-block;font-weight: 400;font-size: 14px;line-height: 16px;color: #10253F;" title="Shop Specials" target="_blank">Shop Specials</a>                            
+                            <a href="{{store url=""}}beef.html" style="display: inline-block;font-weight: 400;font-size: 14px;line-height: 16px;color: #10253F;margin-left: 50px;" title="Shop Beef" target="_blank">Shop Beef</a>                            
+                            <a href="{{store url=""}}lamb.html" style="display: inline-block;font-weight: 400;font-size: 14px;line-height: 16px;color: #10253F;margin-left: 50px;" title="Shop Lamb" target="_blank">Shop Lamb </a>                            
+                            <a href="{{store url=""}}pork.html" style="display: inline-block;font-weight: 400;font-size: 14px;line-height: 16px;color: #10253F;margin-left: 50px;" title="Shop Pork" target="_blank">Shop Pork </a>                            
+                            <a href="{{store url=""}}chicken.html" style="display: inline-block;font-weight: 400;font-size: 14px;line-height: 16px;color: #10253F;margin-left: 50px;" title="Shop Chicken" target="_blank">Shop Chicken</a>                            
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                <td class="main-content" style="padding:25px" colspan="3">
+                <!-- Begin Content -->

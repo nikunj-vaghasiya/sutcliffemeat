@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../Magento/Backend/etc/menu.xsd">
+    <menu>
+			
+        <add id="Digital_Deliveryzones::parent" title="Delivery Zones" module="Digital_Deliveryzones" sortOrder="26" resource="Digital_Deliveryzones::parent" parent="Digital_Base::23Digital"/>
+		
+		<add id="Digital_Deliveryzones::deliveryzones" title="Manage Delivery Zones" module="Digital_Deliveryzones" sortOrder="27" action="deliveryzones/deliveryzones" resource="Digital_Deliveryzones::deliveryzones" parent="Digital_Deliveryzones::parent" />
+		
+    </menu>
+</config>

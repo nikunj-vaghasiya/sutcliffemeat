@@ -1,0 +1,189 @@
+<?php 
+ $helper = $this->helper(\Digital\Base\Helper\Data::class);
+ $mediaUrl = $helper->getMediaPath();
+ $baseUrl = $helper->getBaseUrl();
+ $isCustomerLogin = $helper->isCustomerLogin();
+?>
+<div class="loyalty-main">
+    <div class="loyalty_wrapper">
+        <div class="loyalty_top_content">
+            <h2>SM Rewards</h2>
+            <p>Welcome to SM Rewards - our way of saying thank you for being a loyal customer. With SM Rewards, you'll earn points every time you shop or refer a friend online. Then, turn those points into tasty rewards like discounts, exclusive products, and more when placing your orders. Start earning today and enjoy the benefits of being part of our growing SM family!</p>
+        </div>
+        <div class="join-club">
+            <a class="action primary" href="<?= $baseUrl.'customer/account/create' ?>">Join Now</a>
+            <a class="action primary" href="<?= $baseUrl.'customer/account/login' ?>">Login</a>
+        </div>
+        <div class="loyalty_fivebox">
+            <h2>How it works?</h2>
+            <ul>
+                <li>
+                    <div class="howwork_icon">
+                        <div class="icon">1</div>
+                        <strong>Sign Up:</strong> Create an account with us and receive double points on your first
+                        purchase!
+                    </div>
+                </li>
+                <li>
+                    <div class="howwork_icon">
+                        <div class="icon">2</div>
+                        <strong>Earning points:</strong> Earn points every time you shop with us.
+                    </div>
+                </li>
+                <li>
+                    <div class="howwork_icon">
+                        <div class="icon">3</div>
+                        <strong>Redeem points:</strong> Turn your points into discounts and exclusive rewards.
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div class="how-to-use">
+            <h2>How To Use Your Points</h2>
+            <p>Points can be redeemed at checkout once you reach the required redemption thresholds listed below.</p>
+            <div class="offers-box">
+                <div class="offers">
+                    <p>$10 Off <br><span>500 Points</span></p>
+                </div>
+                <div class="offers">
+                    <p>$30 Off <br><span>1000 Points</span></p>
+                </div>
+                <div class="offers">
+                    <p>$75 Off <br><span>1500 Points</span></p>
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive loyaltytable">
+            <table>
+                <tbody>
+                    <tr>
+                        <td>&nbsp;</td>
+                        <td>
+                            <div class="memberbox pakegemain">
+                                <div class="icon"><img src="<?= $mediaUrl.'wysiwyg/Member.png' ?>" alt="" width="40" height="40"></div>
+                                Member
+                            </div>
+                        </td>
+                        <td>
+                            <div class="silverbox pakegemain">
+                                <div class="icon">
+                                    <img src="<?= $mediaUrl.'wysiwyg/silver.png' ?>" alt="" width="40" height="40">
+                                </div>
+                                Silver
+                            </div>
+                        </td>
+                        <td>
+                            <div class="goldbox pakegemain">
+                                <div class="icon">
+                                    <img src="<?= $mediaUrl.'wysiwyg/gold.png' ?>" alt="" width="40" height="40">
+                                </div>
+                                Gold
+                            </div>
+                        </td>
+                        <!-- <td>
+                            <div class="blackplatinumbox pakegemain">
+                                <div class="icon">
+                                    <img src="<?//= $mediaUrl.'wysiwyg/platinum.png' ?>" alt="" width="40" height="40">
+                                </div>
+                                Black Platinum
+                            </div>
+                        </td> -->
+                    </tr>
+                    <tr>
+                        <th colspan="5">Pricing</th>
+                    </tr>
+                    <!-- <tr>
+                        <td>Annual Membership Cost</td>
+                        <td>FREE</td>
+                        <td>FREE</td>
+                        <td>FREE</td>
+                        <td>$79.99</td>
+                    </tr> -->
+                    <tr>
+                        <td>First Purchase Points Bonus</td>
+                        <td>2 x points</td>
+                        <td>2 x points</td>
+                        <td>2 x points</td>
+                        <!-- <td>2 x points</td> -->
+                    </tr>
+                    <tr>
+                        <td>Points per dollar</td>
+                        <td>1</td>
+                        <td>1</td>
+                        <td>1.2</td>
+                        <!-- <td>1.5</td> -->
+                    </tr>
+                    <tr>
+                        <td>Bonus Birthday Points</td>
+                        <td>50</td>
+                        <td>75</td>
+                        <td>150</td>
+                        <!-- <td>300</td> -->
+                    </tr>
+                    <tr>
+                        <th colspan="5">Feature</th>
+                    </tr>
+                    <tr>
+                        <td>Member Only offers</td>
+                        <td><img src="<?= $mediaUrl.'wysiwyg/yes.png' ?>" alt="" width="30" height="30"></td>
+                        <td><img src="<?= $mediaUrl.'wysiwyg/yes.png' ?>" alt="" width="30" height="30"></td>
+                        <td><img src="<?= $mediaUrl.'wysiwyg/yes.png' ?>" alt="" width="30" height="30"></td>
+                        <!-- <td><img src="<?= $mediaUrl.'wysiwyg/yes.png' ?>" alt="" width="30" height="30"></td> -->
+                    </tr>
+                    <tr>
+                        <td>Exclusive Additional Points Days</td>
+                        <td><img src="<?= $mediaUrl.'wysiwyg/no.png' ?>" alt="" width="30" height="30"></td>
+                        <td><img src="<?= $mediaUrl.'wysiwyg/yes.png' ?>" alt="" width="30" height="30"></td>
+                        <td><img src="<?= $mediaUrl.'wysiwyg/yes.png' ?>" alt="" width="30" height="30"></td>
+                        <!-- <td><img src="<?= $mediaUrl.'wysiwyg/yes.png' ?>" alt="" width="30" height="30"></td> -->
+                    </tr>
+                    <tr>
+                        <td>Exclusive Product Rewards</td>
+                        <td><img src="<?= $mediaUrl.'wysiwyg/no.png' ?>" alt="" width="30" height="30"></td>
+                        <td><img src="<?= $mediaUrl.'wysiwyg/yes.png' ?>" alt="" width="30" height="30"></td>
+                        <td><img src="<?= $mediaUrl.'wysiwyg/yes.png' ?>" alt="" width="30" height="30"></td>
+                        <!-- <td><img src="<?= $mediaUrl.'wysiwyg/yes.png' ?>" alt="" width="30" height="30"></td> -->
+                    </tr>
+                    <tr>
+                        <td>VIP Shop Access</td>
+                        <td><img src="<?= $mediaUrl.'wysiwyg/no.png' ?>" alt="" width="30" height="30"></td>
+                        <td><img src="<?= $mediaUrl.'wysiwyg/yes.png' ?>" alt="" width="30" height="30"></td>
+                        <td><img src="<?= $mediaUrl.'wysiwyg/yes.png' ?>" alt="" width="30" height="30"></td>
+                        <!-- <td><img src="<?= $mediaUrl.'wysiwyg/yes.png' ?>" alt="" width="30" height="30"></td> -->
+                    </tr>
+                    <!-- <tr>
+                        <td>Free Shipping on $150+</td>
+                        <td><img src="<?//= $mediaUrl.'wysiwyg/no.png' ?>" alt="" width="30" height="30"></td>
+                        <td><img src="<?//= $mediaUrl.'wysiwyg/no.png' ?>" alt="" width="30" height="30"></td>
+                        <td><img src="<?//= $mediaUrl.'wysiwyg/no.png' ?>" alt="" width="30" height="30"></td>
+                        <td><img src="<?//= $mediaUrl.'wysiwyg/yes.png' ?>" alt="" width="30" height="30"></td>
+                    </tr>
+                    <tr>
+                        <td>Free Gift on $300+ orders</td>
+                        <td><img src="<?//= $mediaUrl.'wysiwyg/no.png' ?>" alt="" width="30" height="30"></td>
+                        <td><img src="<?//= $mediaUrl.'wysiwyg/no.png' ?>" alt="" width="30" height="30"></td>
+                        <td><img src="<?//= $mediaUrl.'wysiwyg/no.png' ?>" alt="" width="30" height="30"></td>
+                        <td><img src="<?//= $mediaUrl.'wysiwyg/yes.png' ?>" alt="" width="30" height="30"></td>
+                    </tr> -->
+                    <tr>
+                        <td>To remain in the specific status, customer needs to spend the required minimum per year</td>
+                        <td>-</td>
+                        <td>Spend $500 within a rolling 12 month period</td>
+                        <td>Spend $1500 within a rolling 12 month period</td>
+                        <!-- <td>-</td> -->
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="refer-friend">
+            <p>Refer a friend</p>
+            <h2>GIVE $10, GET 500 Points</h2>
+            <p>Give $10 to a friend who hasn't ordered before and you will receive 500 points for each successful referral order over $120.</p>
+            <?php if ($isCustomerLogin): ?>
+            <a class="action primary" href="<?= $baseUrl.'rewards/account/referral' ?>">Start Referring!</a>
+            <?php else: ?>
+            <a class="action primary" href="<?= $baseUrl.'customer/account/login' ?>">Start Referring!</a>
+            <?php endif; ?>
+        </div>
+    </div>
+</div>

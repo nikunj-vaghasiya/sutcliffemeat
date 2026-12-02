@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!--
+    default.xml — fires on EVERY page in the store.
+    The PageFaq block renders nothing unless the current page's CMS identifier,
+    category ID, or full action name matches a stored FAQ assignment.
+    Zero performance impact on pages with no FAQ assigned.
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <block class="Digital\Faq\Block\Index\PageFaq"
+                   name="digital.faq.page"
+                   template="Digital_Faq::faq_page.phtml"
+                   after="-"/>
+        </referenceContainer>
+    </body>
+</page>

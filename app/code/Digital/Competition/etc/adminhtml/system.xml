@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../Config/etc/system_file.xsd">
+<system>
+	<section id="competition_section" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+		<label>Competition</label>
+		<tab>digital</tab>
+		<!-- resource tag name which we have to defined in the acl.xml -->
+		<resource>Digital_Competition::settings</resource>
+		<group id="general" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+			<label>Configuration</label>
+			<field id="enable" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+				<label>Enable</label>
+				<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+			</field>
+			<field id="competition_sender_identity" translate="label" type="select" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Email Sender</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+            </field>
+		 	<field id="competition_view_email_template" translate="label comment" type="select" sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Customer Email Template</label>
+				<source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+            </field>
+            <field id="competition_view_admin_email" translate="label comment" type="select" sortOrder="4" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Admin Email Template</label>
+				<source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+            </field>
+            <field id="recipient_email" translate="label" type="text" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Send Emails To</label>
+                <comment>Add multiple Email address comma separated</comment>
+            </field>
+            <field id="copy_method" translate="label" type="select" sortOrder="6" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Email Copy Method</label>
+                <source_model>Magento\Config\Model\Config\Source\Email\Method</source_model>
+            </field>
+		</group>
+	</section>
+</system>
+</config>

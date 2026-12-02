@@ -1,0 +1,15 @@
+<?php 
+$items = $this->getCompetitionCollection()->getItems();
+$competitionName = '';
+?>
+
+<div class="competition-main">
+	<?php foreach ($items as $competition) { ?>
+		<?php $competitionName = $competition->getTitle(); ?>
+		<div class="main-content">
+			<?php $block->pageBanner($competition->getImage()); ?>
+			<?php echo $block->filterOutputHtml($competition->getDescription()); ?>
+		</div>
+	<?php } ?>
+</div>
+<?php echo $this->getLayout()->createBlock("Magento\Framework\View\Element\Template")->setTemplate("Digital_Competition::entryForm.phtml")->setData('competition_name', $competitionName)->toHtml();?>

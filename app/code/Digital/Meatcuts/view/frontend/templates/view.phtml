@@ -1,0 +1,93 @@
+<?php
+$isModuleEnabled = $block->getMeatcutsHelper()->isEnabled();
+$meatcutsHelper = $block->getMeatcutsHelper();
+
+if ($isModuleEnabled) {
+$meatcutsData = $block->getMeatcutsCollections();
+?>
+	<?= $this->getChildHtml('meatcuts_nav_tabs') ?>
+	<div class="meatcuts-content-main">
+		<div class="meatcuts-left-section">
+			<div class="page-title-wrapper">
+				<h1 class="page-title-wrapper">
+					<span><?= $block->escapeHtml($meatcutsData->getTitle()) ?></span>
+				</h1>
+			</div>
+			<div class="meatcuts-desctiption">
+				<?= $meatcutsHelper->getFilterHtmlContent($meatcutsData->getDescription()) ?>
+			</div>
+			<div class="meatcuts-explore-btn">
+				<?php if ($meatcutsData->getExploreUrl() != "") { ?>
+					<?php
+						$url = parse_url($meatcutsData->getExploreUrl());
+						if (isset($url['scheme']) && ($url['scheme'] == 'https' || $url['scheme'] == 'http')) {
+						    $btnLink = $meatcutsData->getExploreUrl();
+						} else {
+							$btnLink = $block->getBaseUrl().$meatcutsData->getExploreUrl();
+						}
+					?>
+					<a href="<?= $block->escapeUrl($btnLink) ?>" class="action-o primary explore-now" title="">Explore Now</a>
+				<?php } ?>
+			</div>
+		</div>
+		<div class="meatcuts-right-section">
+			<div class="image-main">
+				<?= $meatcutsData->getMeatcutSvg() ?>
+			</div>
+		</div>
+	</div>
+	<?php if ($meatcutsData->getCutsType() != "") { ?>
+		<div class="meatcuts-cuts-items">
+			<?php $cutsItemsData = $block->getCutsCollections($meatcutsData->getCutsType(), $meatcutsData->getMeatcutId()) ?>
+			<div class="cuts-contain">
+				<?php foreach ($cutsItemsData as $item) { ?>
+					<?php $cutstypeData = $block->getCutsTypeCollections($item->getCutsType()); ?>
+					<div class="cuts-contain-wraper" data-typeid="<?= $cutstypeData->getSelectionId() ?>">
+						<a href="<?= $block->escapeHtml($block->getBaseUrl()."meat_cut/".$item->getUrl()) ?>"
+							title="<?= $block->escapeHtml($item->getTitle()) ?>">
+							<span class="img">
+								<?php
+								    $imgTitle = $item->getImgTitle();
+								    $fallbackTitle = $item->getTitle();
+								    $finalTitle = $imgTitle ?: $fallbackTitle;
+								?>
+								<?php $imageUrl = $meatcutsHelper->getMeatcutsCutsImage($item->getImage()); ?>
+								<img src="<?= $block->escapeUrl($imageUrl) ?>" alt="<?= $block->escapeHtml($finalTitle) ?>" title="<?= $block->escapeHtml($finalTitle) ?>" />
+							</span>
+							<span class="cuts-label"><?= $block->escapeHtml($item->getTitle()) ?></span>
+						</a>
+					</div>
+				<?php } ?>
+			</div>
+		</div>
+	<?php } ?>
+	<?php if ($meatcutsData->getBottomDescription()) { ?>
+		<div class="container meatcuts_newcontent section_padding pb-0 mb-0">
+			<?= $meatcutsHelper->getFilterHtmlContent($meatcutsData->getBottomDescription()) ?>
+		</div>
+	<?php } ?>
+<script type="text/javascript">
+require(['jquery', 'jquery/ui'], function($){ 
+    jQuery(document).ready( function() {
+	    $( "a.clickable-section" ).each(function() {
+	    	$(this).click(function(){
+	    		$("a.clickable-section.active").removeClass("active");
+	    		$(this).addClass("active");
+	    		var selectedId = $(this).data('typeid');
+	    		jQuery(".meatcuts-cuts-items .cuts-contain .cuts-contain-wraper").each(function() {
+	    			if ($(this).data("typeid") != selectedId) {
+	    				$(this).hide(1000);
+	    			} else {
+	    				$(this).show(1000);
+	    			}
+	    		});
+    			$('html, body').animate({
+			        scrollTop: $(".meatcuts-cuts-items .cuts-contain").offset().top - $(".page-header").height() - 50
+			    }, 1000);
+			    return false;
+	    	});
+		});
+	});
+});
+</script>
+<?php } ?>

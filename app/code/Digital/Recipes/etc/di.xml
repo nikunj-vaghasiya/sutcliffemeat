@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+   <preference for="Digital\Recipes\Api\Data\RecipesInterface" type="Digital\Recipes\Model\Recipes"/>
+   <preference for="Digital\Recipes\Api\RecipesRepositoryInterface" type="Digital\Recipes\Model\RecipesRepository"/>
+   <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+      <arguments>
+         <argument name="collections" xsi:type="array">
+            <item name="digital_recipes_listing_data_source" xsi:type="string">Digital\Recipes\Model\ResourceModel\Recipes\Grid\Collection</item>
+            <item name="digital_recipes_grid_data_source" xsi:type="string">Digital\Recipes\Model\ResourceModel\Recipes\Grid\Collection</item>
+         </argument>
+      </arguments>
+   </type>
+   <type name="Digital\Recipes\Model\ResourceModel\Recipes\Grid\Collection">
+     <arguments>
+         <argument name="mainTable" xsi:type="string">digital_recipes</argument>
+         <argument name="eventPrefix" xsi:type="string">digital_recipes_grid_collection</argument>
+         <argument name="eventObject" xsi:type="string">recipes_grid_collection</argument>
+         <argument name="resourceModel" xsi:type="string">Digital\Recipes\Model\ResourceModel\Recipes</argument>
+     </arguments>
+   </type>
+</config>

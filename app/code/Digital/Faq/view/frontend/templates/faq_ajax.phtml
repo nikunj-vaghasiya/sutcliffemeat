@@ -1,0 +1,22 @@
+<?php
+/** @var $block \Digital\Faq\Block\Index\Index */
+$faqGroupCollection = $block->getFaqGroupCollection();
+$faqCollection = $block->getFaqCollection($block->getGroupId());
+$group = $block->getGroupById($block->getGroupId());
+?>
+<?php //if ($block->isShowGroupTitle()): ?>
+    <h2 class="group-title" id="group<?= /* @noEscape */ $group->getFaqGroupId(); ?>">
+        <?= /* @noEscape */ $group->getGroupName(); ?>
+    </h2>
+<?php //endif; ?>
+<div class="faq-accordion">
+    <?php $faqCollection = $block->getFaqCollection($group->getId()); ?>
+    <?php if ($faqCollection->getSize()): ?>
+        <?php foreach ($faqCollection as $faq): ?>
+            <h3><?= /* @noEscape */ $faq->getTitle(); ?></h3>
+            <div>
+                <?= /* @noEscape */ $block->filterOutputHtml($faq->getContent()); ?>
+            </div>
+        <?php endforeach; ?>
+    <?php endif; ?>
+</div>

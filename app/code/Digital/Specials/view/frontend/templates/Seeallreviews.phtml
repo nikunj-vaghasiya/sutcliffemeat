@@ -1,0 +1,43 @@
+<?php if ($block->isEnabled()) { ?>
+    <?php $_specialsColl = $block->getSpecials(); ?>
+    <?php if ($_specialsColl->count()) { ?>
+        <div class="digital-specials-main">
+            <div class="container">
+                <div class="specials-wrapper">
+
+                    <?php $top_title = $this->helper(\Digital\Specials\Helper\Data::class)->getTopTitle(); ?>
+                    <?php if($top_title){ ?>
+                            <div class="special-top-title"><?= $block->escapeHtml(__($top_title)) ?></div>
+                    <?php } ?>
+
+                    <div class="digital-specials">
+                        <?php foreach ($_specialsColl as $specials) { ?>
+                            <?php if ($specials->getData('image')) { ?>
+                                <div class="specials_item">
+                                    <a href="<?= /* @noEscape */ $specials->getData('url') ?>" title="<?= /* @noEscape */ $specials->getData('name') ?>">
+                                    <img src="<?= /* @noEscape */ $block->escapeUrl('media/'.$specials->getData('image')) ?>"
+                                         alt="<?= /* @noEscape */ $specials->getData('name') ?>" >
+                                    </a>
+                                </div>
+                            <?php } ?>
+                        <?php } ?>
+                    </div>
+
+                    <?php $bottom_short_text = $this->helper(\Digital\Specials\Helper\Data::class)->getBottomShortText(); ?>
+                    <?php if($bottom_short_text){ ?>
+                            <div class="special-bottom-short-text"><?= $block->escapeHtml(__($bottom_short_text)) ?></div>
+                    <?php } ?>
+
+                    <?php $bottom_long_text = $this->helper(\Digital\Specials\Helper\Data::class)->getBottomLongText(); ?>
+                    <?php if($bottom_long_text){ ?>
+                            <div class="special-bottom-long-text"><?= $block->escapeHtml(__($bottom_long_text)) ?></div>
+                    <?php } ?>
+
+
+                </div>    
+            </div>
+        </div>
+    <?php }else{ ?>
+            <p class="empty-specials"><?= $block->escapeHtml(__('No Specials Found...')) ?></p>
+        <?php } ?>
+<?php } ?>

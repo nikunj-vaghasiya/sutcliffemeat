@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="page.top">
+            <container name="header-bread-title-image" label="header-bread-title-image" as="header-bread-title-image" htmlTag="div" htmlClass="category-top-section" before="breadcrumbs">
+                  <block class="Digital\CmspageBanner\Block\Banner" name="cms_banner" template="Digital_CmspageBanner::banner.phtml" before="-" />
+            </container>
+           <container name="section-title-bread" label="section-title-bread" as="section-title-bread" htmlTag="div" htmlClass="category-breadcrumbs-wrapper" after="header-top-info">
+            <block class="Magento\Cms\Block\Block" name="special.text.below.title" before="-">
+                <arguments>
+                    <argument name="block_id" xsi:type="string">special_offers_text_below_main_title</argument>
+                </arguments>
+            </block>
+           </container>
+        </referenceContainer>
+       <move element="page.main.title" destination="section-title-bread" before="-"/>
+       <move element="section-title-bread" destination="header-bread-title-image" after="-"/>
+    </body>
+</page>

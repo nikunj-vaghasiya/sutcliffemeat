@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+	<menu>
+		<add id="Digital_Faq::menu"
+			 module="Digital_Faq"
+			 resource="Digital_Faq::menu"
+			 sortOrder="11"
+			 translate="title"
+			 title="FAQs"
+			 parent="Digital_Base::23Digital"/>
+		<add id="Digital_Faq::faqgroup"
+			 action="digital_faq/faqgroup/index"
+			 module="Digital_Faq"
+			 parent="Digital_Faq::menu"
+			 resource="Digital_Faq::FaqGroup"
+			 sortOrder="10"
+			 translate="title"
+			 title="Manage Groups"/>
+		<add id="Digital_Faq::faq"
+			 action="digital_faq/faq/index"
+			 module="Digital_Faq"
+			 parent="Digital_Faq::menu"
+			 resource="Digital_Faq::Faq"
+			 sortOrder="20"
+			 translate="title"
+			 title="Manage FAQs"/>
+        <add id="Digital_Faq::configuration"
+			 action="adminhtml/system_config/edit/section/faqtab"
+			 module="Digital_Faq"
+			 parent="Digital_Faq::menu"
+			 resource="Digital_Faq::Configuration"
+			 sortOrder="30"
+			 translate="title"
+			 title="Configuration"/>
+	</menu>
+</config>

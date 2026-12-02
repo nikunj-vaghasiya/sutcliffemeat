@@ -1,0 +1,96 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © 2016 Magento. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <!-- <update handle="reports_report_grid"/> -->
+	
+    <body>
+        <referenceContainer name="content"> 
+            <block class="Digital\CustomReport\Block\Adminhtml\Filter\Form\Fieldsets" name="grid.filter.form"/> 
+        </referenceContainer>
+        <referenceBlock name="adminhtml.report.grid.container">
+            <block class="Digital\CustomReport\Block\Adminhtml\Grid" template="Digital_CustomReport::ordereditemsgrid.phtml" name="adminhtml.report.grid" as="grid">
+
+                
+                <arguments>
+                    <argument name="use_ajax" xsi:type="string">0</argument>
+                    <argument name="pager_visibility" xsi:type="string">0</argument>
+                    <argument name="id" xsi:type="string">gridReport</argument>
+                    <argument name="dataSource" xsi:type="object" shared="false">Magento\Reports\Model\ResourceModel\Report\Collection</argument>
+                </arguments>
+
+                
+                <block class="Magento\Backend\Block\Widget\Grid\Export" name="adminhtml.report.grid.export" as="grid.export">
+                    <arguments>
+                        <argument name="exportTypes" xsi:type="array">
+                            <item name="csv" xsi:type="array">
+                                <item name="urlPath" xsi:type="string">*/*/exportOrdereditemCsv</item>
+                                 <item name="label" xsi:type="string" translate="true">CSV</item>
+                            </item>
+                        </argument>
+                    </arguments>
+                </block>
+                
+
+                <block class="Magento\Backend\Block\Widget\Grid\ColumnSet" as="grid.columnSet" name="adminhtml.report.grid.columnSet">
+                    <arguments>
+                        <argument name="filter_visibility" xsi:type="string">0</argument>
+                        <argument name="empty_text" xsi:type="string" translate="true">We can't find records.</argument>
+                        <argument name="empty_cell_label" xsi:type="string" translate="true">We can't find records.</argument>
+                    </arguments>
+                </block>
+            </block>
+        </referenceBlock>
+		<!-- End Add Extra -->
+        <referenceBlock name="adminhtml.report.grid">
+            <arguments>
+                <argument name="id" xsi:type="string">gridProductsSold</argument>
+                <argument name="dataSource" xsi:type="object">Digital\CustomReport\Model\ResourceModel\Bakery\Order\Collection\Initial</argument>
+            </arguments>
+        </referenceBlock>
+        <referenceBlock name="adminhtml.report.grid.columnSet">
+            <arguments>
+                <argument name="id" xsi:type="string">report_bakery_order</argument>
+                <argument name="count_totals" xsi:type="string">1</argument>
+            </arguments>
+			
+             <block class="Magento\Backend\Block\Widget\Grid\Column" as="itemname">
+                <arguments>
+                    <argument name="header" xsi:type="string" translate="true">Item Name</argument>
+                    <argument name="type" xsi:type="string">text</argument>
+                    <argument name="index" xsi:type="string">orderitemname</argument>
+                    <argument name="id" xsi:type="string">itemname</argument>
+                    <argument name="column_css_class" xsi:type="string">col-itemname</argument>
+                    <argument name="header_css_class" xsi:type="string">col-itemname</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Backend\Block\Widget\Grid\Column" as="code">
+                <arguments>
+                    <argument name="header" xsi:type="string" translate="true">Item Code</argument>
+                    <argument name="type" xsi:type="string">text</argument>
+                    <argument name="index" xsi:type="string">orderitemcode</argument>
+                    <argument name="id" xsi:type="string">code</argument>
+                    <argument name="column_css_class" xsi:type="string">col-code</argument>
+                    <argument name="header_css_class" xsi:type="string">col-code</argument>
+                </arguments>
+            </block>
+			
+		
+            <block class="Magento\Backend\Block\Widget\Grid\Column" as="ordered_qty">
+                <arguments>
+                    <argument name="header" xsi:type="string" translate="true">Qty</argument>
+                    <argument name="total" xsi:type="string">sum</argument>
+                    <argument name="type" xsi:type="string">number</argument>
+                    <argument name="index" xsi:type="string">ordered_qty</argument>
+                    <argument name="id" xsi:type="string">ordered_qty</argument>
+                    <argument name="column_css_class" xsi:type="string">col-qty</argument>
+                    <argument name="header_css_class" xsi:type="string">col-qty</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+    </body>
+</page>

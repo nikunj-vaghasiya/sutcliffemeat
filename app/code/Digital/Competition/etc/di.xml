@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+   <preference for="Digital\Competition\Api\Data\CompetitionInterface" type="Digital\Competition\Model\Competition"/>
+   <preference for="Digital\Competition\Api\CompetitionRepositoryInterface" type="Digital\Competition\Model\CompetitionRepository"/>
+   <preference for="Magento\Ui\Controller\Adminhtml\Bookmark\Save" type="Digital\Competition\Controller\Adminhtml\Bookmark\Save" />
+   <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+      <arguments>
+         <argument name="collections" xsi:type="array">
+            <item name="digital_competition_listing_data_source" xsi:type="string">Digital\Competition\Model\ResourceModel\Competition\Grid\Collection</item>
+            <item name="digital_competition_grid_data_source" xsi:type="string">Digital\Competition\Model\ResourceModel\Competition\Grid\Collection</item>
+         </argument>
+      </arguments>
+   </type>
+   <type name="Digital\Competition\Model\ResourceModel\Competition\Grid\Collection">
+     <arguments>
+         <argument name="mainTable" xsi:type="string">digital_competition</argument>
+         <argument name="eventPrefix" xsi:type="string">digital_competition_grid_collection</argument>
+         <argument name="eventObject" xsi:type="string">competition_grid_collection</argument>
+         <argument name="resourceModel" xsi:type="string">Digital\Competition\Model\ResourceModel\Competition</argument>
+     </arguments>
+   </type>
+   <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="digital_competition_entry_listing_data_source" xsi:type="string">Digital\Competition\Model\ResourceModel\Entry\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+    <virtualType name="Digital\Competition\Model\ResourceModel\Entry\Grid\Collection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">digital_competition_entry</argument>
+            <argument name="resourceModel" xsi:type="string">Digital\Competition\Model\ResourceModel\Entry</argument>
+        </arguments>
+    </virtualType>
+</config>

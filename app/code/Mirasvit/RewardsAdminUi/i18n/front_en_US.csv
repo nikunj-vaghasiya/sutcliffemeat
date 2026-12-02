@@ -1,0 +1,57 @@
+"Please specify a website.","Please specify a website."
+"Please specify a customer email.","Please specify a customer email."
+"We found an invalid value in a website column.","We found an invalid value in a website column."
+"Please enter a valid email.","Please enter a valid email."
+"Please make sure attribute ""%1"" is not empty.","Please make sure attribute ""%1"" is not empty."
+"We can't find a customer who matches this email and website code.","We can't find a customer who matches this email and website code."
+"- Disable these emails -","- Disable these emails -"
+"Give X points to customer","Give X points to customer"
+"Give X points for every spent Y","Give X points for every spent Y"
+"Give X points for every Z quantity","Give X points for every Z quantity"
+"For every Y, give X points","For every Y, give X points"
+Pending,Pending
+Approved,Approved
+Discarded,Discarded
+"You do not have permissions to create transactions. Please contact your site administrator.","You do not have permissions to create transactions. Please contact your site administrator."
+"%1 has been added.","%1 has been added."
+"%1 has been deducted.","%1 has been deducted."
+"Reward Points","Reward Points"
+"Customer Earning Style","Customer Earning Style"
+"Please, note, for the events ""Customer has a birthday"" & ""Customer is not active for a long time"" (executed by cron) you can only use the ""Give X points to customer"" style","Please, note, for the events ""Customer has a birthday"" & ""Customer is not active for a long time"" (executed by cron) you can only use the ""Give X points to customer"" style"
+"Number of Points (X)","Number of Points (X)"
+"Step (Y)","Step (Y)"
+"In base currency","In base currency"
+"Quantity Step (Z)","Quantity Step (Z)"
+"Maximum number of earned points for one customer per day","Maximum number of earned points for one customer per day"
+"Set 0 to disable limit","Set 0 to disable limit"
+"Do not change","Do not change"
+"Assign customer to Group","Assign customer to Group"
+"Earn Maximum","Earn Maximum"
+"You can enter amount of points. Leave empty to disable.","You can enter amount of points. Leave empty to disable."
+Tiers,Tiers
+"%1 for each $%2","%1 for each $%2"
+Edit,Edit
+Back,Back
+Delete,Delete
+"Are you sure you want to do this?","Are you sure you want to do this?"
+Reset,Reset
+"Save and Continue Edit","Save and Continue Edit"
+Save,Save
+"All Groups","All Groups"
+"Earned Points","Earned Points"
+"Expired Points","Expired Points"
+"Points On Hand","Points On Hand"
+"Spent Points","Spent Points"
+Actions,Actions
+"Points spending style","Points spending style"
+"For each spent X points","For each spent X points"
+"Number of points.","Number of points."
+"Customer receive Y discount","Customer receive Y discount"
+"You can enter amount in base currency or percent. e.g. 100 or 5%.","You can enter amount in base currency or percent. e.g. 100 or 5%."
+"You can enter amount of points or percent. e.g. 100 or 5%. Leave empty to disable.","You can enter amount of points or percent. e.g. 100 or 5%. Leave empty to disable."
+"Spend minimum","Spend minimum"
+"Spend maximum","Spend maximum"
+"Minimum sum of spent %1","Minimum sum of spent %1"
+"Minimum points number to reach the tier","Minimum points number to reach the tier"
+"Delete the record with ID %1","Delete the record with ID %1"
+"Are you sure you want to delete the record with ID %1?","Are you sure you want to delete the record with ID %1?"

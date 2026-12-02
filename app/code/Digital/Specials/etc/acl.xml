@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="Digital_Specials::parent" title="Specials" sortOrder="100" >
+                <resource id="Digital_Specials::specials" title="Manage Specials" sortOrder="0">
+                    <resource id="Digital_Specials::save" title="Save Specials" sortOrder="10" />
+                </resource>
+                <resource id="Digital_Specials::settings" title="Settings" sortOrder="20"/> 
+            </resource>
+                <resource id="Magento_Backend::stores">
+                    <resource id="Magento_Backend::stores_settings">
+                        <resource id="Magento_Config::config">
+                            <resource id="Digital_Specials::specials_config" title="Specials Section" />
+                        </resource>
+                    </resource>
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>

@@ -1,0 +1,8 @@
+<?php
+$meatcutsHelper = $block->getMeatcutsHelper();
+if ($meatcutsHelper->getMainBannerDescription() != "" && !is_null($meatcutsHelper->getMainBannerDescription())) {
+?>
+<div class="small-text">
+	<?= $block->escapeHtml($meatcutsHelper->getMainBannerDescription()) ?>
+</div>
+<?php } ?>

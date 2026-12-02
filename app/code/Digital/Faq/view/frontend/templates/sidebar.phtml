@@ -1,0 +1,59 @@
+<?php /** @var $block \Digital\Faq\Block\Index\Index */ ?>
+        <?php $pageType = $block->getPageTypeAction(); ?>
+         <?php $faqGroupCollection = $block->getFaqGroupCollection(); ?>
+        <div class="digital-faq-collection" style="display: none">
+            <?php if ($pageType):
+            //echo 'sfnjknsfknfs'; exit; ?>
+                <div class="faq-groups">
+                    <?php foreach ($faqGroupCollection as $group): ?>
+                        <?php $faqCollection = $block->getFaqCollection($group->getFaqGroupId());
+                        if ($faqCollection->getSize() > 0) { ?>
+                        <div class="faq-group">
+                            <?php //if ($block->isShowGroup()): ?>
+                                <div id="faq-group-image" class="faq-group-image">
+                                    <a href="#group<?= $block->escapeHtmlAttr($group->getFaqGroupId()); ?>"
+                                       class="group-link"
+                                       groupId="<?= $block->escapeHtmlAttr($group->getFaqGroupId()); ?>">
+                                       <?php /*@codingStandardsIgnoreStart*/ ?>
+                                       <?php if($block->isShowGroup() == 1) { ?>
+                                            <?php if ($group->getIcon()): ?>
+                                                <img class="group-image" alt="group-image"
+                                                     src="<?= $block->escapeUrl($block->getImageUrl($group->getIcon())); ?>" />
+                                            <?php else: ?>
+                                                <img class="group-image" alt="group-image"
+                                                     src="<?= $block->escapeUrl($block->getViewFileUrl('Digital_Faq::images/faq.png')); ?>" />
+                                            <?php endif; ?>
+                                        <?php } ?>
+                                        <?php if ($block->isShowGroupTitle() == 1): ?>
+                                            <span class="faq-groupname">
+                                                <?= $block->escapeHtml($group->getGroupName()); ?>
+                                            </span>
+                                        <?php endif;?>
+                                        <?php /*@codingStandardsIgnoreEnd*/ ?>
+                                        <?php if ($block->isShowGroupTitle() == 0 && $block->isShowGroup() == 0): ?>
+                                            <span class="faq-groupname">
+                                                <?= $block->escapeHtml($group->getGroupName()); ?>
+                                            </span>
+                                        <?php endif;?>
+                                    </a>
+                                </div>
+                            <?php //endif; ?>
+                        </div>
+                    <?php } ?>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+        </div>
+        <?php /*@codingStandardsIgnoreStart*/ ?>
+        <script type="text/x-magento-init">
+        {
+            "*": {
+                "Digital_Faq/js/faq": {
+                    "page_type" : "<?= $block->escapeHtml($pageType) ?>",
+                    "ajax_url" : "<?= $block->escapeUrl($block->getAjaxUrl()) ?>"
+                }
+            }
+        }
+        </script>
+        <?php /*@codingStandardsIgnoreEnd*/ ?>
+

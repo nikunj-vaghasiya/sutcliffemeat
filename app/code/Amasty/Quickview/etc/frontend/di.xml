@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @author Amasty Team
+ * @copyright Copyright (c) Amasty (https://www.amasty.com)
+ * @package Quick View for Magento 2
+ */-->
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="\Magento\Framework\HTTP\PhpEnvironment\Response">
+        <plugin name="Amasty_Quickview::response-plugin" type="Amasty\Quickview\Plugin\Framework\HTTP\PhpEnvironment\Response" />
+    </type>
+
+    <type name="Magento\Catalog\Helper\Product\View">
+        <plugin name="Amasty_Quickview:add_system_config" type="Amasty\Quickview\Plugin\Catalog\Helper\Product\View" />
+    </type>
+
+    <type name="Magento\Catalog\Block\Product\ListProduct">
+        <plugin name="Amasty_Quickview::category-list" type="Amasty\Quickview\Plugin\Product\Category\View" />
+    </type>
+
+    <type name="Magento\CatalogWidget\Block\Product\ProductsList">
+        <plugin name="Amasty_Quickview::widget-view" type="Amasty\Quickview\Plugin\Product\ProductsList" />
+    </type>
+
+    <type name="Magento\Catalog\Block\Product\AbstractProduct">
+        <plugin name="Amasty_Quickview::related-view" type="Amasty\Quickview\Plugin\Catalog\Block\Product\AbstractProduct" />
+    </type>
+</config>

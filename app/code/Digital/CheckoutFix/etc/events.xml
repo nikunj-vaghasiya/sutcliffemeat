@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+
+    <!-- Option 1 : Customer registration event -->
+    <!-- <event name="customer_register_success">
+        <observer name="digital_link_order_to_customer_register"
+                  instance="Digital\CheckoutFix\Observer\LinkOrderToCustomer" />
+    </event> -->
+
+    <!-- Option 2 : After successful checkout submit -->
+    
+    <!-- <event name="checkout_submit_all_after">
+        <observer name="digital_link_order_to_customer_checkout"
+                  instance="Digital\CheckoutFix\Observer\LinkOrderToCustomer" />
+    </event> -->
+
+
+    <event name="sales_model_service_quote_submit_before">
+        <observer name="digital_checkoutfix_assign_customer_before_submit"
+                  instance="Digital\CheckoutFix\Observer\AssignCustomerBeforeQuoteSubmit" />
+    </event>
+    
+
+</config>

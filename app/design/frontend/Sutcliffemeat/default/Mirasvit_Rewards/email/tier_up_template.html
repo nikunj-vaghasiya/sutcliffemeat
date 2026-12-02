@@ -1,0 +1,14 @@
+<!--@subject {{var subject}} @-->
+
+{{template config_path="design/email/header_template"}}
+
+<p class="greeting">{{trans "Hi"}} {{var customer.name}},</p><br><br>
+{{var intro|raw}}
+{{var perksHtml|raw}}
+{{var stay|raw}}
+{{var wantto|raw}}
+{{var earn|raw}}
+<p><a class="emailbutton" style="margin-bottom: 20px;height: 40px; line-height: 40px !important; z-index: 10; position: relative; display: inline-block; text-align: center; white-space: nowrap; vertical-align: middle; border: none; padding: 0 30px; border-radius: 50px; transition: all 0.5s ease 0s; font-weight: 700 !important; font-size: 14px !important;color: #fff; background:#10253f; text-decoration: none;" href="{{store url='customer/account/login'}}">{{var enjoybtn}}</a></p>
+{{var thankyoumsg|raw}}
+<p><strong>{{trans "The"}} {{var store.getFrontendName()}} {{trans "Team"}}</strong></p>
+{{template config_path="design/email/footer_template"}}

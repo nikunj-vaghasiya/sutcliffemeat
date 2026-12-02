@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="digital_faqgroup" resource="default" engine="innodb" comment="Faq Group Table">
+        <column xsi:type="int" name="faqgroup_id" unsigned="false" nullable="false" identity="true" comment="Faq Group ID"/>
+        <column xsi:type="varchar" name="groupname" nullable="false" length="255" comment="GroupName"/>
+        <column xsi:type="text" name="icon" nullable="true" comment="Icon"/>
+        <column xsi:type="varchar" name="customer_group" nullable="false" length="255" comment="Customer Group"/>
+        <column xsi:type="int" name="sortorder" nullable="false" comment="Sort Order"/>
+        <column xsi:type="varchar" name="status" nullable="false" length="255" comment="Status"/>
+        <column xsi:type="timestamp" name="created_at" nullable="true" default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <column xsi:type="timestamp" name="updated_at" nullable="true" default="CURRENT_TIMESTAMP" on_update="true" comment="Updated At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="faqgroup_id"/>
+        </constraint>
+
+        <index referenceId="DIGITAL_FAQGROUP_GROUPNAME" indexType="fulltext">
+            <column name="groupname"/>
+        </index>
+    </table>
+
+    <table name="digital_faq" resource="default" engine="innodb" comment="Faq Table">
+        <column xsi:type="int" name="faq_id" unsigned="false" nullable="false" identity="true" comment="Faq ID"/>
+        <column xsi:type="varchar" name="title" nullable="false" length="255" comment="Title"/>
+        <column xsi:type="text" name="content" nullable="false" comment="Content"/>
+        <column xsi:type="varchar" name="group" nullable="false" length="255" comment="Customer Group"/>
+        <column xsi:type="varchar" name="customer_group" nullable="false" length="255" comment="Customer Group"/>
+        <column xsi:type="int" name="sortorder" nullable="false" comment="Sort Order"/>
+        <column xsi:type="varchar" name="status" nullable="false" length="255" comment="Status"/>
+        <column xsi:type="timestamp" name="created_at" nullable="true" default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <column xsi:type="timestamp" name="updated_at" nullable="true" default="CURRENT_TIMESTAMP" on_update="true" comment="Updated At"/>
+        <column xsi:type="text" name="cms_page_ids" nullable="true" comment="Comma-separated CMS Page identifiers"/>
+        <column xsi:type="text" name="category_ids" nullable="true" comment="Comma-separated Category IDs"/>
+        <column xsi:type="text" name="route_handles" nullable="true" comment="Comma-separated full action name handles"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="faq_id"/>
+        </constraint>
+
+        <index referenceId="DIGITAL_FAQ_TITLE_GROUP" indexType="fulltext">
+            <column name="title"/>
+            <column name="group"/>
+        </index>
+    </table>
+
+    <table name="digital_faqgroup_store" resource="default" engine="innodb" comment="FaqGroup Slider To Store Linkage Table">
+        <column xsi:type="int" name="faqgroup_id" padding="6" unsigned="false" nullable="false" identity="false"
+                comment="Faq ID"/>
+        <column xsi:type="smallint" name="store_id" padding="5" unsigned="true" nullable="false" identity="false"
+                comment="Store ID"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="faqgroup_id"/>
+            <column name="store_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="DIGITAL_FAQGROUP_STORE_FAQGROUP_ID_DIGITAL_FAQGROUP_FAQGROUP_ID" table="digital_faqgroup_store" column="faqgroup_id" referenceTable="digital_faqgroup" referenceColumn="faqgroup_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="DIGITAL_FAQGROUP_STORE_STORE_ID_STORE_STORE_ID" table="digital_faqgroup_store" column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+        <index referenceId="DIGITAL_FAQGROUP_STORE_STORE_ID" indexType="btree">
+            <column name="store_id"/>
+        </index>
+    </table>
+
+    <table name="digital_faq_store" resource="default" engine="innodb" comment="Faq Slider To Store Linkage Table">
+        <column xsi:type="int" name="faq_id" padding="6" unsigned="false" nullable="false" identity="false"
+                comment="Faq ID"/>
+        <column xsi:type="smallint" name="store_id" padding="5" unsigned="true" nullable="false" identity="false"
+                comment="Store ID"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="faq_id"/>
+            <column name="store_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="DIGITAL_FAQ_STORE_FAQ_ID_DIGITAL_FAQ_FAQ_ID" table="digital_faq_store" column="faq_id" referenceTable="digital_faq" referenceColumn="faq_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="DIGITAL_FAQ_STORE_STORE_ID_STORE_STORE_ID" table="digital_faq_store" column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+        <index referenceId="DIGITAL_FAQ_STORE_STORE_ID" indexType="btree">
+            <column name="store_id"/>
+        </index>
+    </table>
+</schema>

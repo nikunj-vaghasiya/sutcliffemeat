@@ -1,0 +1,68 @@
+<?php
+/* @codingStandardsIgnoreStart */
+$configHelper = $this->helper(\Digital\Base\Helper\Data::class);
+/* @codingStandardsIgnoreEnd */
+?>
+<?php $storeInfo = $configHelper->getStoreInformation(); ?>
+<div class="footer_content">
+    <div class="newsletter-main content_img_wrapper">
+        <div class="newsletter-box">
+            <div class="newsletter-subscribe full_container">
+                <?php echo $this->getChildHtml('footer.newsletter');?>
+            </div>
+            <div class="newsletter-image">
+                <img src="<?php echo $this->getViewFileUrl('images/stay-connected.jpg'); ?>" alt="<?= __('meat suppliers near me'); ?>" title="<?= __('meat suppliers near me'); ?>" />
+            </div>
+        </div>
+    </div>
+    <div class="footer-menu">
+        <div class="f_box logo">
+            <div class="footer-logo">
+                <img src="<?php echo $this->getViewFileUrl('images/logo.png'); ?>" alt="<?= __('Sutcliffe Meats'); ?>" title="<?= __('Sutcliffe Meats'); ?>" />
+            </div>
+            <div class="footer-text">
+                Sutcliffe Meats is 100% Australian owned and operated.
+            </div>
+            <div class="social-links">
+                <a title="Facebook" href="<?php echo $configHelper->getFacebookLink(); ?>" target="_blank" rel="noopener"><?php echo $configHelper->getFacebookIcon(); ?></a>
+                <a title="Youtube" href="<?php echo $configHelper->getYoutuberLink(); ?>" target="_blank" rel="noopener"><?php echo $configHelper->getYoutubeIcon(); ?></a>
+                <a title="Instagram" href="<?php echo $configHelper->getInstagramLink(); ?>" target="_blank" rel="noopener"><?php echo $configHelper->getInstagramIcon(); ?></a>
+                <a title="Twitter" href="<?php echo $configHelper->getTwitterLink(); ?>" target="_blank" rel="noopener"><?php echo $configHelper->getTwitterIcon(); ?></a>
+            </div>
+        </div>
+        <div class="f_box quick-links">
+            <h3 class="f_link1"><?php echo __('Links'); ?></h3>
+            <div class="f_links">
+                <?php echo $this->getChildHtml('footer.quick.links');?>
+            </div>
+        </div>
+        <div class="f_box products-links">
+            <h3 class="f_link2"><?php echo __('Products'); ?></h3>
+            <div class="f_links">
+                <?php echo $this->getChildHtml('footer.products.links');?>
+            </div>
+        </div>
+        <div class="f_box info-links">
+            <h3 class="f_link3"><?php echo __('Information'); ?></h3>
+            <div class="f_links">
+                <?php echo $this->getChildHtml('footer.info.links');?>
+            </div>
+        </div>
+        <div class="f_box contact-us">
+            <h3 class="f_link4"><?php echo __('Contact'); ?></h3>
+            <div class="f_links">
+                <div class="contact-address">
+                    <p><?php echo $configHelper->getFormattedAddress(); ?></p>
+                </div>
+                <?php if($phone = $storeInfo->getPhone()): ?>
+                <div class="contact-phone">
+                    <div class="contact-information"><a href="tel:<?php echo $phone; ?>" title="<?php echo $phone; ?>"><?php echo $phone; ?></a></div>
+                </div>
+                <?php endif; ?>
+                <div class="contact-email">
+                    <div class="contact-information"><a href="mailto:sutcliffe@sutcliffemeat.com.au" title="sutcliffe@sutcliffemeat.com.au">sutcliffe@sutcliffemeat.com.au</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

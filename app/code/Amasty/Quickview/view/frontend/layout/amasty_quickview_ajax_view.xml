@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @author Amasty Team
+ * @copyright Copyright (c) Amasty (https://www.amasty.com)
+ * @package Quick View for Magento 2
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="Amasty_Quickview::css/amquickview_page.css"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block name="amasty-quickview.js" class="Amasty\Quickview\Block\Page" before="-" />
+        </referenceContainer>
+        <referenceContainer name="footer-container" remove="true"/>
+        <referenceContainer name="page.top" remove="true"/>
+        <referenceContainer name="header.container" remove="true"/>
+        <referenceContainer name="header" remove="true"/>
+        <referenceBlock name="menu" remove="true"/>
+        <referenceBlock name="copyright" remove="true"/>
+        <referenceBlock name="catalog.product.related" remove="true"/>
+        <referenceBlock name="product.info.upsell" remove="true"/>
+        <referenceBlock name="product.info.details" remove="true"/>
+        <referenceBlock name="product.info.overview" remove="true"/>
+        <referenceContainer name="product.cooking.tips" remove="true"/>
+    </body>
+</page>

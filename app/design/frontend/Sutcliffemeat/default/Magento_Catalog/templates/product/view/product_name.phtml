@@ -1,0 +1,12 @@
+<?php $_product = $block->getProduct(); ?>
+<?php $device = $this->helper('Digital\Base\Helper\Data')->checkDevice();?>
+<?php if($device == 0 || $device == 2){ ?>
+		<div class="page-title-wrapper product">
+			<h1 class="page-title"><?php echo $_product->getName();?></h1>
+		</div>
+		<div class="sku-inventory-main">
+			<div class="product attribute sku">
+				<strong class="type"><?= __("SKU:")?></strong><div class="value" data-dynamic="sku"><?php echo $_product->getSku();?></div>
+			</div>	
+	    </div>
+<?php }	?>

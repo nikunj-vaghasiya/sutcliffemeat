@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <title>Contact Us</title>
+        <meta name="title" content="Contact Us - Sutcliffe Meats - Your Local butcher"/>
+        <meta name="description" content="If you need to contact our head office for any reason, please call us now on (02) 8629 7200 and we'd be happy to have a chat!"/>
+        <css src="Digital_Base::css/swiper-bundle.min.css"/>
+        <css src="css/cms-page.css"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+        	<container name="div.contact.form" htmlTag="div" htmlClass="contactus-form">
+            	<block cacheable="false" class="Digital\Contactus\Block\ContactForm" name="contactus.form" template="Digital_Contactus::form.phtml" after="Contactus">
+                    <arguments>
+                        <argument name="view_model" xsi:type="object">Digital\Contactus\ViewModel\UserDataProvider</argument>
+                    </arguments>
+                </block>
+            </container>
+        </referenceContainer>
+        <referenceBlock name="breadcrumbs">
+            <action method="addCrumb">
+                <argument name="crumbName" xsi:type="string">Home</argument>
+                <argument name="crumbInfo" xsi:type="array">
+                    <item name="title" xsi:type="string">Home</item>
+                    <item name="label" xsi:type="string">Home</item>
+                    <item name="link" xsi:type="string">{{baseUrl}}</item>
+                </argument>
+            </action>
+            <action method="addCrumb">
+                <argument name="crumbName" xsi:type="string">Contact Us</argument>
+                <argument name="crumbInfo" xsi:type="array">
+                    <item name="title" xsi:type="string">Contact Us</item>
+                    <item name="label" xsi:type="string">Contact Us</item>
+                </argument>
+            </action>
+        </referenceBlock>
+
+        <referenceBlock name="page.top">
+            <container name="category.top.section" label="category.top.section" as="category.top.section" htmlTag="div" htmlClass="category-top-section" before="breadcrumbs">                    
+                <block class="Digital\Contactus\Block\ContactForm" name="main.banner" template="Digital_Contactus::main-banner.phtml" cacheable="false" />
+                <container name="category.top.section.breadcrumbs" label="category.top.section.breadcrumbs" as="category.top.section.breadcrumbs" htmlTag="div" htmlClass="category-breadcrumbs-wrapper" after="-">
+                        <block class="Magento\Cms\Block\Block" name="contact.text.below.title" before="-">
+                            <arguments>
+                                <argument name="block_id" xsi:type="string">contact_text_below_title</argument>
+                            </arguments>
+                        </block>
+                </container>
+            </container>
+        </referenceBlock>
+        <!-- <move element="breadcrumbs" destination="category.top.section.breadcrumbs" after="-"/> -->
+        <move element="page.main.title" destination="category.top.section.breadcrumbs" before="-"/>
+        
+    </body>
+</page>

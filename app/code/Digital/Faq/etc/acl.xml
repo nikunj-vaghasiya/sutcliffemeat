@@ -1,0 +1,16 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+	<acl>
+		<resources>
+			<resource id="Magento_Backend::admin">
+				<resource id="Digital_Base::23Digital" title="23Digital Extensions" sortOrder="50">
+					<resource id="Digital_Faq::menu" sortOrder="10" title="FAQ">
+						<resource id="Digital_Faq::Faq" sortOrder="10" title="Faq Management"/>
+						<resource id="Digital_Faq::FaqGroup" sortOrder="20" title="Faq Group Management"/>
+						<resource id="Digital_Faq::Configuration" sortOrder="30" title="Configuration" />
+					</resource>
+				</resource>
+			</resource>
+		</resources>
+	</acl>
+</config>

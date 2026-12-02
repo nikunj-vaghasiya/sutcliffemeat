@@ -1,0 +1,160 @@
+<?php
+/**
+ * @var \Mirasvit\RewardsBehavior\Block\Referral\Listing $block
+ * $block->getRewardsData()  \Mirasvit\Rewards\Helper\Data  $_rewardsData
+ */
+?>
+<?php if ($block->getFacebookIsActive()): ?>
+    <div id="fb-root"></div>
+<?php endif; ?>
+
+<?php
+$collection = $block->getReferralCollection();
+?>
+
+<div class="block block-rewards-referral-list">
+    <div class="block-title">
+        <strong><?= $block->escapeHtml(__('Share with Friends')) ?></strong>
+    </div>
+
+    <div class="block-content">
+        <p><?= $block->escapeHtml(__('Share the referral link in the social media and get points!')) ?></p>
+
+        <div class="rewards-social-buttons">
+            <div class="fb">
+                <div class="fb-share-button" data-href="<?= $block->escapeUrl($block->getShareUrl()) ?>" data-layout="button"></div>
+            </div>
+            <div class="tw">
+                <a href="https://twitter.com/share" class="twitter-share-button"
+                   data-url="<?= $block->escapeUrl($block->getShareUrl()) ?>" data-count="none"
+                   data-text="<?= $block->escapeHtml(__('Check this out!')) ?>"><?= $block->escapeHtml(__('Tweet on Twitter')) ?></a>
+            </div>
+        </div>
+        <div style="clear:both;"></div>
+        <br>
+        <p>
+            <span>
+                <?php echo $block->escapeHtml(__('Your referral link:')) ?>
+            </span>
+            <span class="rewards-referral-link">
+                <?php echo $block->escapeUrl($block->getShareUrl()) ?>
+            </span>
+        </p>
+    </div>
+</div>
+
+<div class="block">
+    <div class="block-title">
+        <strong><?= $block->escapeHtml(__('Send Invitations')) ?></strong>
+    </div>
+
+    <div class="block-content">
+        <form action="<?= $block->escapeUrl($block->getUrl('rewards/referral/post')) ?>" method="POST"
+              enctype="multipart/form-data" id="referralForm">
+            <?= $block->getBlockHtml('formkey') ?>
+            <div class="fieldset">
+                <?= $block->getChildHtml('rewards.notification') ?>
+                <p><span><?= $block->escapeHtml(__('Enter contacts of your friends to invite them.')) ?></span></p>
+
+                <table class="data-table">
+                    <thead>
+                    <tr class="first last">
+                        <th class="a-center">#</th>
+                        <th><?= $block->escapeHtml(__('Name')) ?></th>
+                        <th class="last"><?= $block->escapeHtml(__('Email')) ?></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <?php for ($i = 1; $i <= 5; $i++): ?>
+                        <tr class="first odd">
+                            <td class="a-center"><?= /* @noEscape */ $i ?></td>
+                            <td>
+                                <input name="name[<?= /* @noEscape */ $i ?>]" id="name<?= /* @noEscape */ $i ?>"
+                                       class="input-text <?= $i == 1? 'required-entry': ''?>" type="text"/>
+                            </td>
+                            <td class="last">
+                                <input name="email[<?= /* @noEscape */ $i ?>]" id="email<?= /* @noEscape */ $i ?>"
+                                       class="input-text validate-email <?= $i == 1? 'required-entry': ''?>" type="text"/>
+                            </td>
+                        </tr>
+                    <?php endfor ?>
+                    </tbody>
+                </table>
+                <br>
+                <div class="field field-name-lastname required">
+                    <label for="message" class="label">
+                        <span><?= $block->escapeHtml(__('Message')) ?></span>
+                    </label>
+                    <div class="control">
+                        <textarea style="width: 100%" name="message" id='message' class="required-entry"></textarea>
+                    </div>
+                </div>
+                <div class="buttons-set">
+                    <button type="submit" title="<?= $block->escapeHtml(__('Send Invitations')) ?>" class="action primary">
+                        <span><span><?= $block->escapeHtml(__('Send Invitations')) ?></span></span>
+                    </button>
+                </div>
+            </div>
+        </form>
+        <script type="text/javascript">
+            var fbLocaleCode = '<?=$block->escapeHtml($block->getLocaleCode())?>';
+            var fbAppId = '<?=$block->escapeHtml($block->getAppId())?>';
+        </script>
+        <script>
+            require.config({
+                deps: [
+                    'jquery',
+                    "mage/mage"
+                ],
+                callback: function ($) {
+                    'use strict';
+                    var dataForm = $('#referralForm');
+                    dataForm.mage('validation', {});
+                }
+            });
+        </script>
+    </div>
+</div>
+
+<div class="block">
+    <div class="block-title">
+        <strong><?= $block->escapeHtml(__('Referrals')) ?></strong>
+    </div>
+    <div class="block-content">
+        <?php if ($collection->count()): ?>
+            <div class="table-wrapper">
+                <table class="data-table table" id="referral-table">
+                    <thead>
+                    <tr class="first last">
+                        <th><?= $block->escapeHtml(__('Name')) ?></th>
+                        <th><?= $block->escapeHtml(__('Email')) ?></th>
+                        <th><?= $block->escapeHtml(__('Status')) ?></th>
+                        <th class="last"><?= $block->escapeHtml(__('Points')) ?></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <?php foreach ($collection as $referral): ?>
+                        <tr>
+                            <td data-th="<?= $block->escapeHtml(__('Name')) ?>"><?= trim((string) $referral->getName()) ? $block->escapeHtml($referral->getName()) : $block->escapeHtml(__('Anonymous visitor')) ?></td>
+                            <td data-th="<?= $block->escapeHtml(__('Email')) ?>"><?= $referral->getEmail() ? $block->escapeHtml($referral->getEmail()) : '-' ?></td>
+                            <td data-th="<?= $block->escapeHtml(__('Status')) ?>"><?= $block->escapeHtml($referral->getStatusName()) ?></td>
+                            <td data-th="<?= $block->escapeHtml(__('Points')) ?>" class="last">
+                                <?php if ($referral->getPointsAmount()): ?>
+                                    <?= $block->escapeHtml($this->helper('Mirasvit\Rewards\Helper\Data')->formatPoints($referral->getPointsAmount())) ?>
+                                <?php else: ?>
+                                    -
+                                <?php endif ?>
+                            </td>
+                        </tr>
+                    <?php endforeach ?>
+                    </tbody>
+                </table>
+            </div>
+            <?php if ($block->getPagerHtml()): ?>
+                <div class="order-products-toolbar toolbar bottom"><?= $block->getPagerHtml() ?></div>
+            <?php endif ?>
+        <?php else: ?>
+            <p><?= $block->escapeHtml(__('There are no Referrals')) ?></p>
+        <?php endif ?>
+    </div>
+</div>

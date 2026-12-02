@@ -1,0 +1,81 @@
+<?php
+/** @var $block \Digital\Faq\Block\Index\PageFaq */
+?>
+<?php if ($block->isEnable() && $block->hasFaqsForCurrentPage()): ?>
+    <?php $pageType = $block->getPageTypeAction(); ?>
+    <?php $faqGroupCollection = $block->getFaqGroupCollectionForPage(); ?>
+
+
+    <div class="container digital-faq-container">
+        <div class="digital-faq-collection digital-faq-page-section faq-custom-dynamic-page-section section_padding" style="display: none">
+
+            <div class="digital-faq-loader">
+                <img src="<?= /* @noEscape */ $block->getViewFileUrl('images/loader-1.gif'); ?>" alt="loader"/>
+            </div>
+            <h2 class="faq-page-title"><?= $block->escapeHtml(__("Frequently Asked Questions")) ?></h2>
+
+            <?php if ($block->isCollapseExpandEnabled()): ?>
+                <div class="collspan-expand-block">
+                    <a href="#" id="collapse-faqs"><?= $block->escapeHtml(__('Collapse All')) ?></a> |
+                    <a href="#" id="expand-faqs"><?= $block->escapeHtml(__('Expand All')) ?></a>
+                </div>
+            <?php endif; ?>
+
+            <div id="faq-content" class="faq-content">
+                <?php $allFaqs = $block->getPageFaqCollection(); ?>
+                <?php if ($allFaqs->getSize()): ?>
+                    <div class="faq-accordion">
+                        <?php foreach ($allFaqs as $faq): ?>
+                            <h3><?= $block->escapeHtml(__($faq->getTitle())) ?></h3>
+                            <div><?= /* @noEscape */ $block->filterOutputHtml($faq->getContent()); ?></div>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
+
+    <?php /*@codingStandardsIgnoreStart*/ ?>
+    <script type="text/x-magento-init">
+    {
+        "*": {
+            "Digital_Faq/js/faq": {
+                "page_type" : "<?= $block->escapeHtml($pageType) ?>",
+                "ajax_url"  : "<?= $block->escapeUrl($block->getAjaxUrl()) ?>"
+            }
+        }
+    }
+    </script>
+    <?php /*@codingStandardsIgnoreEnd*/ ?>
+
+    <?php
+    $faqSchema = [];
+    foreach ($allFaqs as $faq) {
+        $faqSchema[] = [
+            '@type' => 'Question',
+            'name' => trim($faq->getTitle()),
+            'acceptedAnswer' => [
+                '@type' => 'Answer',
+                'text' => preg_replace(
+                    '/\s+/',
+                    ' ',
+                    html_entity_decode(
+                        trim(strip_tags($faq->getContent())),
+                        ENT_QUOTES
+                    )
+                )
+            ]
+        ];
+    }
+    ?>
+    <?php if (!empty($faqSchema)): ?>
+    <script type="application/ld+json">
+    <?= /* @noEscape */ json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => $faqSchema
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT); ?>
+    </script>
+    <?php endif; ?>
+
+<?php endif; ?>

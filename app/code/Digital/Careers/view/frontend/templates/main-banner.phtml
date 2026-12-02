@@ -1,0 +1,7 @@
+<?php
+/* @codingStandardsIgnoreStart */
+$mainImage = $this->helper(\Digital\Careers\Helper\Data::class)->getMainBanner();
+/* @codingStandardsIgnoreEnd */
+if ($mainImage) { ?>
+	<div class="inner-banner"><img src="<?= $mainImage; ?>" alt="Contact Image" /></div>
+<?php } ?>

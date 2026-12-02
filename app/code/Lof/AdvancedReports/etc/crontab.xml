@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="lof_advancedreports">
+        <job name="advancedreports_sendexports" instance="Lof\AdvancedReports\Cron\ScheduledSendExports" method="execute">
+        	<config_path>advancedreports/cron/schedule_export</config_path>
+        </job>
+    </group>
+</config>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Digital_Suppliers::manager" title="Suppliers" module="Digital_Suppliers" resource="Digital_Suppliers::manager" parent="Digital_Base::23Digital" sortOrder="200"/>
+        <add id="Digital_Suppliers::suppliers" title="Manage Suppliers" module="Digital_Suppliers" action="suppliers/suppliers/index" resource="Digital_Suppliers::suppliers" parent="Digital_Suppliers::manager"/>
+        <add id="Digital_Suppliers::settings" title="Configuration" module="Digital_Suppliers" sortOrder="2" parent="Digital_Suppliers::manager" action="adminhtml/system_config/edit/section/suppliers_section" resource="Digital_Suppliers::settings"/>
+    </menu>
+</config>

@@ -1,0 +1,24 @@
+<?php
+if ($block->getBanner()) {  ?>
+<div class="inner-banner">
+    <img  src="<?= /* @noEscape */  $block->getBannerPath(); ?>"
+          data-src="<?= /* @noEscape */  $block->getBannerPath(); ?>"
+          class="image" width="1920" height="250"
+          alt="<?= /* @noEscape */  $block->getTitle(); ?>"
+          title="<?= /* @noEscape */  $block->getTitle(); ?>" />
+</div>
+<?php } else { ?>
+    <?php
+    /* @codingStandardsIgnoreStart */
+    $_digitalhelper=$this->Helper(\Digital\CmspageBanner\Helper\Data::class);
+    /* @codingStandardsIgnoreEnd */
+    $_digitalhelper->getHeaderBanner();
+    ?>
+<div class="inner-banner">
+    <img src="<?= /* @noEscape */  $_digitalhelper->getHeaderBanner(); ?>"
+         data-src="<?= /* @noEscape */  $_digitalhelper->getHeaderBanner(); ?>"
+         class="image" width="1920" height="250"
+         alt="<?= /* @noEscape */  $block->getTitle(); ?>"
+         title="<?= /* @noEscape */  $block->getTitle(); ?>" />
+</div>
+<?php }?>

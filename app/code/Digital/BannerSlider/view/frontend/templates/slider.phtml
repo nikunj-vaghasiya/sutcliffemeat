@@ -1,0 +1,100 @@
+<?php
+/** @var \Digital\BannerSlider\Block\Cms\Slider $block */
+/** @var \Digital\BannerSlider\Model\Banner[] $bannerCollection */
+$bannerCollection = $block->getBannerCollection();
+$bannerHelper   = $block->getBannerHelper();
+$baseHelper = $block->getBaseHelper();
+$defaultbuttonText = $bannerHelper->getButtonText();
+$slideIndex = 0;
+
+// First banner, used only for the preload tags
+$bannerItems = is_array($bannerCollection) ? $bannerCollection : $bannerCollection->getItems();
+$firstBanner = reset($bannerItems);
+?>
+
+<?php if ($firstBanner): ?>
+    <?php
+    $preloadDesktop = $block->escapeUrl($firstBanner->getImageDesktopUrl());
+    $preloadTablet  = $block->escapeUrl($firstBanner->getImageTabletUrl());
+    $preloadMobile  = $block->escapeUrl($firstBanner->getImageMobileUrl());
+    ?>
+    <?php if ($preloadMobile): ?>
+        <link rel="preload" as="image" fetchpriority="high"
+              media="(max-width: 767px)" href="<?= /* @noEscape */ $preloadMobile ?>">
+    <?php endif; ?>
+    <?php if ($preloadTablet): ?>
+        <link rel="preload" as="image" fetchpriority="high"
+              media="(min-width: 768px) and (max-width: 1023px)" href="<?= /* @noEscape */ $preloadTablet ?>">
+    <?php endif; ?>
+    <?php if ($preloadDesktop): ?>
+        <link rel="preload" as="image" fetchpriority="high"
+              media="(min-width: 1024px)" href="<?= /* @noEscape */ $preloadDesktop ?>">
+    <?php endif; ?>
+<?php endif; ?>
+
+<div class="bf-banner-sliders-block swiper bannerSwiper"
+data-mage-init='{"swiperSlider": {}}'>
+    <div class="bf-banner-sliders swiper-wrapper" id="bf-banner-sliders" data-block="bf-banner-sliders">
+        <?php foreach ($bannerCollection as $banner): ?>
+            <?php $isFirst = ($slideIndex === 0); ?>
+            <div class="banner-slider swiper-slide">
+                <div class="banner-image">
+                    <picture>
+                        <?php if ($imageDesktopUrl = $block->escapeUrl($banner->getImageDesktopUrl())):?>
+                            <source srcset="<?= /* @noEscape */ $imageDesktopUrl;?>" media="(min-width: 1024px)">
+                        <?php endif; ?>
+                        <?php if ($imageTabletUrl = $block->escapeUrl($banner->getImageTabletUrl())):?>
+                            <source srcset="<?= /* @noEscape */ $imageTabletUrl;?>"
+                                media="(min-width: 768px) and (max-width: 1023px)">
+                        <?php endif; ?>
+                        <?php if ($imageMobileUrl = $block->escapeUrl($banner->getImageMobileUrl())):?>
+                            <source srcset="<?= /* @noEscape */ $imageMobileUrl;?>" media="(max-width: 767px)">
+                        <?php endif; ?>
+                        <img src="<?= /* @noEscape */ $imageMobileUrl ?: $imageDesktopUrl;?>"
+                             alt="<?= /* @noEscape */ $block->escapeHtml($banner->getTitle() ?: $banner->getName());?>"
+                             title="<?= /* @noEscape */ $block->escapeHtml($banner->getTitle());?>"
+                             decoding="async"
+                             <?php if ($isFirst): ?>
+                                 fetchpriority="high" loading="eager"
+                             <?php else: ?>
+                                 loading="lazy"
+                             <?php endif; ?>>
+                    </picture>
+                </div>
+                <div class="banner-content <?= $block->escapeHtml($banner->getAlignText()) ?>">
+                    <h2 class="banner-title h1"><?= $block->escapeHtml($banner->getName()) ?></h2>
+                    <?php if ($banner->getDescription()):?>
+                        <div class="banner-inner <?= $block->escapeHtml($banner->getAlignText()) ?>">
+                            <span class="banner-caption"><?= /* @noEscape */ $banner->getDescription()?></span>
+                        </div>
+                    <?php endif;?>
+                    <?php if ($banner->getEnableButton() == 1 || $banner->getEnableSecondButton() == 1):?>
+                        <?php $bannerUrl = $baseHelper->checkUrl($banner->getBannerUrl()); ?>
+                        <?php $buttonText = $block->escapeHtml($banner->getButtonText()) ?: $defaultbuttonText;?>
+                        <?php $secondBannerUrl = $baseHelper->checkUrl($banner->getSecondButtonUrl()); ?>
+                        <?php $secondButtonText = $block->escapeHtml($banner->getSecondButtonText()) ?: $defaultbuttonText;?>
+
+                        <div class="banner-button">
+                            <?php if ($buttonText != '' && $bannerUrl != ''): ?>
+                                <a class="action secondary" href="<?= $block->escapeUrl($bannerUrl);?>"
+                                   title="<?= $block->escapeHtml($buttonText)?>">
+                                    <span><?= $block->escapeHtml($buttonText); ?></span>
+                                </a>
+                            <?php endif; ?>
+                            <?php if ($secondButtonText != '' && $secondBannerUrl != ''): ?>
+                                <a class="action-o secondary" href="<?= $block->escapeUrl($secondBannerUrl);?>"
+                                   title="<?= $block->escapeHtml($secondButtonText)?>">
+                                    <span><?= $block->escapeHtml($secondButtonText); ?></span>
+                                </a>
+                            <?php endif; ?>
+                        </div>
+                    <?php endif;?>
+                </div>
+            </div>
+            <?php $slideIndex++; ?>
+        <?php endforeach;?>
+    </div>
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+</div>

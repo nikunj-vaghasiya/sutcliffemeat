@@ -1,0 +1,39 @@
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="../../../../../../../lib/internal/Magento/Framework/View/Layout/etc/page_configuration.xsd">
+	<head>
+        <title>Specials</title>
+    </head>
+    <body>
+    	<referenceContainer name="content">
+            <block class="Digital\Specials\Block\Specials" name="specials_index_index" template="Digital_Specials::Seeallreviews.phtml"/>
+    	</referenceContainer>
+
+
+        <referenceBlock name="breadcrumbs">
+            <action method="addCrumb">
+                <argument name="crumbName" xsi:type="string">Home</argument>
+                <argument name="crumbInfo" xsi:type="array">
+                    <item name="title" xsi:type="string">Home</item>
+                    <item name="label" xsi:type="string">Home</item>
+                    <item name="link" xsi:type="string">{{baseUrl}}</item>
+                </argument>
+            </action>
+            <action method="addCrumb">
+                <argument name="crumbName" xsi:type="string">Specials</argument>
+                <argument name="crumbInfo" xsi:type="array">
+                    <item name="title" xsi:type="string">Specials</item>
+                    <item name="label" xsi:type="string">Specials</item>
+                </argument>
+            </action>
+        </referenceBlock>
+
+        <referenceBlock name="page.top">
+            <container name="category.top.section" label="category.top.section" as="category.top.section" htmlTag="div" htmlClass="category-top-section" before="breadcrumbs">                    
+                <block class="Digital\Specials\Block\Specials" name="main.banner" template="Digital_Specials::main-banner.phtml" cacheable="false" />
+                <container name="category.top.section.breadcrumbs" label="category.top.section.breadcrumbs" as="category.top.section.breadcrumbs" htmlTag="div" htmlClass="category-breadcrumbs-wrapper" after="-"></container>
+            </container>
+        </referenceBlock>
+        <!-- <move element="breadcrumbs" destination="category.top.section.breadcrumbs" after="-"/> -->
+        <move element="page.main.title" destination="category.top.section.breadcrumbs" before="-"/>
+
+    </body>
+</page>

@@ -1,0 +1,62 @@
+<?php
+/** @var \Digital\Homeboxes\Block\Cms\Slider $block */
+/** @var \Digital\Homeboxes\Model\Boxes[] $boxesCollection */
+$boxesCollection = $block->getBoxesCollection();
+$helper = $block->getBoxHelper();
+$baseHelper = $block->getBaseHelper();
+$pagetitle = $helper->getHomeboxesPageTitle();
+$defaultbuttonText = $helper->getButtonText();
+?>
+<?php if ($pagetitle) { ?><div class="main-page-title"><h2><?= /* @noEscape */ $pagetitle; ?></h2></div> <?php } ?>
+<div class="boxes-main-block swiper swiper-container"
+data-mage-init='{"swiperboxes": {}}'>
+    <div class="boxes-main swiper-wrapper" id="bf-boxes-sliders" data-block="bf-boxes-sliders">
+        <?php foreach ($boxesCollection as $boxes):?>
+            <div class="boxes-slider swiper-slide">
+                <div class="boxes-image">
+                    <?php $boxesUrl = $baseHelper->checkUrl($boxes->getBoxesUrl()); ?>
+                    <a href="<?= $boxesUrl ?: 'javascript:void(0);'?>">
+                        <picture>
+                            <?php if ($imageDesktopUrl = $boxes->getImageDesktopUrl()):?>
+                                <source srcset="<?= /* @noEscape */ $imageDesktopUrl;?>" media="(min-width: 1024px)">
+                            <?php endif; ?>
+                            <?php if ($imageTabletUrl = $boxes->getImageTabletUrl()):?>
+                                <source srcset="<?= /* @noEscape */ $imageTabletUrl;?>"
+                                    media="(min-width: 768px) and (max-width: 1023px)">
+                            <?php endif; ?>
+                            <?php if ($imageMobileUrl = $boxes->getImageMobileUrl()):?>
+                                <source srcset="<?= /* @noEscape */ $imageMobileUrl;?>" media="(max-width: 767px)">
+                            <?php endif; ?>
+                            <img data-lazy="<?= /* @noEscape */ $imageDesktopUrl;?>"
+                            srcset="<?= /* @noEscape */ $imageDesktopUrl;?>"
+                            alt="<?= /* @noEscape */ $boxes->getTitle();?>"
+                            title="<?= /* @noEscape */ $boxes->getTitle();?>">
+                        </picture>
+                    </a>
+                </div>
+                <div class="boxes-content">
+                    <h2 class="boxes-title"><?= /* @noEscape */ $block->escapeHtml($boxes->getName()) ?></h2>
+                    <?php if ($boxes->getDescription()):?>
+                        <div class="boxes-inner">
+                            <span class="boxes-caption"><?= /* @noEscape */ $boxes->getDescription()?></span>
+                        </div>
+                    <?php endif;?>
+                    <?php if ($boxes->getEnableButton() == 1):?>
+                        <?php $buttonText = $boxes->getButtonText() ?: $defaultbuttonText;?>
+                        <?php if ($buttonText != '' && $boxesUrl != '') { ?>
+                        <div class="boxes-button">
+                            <a class="action secondary" href="<?= $block->escapeUrl($boxesUrl);?>"
+                               title="<?= /* @noEscape */ $buttonText?>">
+                                <span><?= /* @noEscape */ $buttonText?></span>
+                            </a>
+                        </div>
+                        <?php } ?>
+                    <?php endif;?>
+                </div>
+            </div>
+        <?php endforeach;?>
+    </div>
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+</div>

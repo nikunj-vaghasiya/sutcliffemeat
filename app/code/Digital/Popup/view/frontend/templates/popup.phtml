@@ -1,0 +1,71 @@
+<?php
+/** @var \Digital\Popup\Block\Cms\Slider $block */
+/** @var \Digital\Popup\Model\Popup[] $popupCollection */
+$popupCollection = $block->getPopupCollection();
+$helper = $block->getPopupHelper();
+$mediaUrl = $block->getMediaUrl();
+?>
+
+<?php foreach ($popupCollection as $popup): ?>
+    <div id="productads-popup-modal" class="productads-popup-modal" style="display: none;">
+        <div class="productads-container">
+            <?php if ($popup->getImageDesktop()): ?>
+                <div class="productads-image">
+                    <img src="<?= /* @noEscape */ $mediaUrl . 'digital/popup/' . $popup->getImageDesktop(); ?>" 
+                         alt="Product Ads Image" width="300px" height="300px" />
+                </div>
+            <?php endif; ?>
+            <div class="productads-desc">
+                <h2><?= $popup->getName(); ?></h2>
+                <p><?= $popup->getDescription(); ?></p>
+            </div>
+        </div>
+    </div>
+<?php endforeach; ?>
+
+<script>
+require([
+    'jquery',
+    'Magento_Ui/js/modal/modal',
+    'mage/cookies'
+], function($, modal) {
+    
+    $(document).ready(function() {
+        var newsCookie = $.cookie('newsletterpopup');
+        var popup = $('.productads-popup-modal').first();
+        var closeClicked = false; 
+
+        if (typeof newsCookie === 'undefined' || newsCookie === null) {
+            setTimeout(function() {
+                var popupModal = modal({
+                    type: 'popup',
+                    responsive: true,
+                    innerScroll: true,
+                    modalClass: 'productads-popup',
+                    buttons: []
+                }, popup);
+
+                popup.modal('openModal');
+
+                $.cookie('newsletterpopup', 'shown', { expires: 1, path: '/' });
+                $('.modal-popup .action-close').click(function() {
+                    closeClicked = true;
+                });
+
+                popup.on('modalclosed', function() {
+                    if (!closeClicked) {
+                        $.removeCookie('newsletterpopup', { path: '/' });
+                    }
+                });
+
+                $(window).on('beforeunload', function() {
+                    if (!closeClicked) {
+                        $.removeCookie('newsletterpopup', { path: '/' });
+                    }
+                });
+
+            }, 3000);
+        }
+    });
+});
+</script>

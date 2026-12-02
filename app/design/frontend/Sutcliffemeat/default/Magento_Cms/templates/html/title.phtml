@@ -1,0 +1,34 @@
+<?php
+$helper = $this->helper('Digital\Base\Helper\Data');
+
+$pageId = (int)$block->getRequest()->getParam('page_id');
+
+$isDynamicH1 = $helper->isCmsDynamicHeading($pageId);
+$customH1Text = $helper->getCmsCustomH1($pageId);
+
+?>
+<?php if ($block->getPageHeading() && $isDynamicH1) : ?>
+    <div class="page-title-wrapper">
+        <?php if ($customH1Text) : ?>
+        	<h1 class="page-title">
+	            <span class="base" data-ui-id="page-title-wrapper">
+	                <?= $block->escapeHtml($customH1Text); ?>
+	            </span>
+        	</h1>
+            <?php else : ?>
+            <h2 class="page-title">
+	            <span class="base" data-ui-id="page-title-wrapper">
+	                <?= $block->escapeHtml($block->getPageHeading()); ?>
+	            </span>
+            </h2>
+        <?php endif; ?>
+    </div>
+	<?php else : ?>
+	<div class="page-title-wrapper">
+        <h1 class="page-title">
+            <span class="base" data-ui-id="page-title-wrapper">
+                <?= $block->escapeHtml($block->getPageHeading()); ?>
+            </span>
+        </h1>
+    </div>
+<?php endif; ?>

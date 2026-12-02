@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="digital_careers" resource="default" engine="innodb" comment="Careers Table">
+        <column xsi:type="int" name="careers_id" unsigned="false" nullable="false" identity="true" comment="Careers ID"/>
+        <column xsi:type="varchar" name="firstname" nullable="false" length="255" comment="First Name"/>
+        <column xsi:type="varchar" name="lastname" nullable="false" length="255" comment="Last Name"/>
+        <column xsi:type="varchar" name="position" nullable="false" length="255" comment="Position"/>
+        <column xsi:type="varchar" name="email" nullable="false" length="255" comment="Email"/>
+        <column xsi:type="varchar" name="phone" nullable="false" length="30" comment="Phone"/>
+        <column xsi:type="varchar" name="address" nullable="false" length="255" comment="Address"/>
+        <column xsi:type="varchar" name="coverletter" nullable="false" length="255" comment="cover letter"/>
+        <column xsi:type="varchar" name="resume" nullable="false" length="255" comment="resume"/>
+        <column xsi:type="varchar" name="store" nullable="false" length="255" comment="Location Store"/>
+        <column xsi:type="varchar" name="stores" nullable="false" comment="Stores"/>
+        <column xsi:type="text" name="message" nullable="false" comment="Messages"/>        
+        <column xsi:type="timestamp" name="created_at" nullable="false" comment="Created At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="careers_id"/>
+        </constraint>
+    </table>
+</schema>

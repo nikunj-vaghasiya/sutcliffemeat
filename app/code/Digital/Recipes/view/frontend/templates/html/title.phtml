@@ -1,0 +1,9 @@
+<?php if ($block->getPageHeading()) : ?>
+    <div class="page-title-wrapper">
+        <h2 class="page-title">
+            <span class="base" data-ui-id="page-title-wrapper">
+                <?= $block->escapeHtml($block->getPageHeading()) ?>
+            </span>
+        </h2>
+    </div>
+<?php endif; ?>

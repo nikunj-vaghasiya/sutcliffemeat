@@ -1,0 +1,16 @@
+<?php
+/** @var \Mirasvit\RewardsCustomerAccount\Block\Account\Listing\InactiveTransactions $block */
+$transaction = $block->getTransaction();
+?>
+
+<?php if ($transaction): ?>
+    <tr>
+        <td data-th="<?= $block->escapeHtml(__('ID')) ?>"><?= $block->escapeHtml($transaction->getId()) ?></td>
+        <td data-th="<?= $block->escapeHtml(__('Comment')) ?>"><?= $block->escapeHtml(__($transaction->getComment())) ?></td>
+        <td data-th="<?= $block->escapeHtml(__('Points')) ?>"><span class="yellow">+<?= $block->escapeHtml($transaction->getAmount()); ?></span></td>
+        <td data-th="<?= $block->escapeHtml(__('Created')) ?>"><?= $block->escapeHtml($transaction->getCreatedAtFormatted()) ?></td>
+        <?php if ($block->getExpirationEnabled()): ?>
+        <td data-th="<?= $block->escapeHtml(__('Status Description')) ?>"><?= $block->escapeHtml($block->getStatusDescription()) ?></td>
+        <?php endif; ?>
+    </tr>
+<?php endif ?>

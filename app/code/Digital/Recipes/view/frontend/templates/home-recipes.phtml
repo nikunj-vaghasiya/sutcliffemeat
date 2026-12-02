@@ -1,0 +1,52 @@
+<?php
+$mediaUrl = $this->helper('\Magento\Cms\Helper\Wysiwyg\Images')->getBaseUrl();
+?>
+<?php
+$collection = $block->getHomeRecipesCollection();
+?>
+<div class="container">
+	<div class="our-recipes-main">
+		<div class="recipes-header">
+			<div class="recipes-left">
+				<div class="sectiontitle text-left">
+				<span class="subtitle">Our Latest Recipes</span>
+					<h2>Ideas &  Inspiration</h2>
+				</div>
+			</div>
+			<div class="recipes-right">
+				<a href="<?= $this->getUrl().'recipes/' ?>" class="action-o primary">Explore More</a>
+				<div class="swiper-button-prev recipes-prev"></div>
+	            <div class="swiper-button-next recipes-next"></div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="full_container">
+	<div class="recipes-content">
+		<div class="swiper recipes-swiper" data-mage-init='{"swiperrecipesslider": {}}'>
+			<div class="recipes-items swiper-wrapper">
+				<?php foreach ($collection as $recipes) { ?>
+				<?php if ($recipes->getImgTitle() != '') {
+					$title = $recipes->getImgTitle();
+				} else {
+					$title = 'butcher sydney';
+				} ?>	
+				<div class="content-main swiper-slide">
+					<div class="items-image">
+						<a href="<?= $this->getUrl().'recipes/'.$recipes->getRecipesUrl(); ?>">
+							<picture>
+								<img src="<?= $mediaUrl.'digital/recipes/'. $recipes->getImageDesktop(); ?>" alt="<?= $title; ?>" title="<?= $title; ?>">
+						    </picture>
+						</a>
+					</div>
+					<div class="item-info">
+						<h4 class="item-name"><?= $recipes->getTitle(); ?></h4>
+						<p class="item-time"><span><img src="<?= $mediaUrl.'wysiwyg/Cook-Time-icon.svg'; ?>" alt="Cook-Time" title="Cook-Time"></span>Cook Time: 15 minutes</p>
+						<p class="item-serves"><span><img src="<?= $mediaUrl.'wysiwyg/Serves-icon.svg'; ?>" alt="Serves" title="Serves"></span>Serves: 2-3</p>
+					</div>
+				</div>
+			<?php }?>
+			</div>
+		</div>
+	</div>
+</div>

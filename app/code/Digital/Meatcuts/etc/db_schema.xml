@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="digital_meatcuts_category" resource="default" engine="innodb" comment="Meatcuts Category Table">
+        <column xsi:type="int" name="meatcut_id" unsigned="false" nullable="false" identity="true" comment="Meatcuts Category ID"/>
+        <column xsi:type="varchar" name="name" nullable="false" length="255" comment="Meatcuts Category name"/>
+        <column xsi:type="varchar" name="title" nullable="false" length="255" comment="Meatcuts Category title"/>
+        <column xsi:type="mediumtext" name="description" nullable="true" comment="Description"/>
+        <column xsi:type="mediumtext" name="bottom_description" nullable="true" comment="Bottom Description"/>
+        <column xsi:type="text" name="cuts_type" nullable="true" comment="Cuts Type"/>
+        <column xsi:type="varchar" name="image" nullable="true" length="255" comment="Meatcuts Image"/>
+        <column xsi:type="text" name="meatcut_svg" nullable="true" comment="Meatcuts SVG image"/>
+        <column xsi:type="text" name="tab_svg" nullable="true" comment="Tab SVG"/>
+        <column xsi:type="int" name="sortorder" nullable="false" default="0" comment="Sort Order"/>
+        <column xsi:type="varchar" name="status" nullable="false" length="255" comment="Status"/>
+        <column xsi:type="varchar" name="url" nullable="false" length="255" comment="url"/>
+        <column xsi:type="varchar" name="explore_url" nullable="false" length="255" comment="Explore url"/>
+        <column xsi:type="varchar" name="seo_title" nullable="true" length="255" comment="Meatcuts Category SEO title"/>
+        <column xsi:type="text" name="seo_keyword" nullable="true" comment="SEO Keyword"/>
+        <column xsi:type="text" name="seo_description" nullable="true" comment="SEO Description"/>
+        <column xsi:type="timestamp" name="created_at" nullable="true" default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <column xsi:type="timestamp" name="updated_at" nullable="true" default="CURRENT_TIMESTAMP" on_update="true" comment="Updated At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="meatcut_id"/>
+        </constraint>
+    </table>
+
+    <table name="digital_meatcuts_cutstype" resource="default" engine="innodb" comment="Meatcuts Cuts Types Table">
+        <column xsi:type="int" name="cutstype_id" unsigned="false" nullable="false" identity="true" comment="Cuts Type ID"/>
+        <column xsi:type="varchar" name="name" nullable="false" length="255" comment="Name"/>
+        <column xsi:type="varchar" name="title" nullable="false" length="255" comment="Title"/>
+        <column xsi:type="varchar" name="status" nullable="false" length="255" comment="Status"/>
+        <column xsi:type="varchar" name="selection_id" nullable="false" length="255" comment="selection Id"/>
+        <column xsi:type="timestamp" name="created_at" nullable="true" default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <column xsi:type="timestamp" name="updated_at" nullable="true" default="CURRENT_TIMESTAMP" on_update="true" comment="Updated At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="cutstype_id"/>
+        </constraint>
+    </table>
+
+    <table name="digital_meatcuts_cuts" resource="default" engine="innodb" comment="Meatcuts Cuts Table">
+        <column xsi:type="int" name="cuts_id" unsigned="false" nullable="false" identity="true" comment="Meatcuts Cuts ID"/>
+        <column xsi:type="varchar" name="title" nullable="false" length="255" comment="Meatcuts Cuts title"/>
+        <column xsi:type="varchar" name="img_title" nullable="false" length="255" comment="Image Title"/>
+        <column xsi:type="varchar" name="category" nullable="false" length="255" comment="Meatcuts Category"/>
+        <column xsi:type="varchar" name="cuts_type" nullable="false" length="255" comment="Meatcuts Cuts Type"/>
+        <column xsi:type="text" name="cooking_tips" nullable="true" comment="Meatcuts Cooking Tips"/>
+        <column xsi:type="mediumtext" name="content" nullable="true" comment="Content"/>
+        <column xsi:type="varchar" name="image" nullable="true" length="255" comment="Meatcuts Cuts Image"/>
+        <column xsi:type="int" name="sortorder" nullable="false" default="0" comment="Sort Order"/>
+        <column xsi:type="varchar" name="status" nullable="false" length="255" comment="Status"/>
+        <column xsi:type="varchar" name="url" nullable="false" length="255" comment="url"/>
+        <column xsi:type="varchar" name="seo_title" nullable="true" length="255" comment="Meatcuts Category SEO title"/>
+        <column xsi:type="text" name="seo_description" nullable="true" comment="SEO Description"/>
+        <column xsi:type="timestamp" name="created_at" nullable="true" default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <column xsi:type="timestamp" name="updated_at" nullable="true" default="CURRENT_TIMESTAMP" on_update="true" comment="Updated At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="cuts_id"/>
+        </constraint>
+    </table>
+
+    <table name="digital_meatcuts_cooking_tips" resource="default" engine="innodb" comment="Meatcuts Cooking tips Table">
+        <column xsi:type="int" name="tips_id" unsigned="false" nullable="false" identity="true" comment="Meatcuts Cuts ID"/>
+        <column xsi:type="varchar" name="status" nullable="false" length="255" comment="Status"/>
+        <column xsi:type="varchar" name="title" nullable="false" length="255" comment="Meatcuts Cuts title"/>
+        <column xsi:type="varchar" name="image" nullable="true" length="255" comment="Cooking Image"/>
+        <column xsi:type="timestamp" name="created_at" nullable="true" default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <column xsi:type="timestamp" name="updated_at" nullable="true" default="CURRENT_TIMESTAMP" on_update="true" comment="Updated At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="tips_id"/>
+        </constraint>
+    </table>
+</schema>

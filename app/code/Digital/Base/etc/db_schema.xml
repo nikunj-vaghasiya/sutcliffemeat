@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+
+    <table name="cms_page">
+
+        <column xsi:type="smallint"
+                name="dynamic_h1"
+                nullable="false"
+                default="0"
+                comment="Dynamic H1"/>
+                
+        <column xsi:type="varchar"
+                name="custom_h1_text"
+                nullable="true"
+                length="255"
+                comment="Custom H1 Text"/>
+
+    </table>
+</schema>

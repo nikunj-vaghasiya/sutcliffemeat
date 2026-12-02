@@ -1,0 +1,62 @@
+<?php $_testimonialsColl = $block->getHomeTestimonials(); ?>
+<?php if ($_testimonialsColl->getSize() > 0) { ?>
+<div class="contact-page-review section_padding">
+    <div class="container">
+        <div class="client-part">
+            <div class="testimonial-header">
+                <div class="testimonial-left">
+                    <div class="sectiontitle text-left">
+                        <span class="subtitle"><?= $block->escapeHtml(__('Recent Reviews')) ?></span>
+                        <h2><?= $block->escapeHtml(__('Our Customers Say Excellent!')) ?></h2>
+                    </div>
+                </div>
+                <div class="testimonial-right">
+                    <div class="swiper-button-prev testimonial-prev"></div>
+                    <div class="swiper-button-next testimonial-next"></div>
+                </div>
+            </div>
+            <div class="testimonial_box_main">
+                <div class="testimonial-wrapper swiper swiper-container" data-mage-init='{"swipertesti": {}}'>
+                    <div class="digital-testimonials swiper-wrapper">
+                        <?php foreach ($_testimonialsColl as $testimonial) { ?>
+                            <?php if ($testimonial->getData('content')) { ?>
+                                <div class="testimonial_item swiper-slide">
+                                    <div class="testimonialbox">
+                                        <?php $rating =  $testimonial->getData('rating');
+                                            if ($rating > 5) {
+                                                $rating = 5;
+                                            }
+                                            $ratingtotal = $rating * 100;
+                                            $percentage = $ratingtotal / 5;
+                                         ?>
+                                        <div class="rating">
+                                            <div class="testimonial-rating-summary">  
+                                                <div class="testimonial-rating-result" title="<?= $percentage; ?>%">
+                                                    <span style="width:<?= $percentage; ?>%;">
+                                                        <span style="width:<?= $percentage; ?>%;"> 
+                                                            <span style="width:<?= $percentage; ?>%;">
+                                                                <?php echo  $percentage; ?>
+                                                            </span>% of 
+                                                            <span style="width:<?= $percentage; ?>%;">100</span>
+                                                        </span>
+                                                    </span>
+                                                </div> 
+                                            </div>
+                                        </div>
+                                        <?php if ($testimonial->getData('submitter_name')) { ?>
+                                            <h5 class="submitter-name"><?= /* @noEscape */ $testimonial->getData('submitter_name') ?></h5>
+                                        <?php } ?>
+                                        <div class="client-part-text">
+                                            <?php echo (strlen($testimonial->getData('content')) > 250) ? substr(strip_tags($testimonial->getData('content')),0,250).' ...' : $testimonial->getData('content'); ?>
+                                        </div>
+                                    </div>                                 
+                                </div>
+                            <?php } ?>
+                        <?php } ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<?php } ?>

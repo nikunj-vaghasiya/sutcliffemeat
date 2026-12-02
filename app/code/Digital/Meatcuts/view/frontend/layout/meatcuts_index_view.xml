@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="css/cms-page.css"/>
+    </head>
+    <referenceBlock name="page.top">
+        <container name="category.top.section" label="category.top.section" as="category.top.section" htmlTag="div" htmlClass="category-top-section" before="breadcrumbs">                    
+            <block class="Magento\Framework\View\Element\Template" name="main.banner" template="Digital_Meatcuts::main-banner.phtml" cacheable="false" />
+            <container name="category.top.section.breadcrumbs" label="category.top.section.breadcrumbs" as="category.top.section.breadcrumbs" htmlTag="div" htmlClass="category-breadcrumbs-wrapper" after="-">
+                <block class="Digital\Meatcuts\Block\Index" name="main.banner.description" template="Digital_Meatcuts::banner-description.phtml" after="-" />
+            </container>
+        </container>
+    </referenceBlock>
+    <move element="page.main.title" destination="category.top.section.breadcrumbs" before="-"/>
+    <!-- <referenceBlock name="page.main.title">
+        <action method="setPageTitle">
+            <argument translate="true" name="title" xsi:type="string">Meat Cuts</argument>
+        </action>
+    </referenceBlock> -->
+    <referenceBlock name="page.main.title">
+        <action method="setTemplate">
+            <argument name="template" xsi:type="string">Digital_Meatcuts::html/title.phtml</argument>
+        </action>
+    </referenceBlock>
+    <referenceBlock name="breadcrumbs">
+        <action method="addCrumb">
+            <argument name="crumbName" xsi:type="string">Home</argument>
+            <argument name="crumbInfo" xsi:type="array">
+                <item name="title" xsi:type="string">Home</item>
+                <item name="label" xsi:type="string">Home</item>
+                <item name="link" xsi:type="string">{{baseUrl}}</item>
+            </argument>
+        </action>
+        <action method="addCrumb">
+            <argument name="crumbName" xsi:type="string">Meat Cuts</argument>
+            <argument name="crumbInfo" xsi:type="array">
+                <item name="title" xsi:type="string">Meat Cuts</item>
+                <item name="label" xsi:type="string">Meat Cuts</item>
+            </argument>
+        </action>
+    </referenceBlock>
+    <referenceContainer name="content">
+        <block class="Digital\Meatcuts\Block\View" name="meatcuts_index_view" template="Digital_Meatcuts::view.phtml">
+            <block class="Digital\Meatcuts\Block\Tabs" name="meatcuts_nav_tabs" template="Digital_Meatcuts::navigation-tab.phtml" />
+        </block>
+    </referenceContainer>
+</page>

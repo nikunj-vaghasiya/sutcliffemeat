@@ -1,0 +1,17 @@
+<?php
+/* @codingStandardsIgnoreStart */
+$mainImage = $this->helper(\Digital\Competition\Helper\Data::class)->getMainBanner();
+$items = $this->getCompetitionCollection()->getItems();
+$mediaUrl = $block->getBaseHelper()->getMediaPath();
+$defaultBanner = $block->getBaseHelper()->getDefaultBanner();
+/* @codingStandardsIgnoreEnd */
+?>
+<?php foreach ($items as $competition) { ?>
+	<div class="inner-banner"> ?>
+		<?php if ($competition->getImage() != '' || $competition->getImage() != null) { ?>	
+			<img src="<?= $mediaUrl.'digital/competition/'.$competition->getImage(); ?>" alt="Competition Image" />
+		<?php } else { ?>
+			<img src="<?= $defaultBanner; ?>" alt="Competition Image" />
+		<?php } ?>	
+	</div>
+<?php } ?>	

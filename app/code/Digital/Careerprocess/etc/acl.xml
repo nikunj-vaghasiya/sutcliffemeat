@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../../lib/internal/Magento/Framework/Acl/etc/acl.xsd">
+
+   <acl>
+
+        <resources>
+
+            <resource id="Magento_Backend::admin">
+
+                <resource id="Digital_Base::23Digital" title="23Digital Extensions" sortOrder="100">                   
+
+                    <resource id="Digital_Careerprocess::careerprocess" title="Manage Job Application" sortOrder="5">
+
+                </resource>
+
+                </resource>
+
+                <resource id="Magento_Backend::stores">
+
+                    <resource id="Magento_Backend::stores_settings">
+
+                        <resource id="Magento_Config::config">
+
+                            <resource id="Digital_Career::config_career" title="Manage Job Application" sortOrder="45" />                       
+
+                        </resource>
+
+                    </resource>
+
+                </resource>
+
+            </resource>
+
+        </resources>
+
+    </acl>
+
+</config>
+

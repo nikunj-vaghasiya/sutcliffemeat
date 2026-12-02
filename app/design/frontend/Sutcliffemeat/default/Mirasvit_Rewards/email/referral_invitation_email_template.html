@@ -1,0 +1,35 @@
+<!--@subject {{trans "Your Friend Sent You $10 to Try"}} {{var store.getFrontendName()}} @-->
+
+{{template config_path="design/email/header_template"}}
+<div class="invite" style="display:flex;justify-content: space-between;">
+    <div class="column">
+        <p class="greeting">{{trans "Hi"}} {{var name}},</p>
+
+        <p>Your friend thinks you’ll love <strong>Sutcliffe Meats</strong> – and they’ve sent you <strong>$10 off</strong> to get started!</p>
+
+        <p>{{trans "From premium cuts to crowd-pleasing BBQ packs, Sutcliffe Meats delivers top-quality meat straight to your door."}}</p>
+
+        <p><strong>{{trans "Here’s how to claim your $10:"}}</strong></p>
+        <ul style="padding: 0;margin: 0;">
+            <li>{{trans "Click the button below to shop."}}</li>
+            <li>{{trans "Use your $10 off at checkout."}}</li>
+            <li>{{trans "Enjoy restaurant-quality meat at home."}}</li>
+        </ul>
+ 
+        <p>
+            <a class="emailbutton" href="{{store url='customer/account/create'}}" style="margin-bottom: 10px;height: 40px; line-height: 40px !important; z-index: 10; position: relative; display: inline-block; text-align: center; white-space: nowrap; vertical-align: middle; border: none; padding: 0 30px; border-radius: 50px; transition: all 0.5s ease 0s; font-weight: 700 !important; font-size: 14px !important;color: #fff !important; background:#10253f; text-decoration: none !important;">
+                {{trans "Claim Your $10 Now"}}
+            </a>
+        </p>
+        <p>{{trans "Hurry – your taste buds (and your friend) are counting on you!"}}</p>  
+
+        {{depend message}}
+            <p>{{var message|escape|nl2br}}</p>
+        {{/depend}}
+
+        <p><b>{{trans "The Sutcliffe Meats Team"}}</b></p>
+    </div>
+
+</div>
+
+{{template config_path="design/email/footer_template"}}

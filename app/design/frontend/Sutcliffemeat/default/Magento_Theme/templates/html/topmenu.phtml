@@ -1,0 +1,39 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/**
+ * Top menu for store
+ *
+ * @var $block \Magento\Theme\Block\Html\Topmenu
+ */
+
+$columnsLimit = $block->getColumnsLimit() ?: 0;
+$_menuHtml = $block->getHtml('level-top', 'submenu', $columnsLimit)
+?>
+<?php /* @codingStandardsIgnoreStart */ $baseHelper = $this->helper('Digital\Base\Helper\Data'); /* @codingStandardsIgnoreEnd */ ?>
+<?php $baseUrl = $baseHelper->getBaseUrl(); ?>
+<nav class="navigation" data-action="navigation">
+    <a href="javascript:void(0);" class="nav-mob-close">
+        <svg version="1.1" x="0px" y="0px" width="21px" height="21px" viewBox="0 0 21 21" enable-background="new 0 0 21 21" xml:space="preserve"><path fill="#010101" d="M20.878,1.23L19.647,0l-9.208,9.209L1.23,0L0,1.23l9.209,9.208L0,19.647l1.23,1.23l9.208-9.209l9.208,9.209 l1.23-1.23l-9.209-9.208L20.878,1.23z"></path></svg>
+    </a>
+    <ul data-mage-init='{"menu":{"responsive":true, "expanded":true, "position":{"my":"left top","at":"left bottom"}}}'>
+        <?= /* @noEscape */ $_menuHtml?>
+        <?= $block->getChildHtml() ?>
+        <li class="level0 nav-0 category-item level-top ui-menu-item custom-menu about-us" role="presentation"><a href="<?= /* @noEscape */ $baseUrl.'about-us';?>" class="level-top" role="menuitem"><?= /* @noEscape */ __('About Us'); ?></a>
+        </li>
+        <li class="level0 nav-0 category-item level-top ui-menu-item custom-menu rewards" role="presentation"><a href="<?= /* @noEscape */ $baseUrl.'loyalty-program';?>" class="level-top" role="menuitem"><?= /* @noEscape */ __('Rewards'); ?></a>
+        </li>
+        
+        <li class="level0 nav-0 category-item level-top ui-menu-item custom-menu meat-cuts" role="presentation"><a href="<?= /* @noEscape */ $baseUrl.'meat-cuts';?>" class="level-top" role="menuitem"><?= /* @noEscape */ __('Meat Cuts'); ?></a>
+        </li>
+        <li class="level0 nav-0 category-item level-top ui-menu-item custom-menu contact-us" role="presentation"><a href="<?= /* @noEscape */ $baseUrl.'contact-us';?>" class="level-top" role="menuitem"><?= /* @noEscape */ __('Contact Us'); ?></a>
+        </li>
+        <li class="level0 nav-0 category-item level-top ui-menu-item custom-menu recipes" role="presentation"><a href="<?= /* @noEscape */ $baseUrl.'recipes';?>" class="level-top" role="menuitem"><?= /* @noEscape */ __('Recipes'); ?></a>
+        </li>
+        <li class="level0 nav-0 category-item level-top ui-menu-item custom-menu find-store" role="presentation"><a href="<?= /* @noEscape */ $baseUrl.'store-locator';?>" class="level-top" role="menuitem"><?= /* @noEscape */ __('Find Store'); ?></a>
+        </li>
+    </ul>
+</nav>

@@ -1,0 +1,11 @@
+<!--@subject {{trans "New tier gaining"}} @-->
+
+{{template config_path="design/email/header_template"}}
+
+{{trans "Dear"}} {{var customer.name}}!<br><br>
+
+{{trans "Congratulations on gaining a new"}} <b>{{var tier.name}}</b> {{trans "tier at"}} {{var store.getFrontendName()}}.<br>
+{{trans "Your current balance is"}} <b>{{var balance_total}}</b>.<br>
+{{trans "Keep on earning"}} {{var points_name}} {{trans "and using advantages of our discount system."}}
+
+{{template config_path="design/email/footer_template"}}

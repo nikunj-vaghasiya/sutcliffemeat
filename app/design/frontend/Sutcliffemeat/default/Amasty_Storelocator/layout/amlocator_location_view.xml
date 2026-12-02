@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="page.top">
+            <container name="category.top.section" label="category.top.section" as="category.top.section" htmlTag="div" htmlClass="category-top-section" before="breadcrumbs">
+                <block class="Magento\Cms\Block\Block" name="top.banner.find.a.store.page" before="-">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">top_banner_find_a_store_page</argument>
+                    </arguments>
+                </block>
+                <container name="category.top.section.breadcrumbs" label="category.top.section.breadcrumbs" as="category.top.section.breadcrumbs" htmlTag="div" htmlClass="category-breadcrumbs-wrapper" after="-">
+                        <!-- <block class="Magento\Cms\Block\Block" name="find.a.store.text.below.title" before="-">
+                            <arguments>
+                                <argument name="block_id" xsi:type="string">find_a_store_text_below_title</argument>
+                            </arguments>
+                        </block> -->
+                </container>
+            </container>
+        </referenceBlock>
+        <referenceContainer name="main">
+            <container name="customer-favorite-section" htmlTag="section" htmlClass="customer-favorite-section" before="-"> 
+                <block class="Magento\Cms\Block\Block" name="customer_favorite">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">customer_favorite</argument>
+                    </arguments>
+                </block>
+            </container>
+            <container name="amasty-storelocator-description-wrapper" htmlTag="section" htmlClass="amasty-storelocator-description-wrapper productsale_wrapper section_padding" after="customer-favorite-section">
+                <block class="Amasty\Storelocator\Block\View\Location"
+                   name="location.description"
+                   template="Amasty_Storelocator::pages/location_description.phtml"
+                   after="customer-favorite-section"/>
+                <!-- <block class="Magento\Cms\Block\Block" name="locator_page_content">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">locator_page_content</argument>
+                    </arguments>
+                </block> -->
+            </container>
+            <container name="weekly-specials-section" htmlTag="section" htmlClass="weekly-specials-section" after="amasty-storelocator-description-wrapper"> 
+                <block class="Magento\Cms\Block\Block" name="weekly_specials">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">weekly_specials</argument>
+                    </arguments>
+                </block>
+            </container>
+            <container name="amasty-storelocator-main-content" htmlTag="section" htmlClass="amasty-storelocator-main-content">
+                <block class="Amasty\Storelocator\Block\View\Location" name="location" template="Amasty_Storelocator::pages/location_view.phtml">
+                    <container name="extra.info" as="extra_info" />
+                    <block class="Amasty\Storelocator\Block\View\Schedule" name="amasty_store_locator_schedule" template="Amasty_Storelocator::schedule.phtml"/>
+                    <block class="Amasty\Storelocator\Block\View\Attributes" name="amasty_store_location_page_attributes" template="Amasty_Storelocator::pages/attributes.phtml"/>
+                </block>
+            </container>
+            <container name="find.a.store.text.wrapper"
+               htmlTag="div"
+               htmlClass="find-a-store-text-wrapper"
+               before="customer-favorite-section">
+                <block class="Amasty\Storelocator\Block\View\Location"
+                       name="find.a.store.text.below.title"
+                       template="Amasty_Storelocator::pages/dynamic-store-text.phtml">
+                </block>
+            </container>
+        </referenceContainer> 
+        <referenceBlock name="page.main.title">
+            <action method="setTemplate">
+                <argument name="template" xsi:type="string">Amasty_Storelocator::html/title.phtml</argument>
+            </action>
+        </referenceBlock>
+        <move element="page.main.title" destination="category.top.section.breadcrumbs" before="-"/>       
+    </body>
+</page>

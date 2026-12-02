@@ -1,0 +1,153 @@
+<?php
+/**
+ * @author Amasty Team
+ * @copyright Copyright (c) Amasty (https://www.amasty.com)
+ * @package Store Locator for Magento 2
+ */
+/**
+ * @var \Amasty\Storelocator\Model\Location $location
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \Amasty\Storelocator\Block\View\Location $block
+ */
+$location = $block->getCurrentLocation();
+
+$galleryImages = $block->getLocationGallery();
+
+$addressString = $location->getCity() . ', ' . $location->getAddress() . ', ' . $location->getZip();
+?>
+<div class="amlocator-location-main">
+    <div class="amlocator-location-container">
+        <div class="amlocator-column -left">
+            <div class="amlocator-block amlocator-location-info">
+                <?= $block->getChildHtml('extra_info') ?>
+                <div class="amlocator-block">
+                    <span><?= $escaper->escapeHtml(__('Postcode: '))?></span>
+                    <span><?= $escaper->escapeHtml($location->getZip())?></span>
+                </div>
+                <div class="amlocator-block">
+                    <span><?= $escaper->escapeHtml(__('Country: '))?></span>
+                    <span><?= $escaper->escapeHtml($block->getLocationCountryName($location->getCountry()))?></span>
+                </div>
+                <?php if ($stateName = $block->getStateName($location->getState())): ?>
+                    <div class="amlocator-block">
+                        <span><?= $escaper->escapeHtml(__('State: '))?></span>
+                        <span><?= $escaper->escapeHtml($stateName)?></span>
+                    </div>
+                <?php endif;?>
+                <div class="amlocator-block">
+                    <span><?= $escaper->escapeHtml(__('Suburb: '))?></span>
+                    <span><?= $escaper->escapeHtml($location->getCity())?></span>
+                </div>
+                <div class="amlocator-block">
+                    <span><?= $escaper->escapeHtml(__('Address: '))?></span>
+                    <span class="amlocator-text -bold"><?= $escaper->escapeHtml($location->getAddress())?></span>
+                </div>
+                <div class="amlocator-block -contact">
+                    <?php if (!empty($location->getWebsite())): ?>
+                        <div class="amlocator-block">
+                            <span class="amlocator-icon -website"></span>
+                            <a href="<?= $escaper->escapeUrl($location->getWebsite())?>"
+                               class="amlocator-link"
+                               title="<?= $escaper->escapeHtml($location->getName()); ?>"
+                               target="_blank"><?= $escaper->escapeUrl($location->getWebsite())?></a>
+                        </div>
+                    <?php endif;
+                    if (!empty($location->getPhone())): ?>
+                        <div class="amlocator-block">
+                            <span class="amlocator-icon -phone"></span>
+                            <a href="tel:<?= $escaper->escapeHtml($location->getPhone())?>" class="amlocator-link">
+                                <?= $escaper->escapeHtml($location->getPhone())?>
+                            </a>
+                        </div>
+                    <?php endif;
+                    if (!empty($location->getEmail())): ?>
+                        <div class="amlocator-block">
+                            <span class="amlocator-icon -email"></span>
+                            <a href="mailto:<?= $escaper->escapeUrl($location->getEmail())?>"
+                               class="amlocator-link"
+                               title="<?= $escaper->escapeHtml($location->getName()); ?>">
+                                <?= $escaper->escapeUrl($location->getEmail()) ?>
+                            </a>
+                        </div>
+                    <?php endif;?>
+                </div>
+            </div>
+
+            <?php if (!empty($location->getWorkingTimeToday())): ?>
+                <div class="amlocator-block">
+                    <div class="amlocator-schedule-container">
+                        <!-- <div class="amlocator-today"
+                             data-amlocator-js="collapse-trigger"
+                             role="button"
+                             tabindex="0"
+                             aria-expanded="false">
+                            <strong><?php // $escaper->escapeHtml(__('Work Time Today:')); ?></strong>
+                            <span class="amlocator-time">
+                                <span class="amlocator-today-opening-hours">
+                                    <?php // $escaper->escapeHtml($location->getWorkingTimeToday()); ?>
+                                </span>
+                                <span class="amlocator-arrow -down" aria-hidden="true"></span>
+                            </span>
+                        </div> -->
+                        <?= $block->getChildBlock('amasty_store_locator_schedule')->setData('location', $location)->toHtml(); ?>
+                    </div>
+                </div>
+            <?php endif; ?>
+
+            <?php if (count($galleryImages)): ?>
+                <div class="amlocator-block -separator"><hr class="hr"/></div>
+                <div class="amlocator-block amlocator-location-gallery">
+                    <span class="amlocator-title"><?= $escaper->escapeHtml(__('Photos'))?></span>
+                    <div class="amlocator-wrapper" data-amlocator-js="locator-gallery">
+                        <?php foreach ($galleryImages as $image): ?>
+                            <a class="amlocator-link"
+                               href="<?= $escaper->escapeHtml($image['path']) ?>"
+                               data-amlocator-js="location-image"
+                               data-fancybox="gallery">
+                                <img class="amlocator-image"
+                                     title="<?= $escaper->escapeHtml($location->getName()) ?>"
+                                     src="<?= $escaper->escapeHtml($image['path']) ?>"/>
+                            </a>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            <?php endif;?>
+            <?= $block->getLayout()
+                ->createBlock(\Amasty\Storelocator\Block\View\Reviews::class)
+                ->setData('location', $location)
+                ->toHtml(); ?>
+        </div>
+
+        <div class="amlocator-column -right">
+            <div class="amlocator-block -map" data-amlocator-js="location-map"></div>
+            <?= $block->getChildBlock('amasty_store_location_page_attributes')
+                ->setData('location', $location)
+                ->toHtml();
+            ?>
+        </div>
+    </div>
+    <!-- <div class="amlocator-description-grey cms_content small_content">
+        <?php // /** @escapeNotVerified */ $location->getDescription() ?>
+    </div> -->
+</div>
+<script async src="https://maps.googleapis.com/maps/api/js?libraries=places,marker&loading=async&callback=amLocatorInit&v=3&key=<?= $escaper->escapeHtml(
+    $block->configProvider->getApiKey()
+); ?>"></script>
+<script>
+    function amLocatorInit() {
+        require([
+            'jquery',
+            'Amasty_Storelocator/js/location-view',
+            'domReady!'
+        ], function ($) {
+            $('[data-amlocator-js="location-map"]').amLocationPage({
+                locationData: {
+                    lat: <?= (float)$location->getLat() ?>,
+                    lng: <?= (float)$location->getLng() ?>,
+                    marker_url: '<?= $escaper->escapeHtml($location->getMarkerImageUrl()) ?>',
+                    mapId: '<?= $escaper->escapeHtml($block->generateMapId()) ?>'
+                }
+            });
+        });
+    }
+</script>

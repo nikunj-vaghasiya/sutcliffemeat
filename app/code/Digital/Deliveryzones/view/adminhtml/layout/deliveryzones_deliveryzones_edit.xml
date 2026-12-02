@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="admin-2columns-left" xsi:noNamespaceSchemaLocation="../../../../../../../lib/internal/Magento/Framework/View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="jquery/fileUploader/css/jquery.fileupload-ui.css"/>
+    </head>
+    <update handle="editor"/>
+    <body>
+        <referenceContainer name="content">
+            <block class="Digital\Deliveryzones\Block\Adminhtml\Deliveryzones\Edit" name="deliveryzones_deliveryzones_edit"/>
+        </referenceContainer>
+        <referenceContainer name="left">
+            <block class="Digital\Deliveryzones\Block\Adminhtml\Deliveryzones\Edit\Tabs" name="deliveryzones_deliveryzones_edit_tabs">
+
+                <block class="Digital\Deliveryzones\Block\Adminhtml\Deliveryzones\Edit\Tab\Main" name="deliveryzones_deliveryzones_edit_tab_main"/>
+
+            <block class="Digital\Deliveryzones\Block\Adminhtml\Deliveryzones\Edit\Tab\Pricingtiers" name="deliveryzones_deliveryzones_edit_tab_pricingtiers"/>
+
+                <block class="Digital\Deliveryzones\Block\Adminhtml\Deliveryzones\Edit\Tab\Postcodes" name="deliveryzones_deliveryzones_edit_tab_postcodes"/>
+
+                <action method="addTab">
+                    <argument name="name" xsi:type="string">main_section</argument>
+                    <argument name="block" xsi:type="string">deliveryzones_deliveryzones_edit_tab_main</argument>
+                </action>
+
+                <action method="addTab">
+                    <argument name="name" xsi:type="string">pricingtiers</argument>
+                    <argument name="block" xsi:type="string">deliveryzones_deliveryzones_edit_tab_pricingtiers</argument>
+                </action>
+
+                <action method="addTab">
+                    <argument name="name" xsi:type="string">postcodes</argument>
+                    <argument name="block" xsi:type="string">deliveryzones_deliveryzones_edit_tab_postcodes</argument>
+                </action>
+
+
+            </block>
+        </referenceContainer>
+    </body>
+</page>

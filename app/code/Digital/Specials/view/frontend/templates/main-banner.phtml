@@ -1,0 +1,7 @@
+<?php
+/* @codingStandardsIgnoreStart */
+$mainImage = $this->helper(\Digital\Specials\Helper\Data::class)->getMainBanner();
+/* @codingStandardsIgnoreEnd */
+if ($mainImage) { ?>
+	<div class="inner-banner"><img src="<?= $mainImage; ?>" alt="Specials Image" /></div>
+<?php } ?>

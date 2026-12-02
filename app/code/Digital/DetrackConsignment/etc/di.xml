@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Digital\DetrackConsignment\Logger\Logger">
+        <arguments>
+            <argument name="name" xsi:type="string">detrackConsignment</argument>
+            <argument name="handlers" xsi:type="array">
+                <item name="streamHandler" xsi:type="object">Digital\DetrackConsignment\Logger\Handler</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Digital\DetrackConsignment\Logger\OrderCompleteLogger">
+        <arguments>
+            <argument name="name" xsi:type="string">detrackordercomplete</argument>
+            <argument name="handlers" xsi:type="array">
+                <item name="streamHandler" xsi:type="object">Digital\DetrackConsignment\Logger\CompleteHandler</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Digital\DetrackConsignment\Logger\OrderShippingLabelLogger">
+        <arguments>
+            <argument name="name" xsi:type="string">detrackordershippinglabel</argument>
+            <argument name="handlers" xsi:type="array">
+                <item name="streamHandler" xsi:type="object">Digital\DetrackConsignment\Logger\ShippinglabelHandler</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\Console\CommandList">
+       <arguments>
+           <argument name="commands" xsi:type="array">
+                <item name="detrackordercomplete" xsi:type="object">Digital\DetrackConsignment\Console\Command\RunDetrackOrderCompleteCron</item>
+           </argument>
+       </arguments>
+    </type>
+    <type name="Magento\Framework\Console\CommandList">
+       <arguments>
+           <argument name="commands" xsi:type="array">
+                <item name="detrackordershippinglabel" xsi:type="object">Digital\DetrackConsignment\Console\Command\RunDetrackOrderShippingLabelCron</item>
+           </argument>
+       </arguments>
+    </type>
+    <type name="Magento\Framework\Console\CommandList">
+       <arguments>
+           <argument name="commands" xsi:type="array">
+                <item name="detrackordershippinglabelemail" xsi:type="object">Digital\DetrackConsignment\Console\Command\RunDetrackOrderShippingLabelEmail</item>
+           </argument>
+       </arguments>
+    </type>
+    <type name="Magento\Framework\Console\CommandList">
+       <arguments>
+           <argument name="commands" xsi:type="array">
+                <item name="detrackorderconfirmationemail" xsi:type="object">Digital\DetrackConsignment\Console\Command\RunOrderConfirmationEmail</item>
+           </argument>
+       </arguments>
+    </type>
+    <type name="Magento\Framework\Console\CommandList">
+       <arguments>
+           <argument name="commands" xsi:type="array">
+                <item name="detrackunpushedorder" xsi:type="object">Digital\DetrackConsignment\Console\Command\RunOrderPush</item>
+           </argument>
+       </arguments>
+    </type>
+</config>

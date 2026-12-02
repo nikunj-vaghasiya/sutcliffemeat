@@ -1,0 +1,119 @@
+<?php 
+$recipes = $this->getRecipesCollection()[0];
+$imageDesktopUrl = $block->getImageFullPath($recipes['image_desktop']);
+$mediaUrl = $this->helper('\Magento\Cms\Helper\Wysiwyg\Images')->getBaseUrl();
+?>
+
+<div class="recipes-main">
+    <div class="recipes-left-section">
+        <div class="page-title-wrapper">
+            <h1 class="page-title">
+                <span class="base"><?= /* @noEscape */ $block->escapeHtml($recipes['title']) ?></span>
+            </h1>
+        </div>
+        <div class="cooking-timing">
+            <?php if($recipes['preptime']){ ?>
+                <div class="recipes-prep-time">
+                    <span><img src="<?= $mediaUrl.'wysiwyg/time-check.svg'; ?>"></span>Prep Time: <?= /* @noEscape */ $block->escapeHtml($recipes['preptime']) ?>
+                </div>
+            <?php } ?>
+
+            <?php if($recipes['cooktime']){ ?>
+                <div class="recipes-cook-time">
+                    <span><img src="<?= $mediaUrl.'wysiwyg/Cook-Time-icon.svg'; ?>"></span>Cook Time: <?= /* @noEscape */ $block->escapeHtml($recipes['cooktime']) ?>
+                </div>
+            <?php } ?>
+
+            <?php if($recipes['serves']){ ?>
+                <div class="recipes-serves">
+                    <span><img src="<?= $mediaUrl.'wysiwyg/Serves-icon.svg'; ?>"></span>Serves : <?= /* @noEscape */ $block->escapeHtml($recipes['serves']) ?>
+                </div>
+            <?php } ?>
+        </div>
+        <?php if($recipes['short_description']){ ?>
+            <div class="recipes-short-desc">
+                <?php echo $block->filterOutputHtml($recipes['short_description']); ?>
+            </div>
+        <?php } ?>
+        <div class="recipe-print-button">
+            <a href="<?php echo $this->getBaseUrl().'recipes/view/indexprint?id='.$recipes['recipes_id']; ?>" target="_blank" class="action-o primary" title="<?php echo 'Print this Recipe'; ?>"><?php echo 'Print this Recipe'; ?>
+                <span><img src="<?= $mediaUrl.'wysiwyg/print.svg'; ?>"></span>            
+            </a>
+        </div>
+    </div>
+    <div class="recipes-right-section">
+        <img data-lazy="<?= /* @noEscape */ $imageDesktopUrl;?>" srcset="<?= /* @noEscape */ $imageDesktopUrl;?>" alt="<?= /* @noEscape */ $recipes['title'];?>">
+    </div>
+</div>
+<div class="recipesdetail-content section_padding pb-0">
+    <?php if($recipes['description']){ ?>
+        <div class="recipes-main-content">
+            <?php echo $block->filterOutputHtml($recipes['description']); ?>
+        </div>
+    <?php } ?>
+    <?php $productCollection = $block->getProductCollection(); ?>
+    <?php $product_count = '';
+    if (count($productCollection) > 0) { 
+        $product_count = count($productCollection); ?>
+        <form class="form-recipes-items" id="recipes-view-form" action="<?php echo $this->getBaseUrl().'recipes/index/addtocart';?>" method="post" novalidate="novalidate">
+            <div class="recipes-ralated-section">
+                <div class="section_maintitle">
+                    <div class="recipes-ralated-small-title"><?php echo __('Related to this Recipes'); ?></div>
+                    <h2 class="recipes-ralated-big-title"><?php echo __('Shop the ingredients...'); ?></h2>            
+                </div>
+                <div class="recipes-ralated-products-section products wrapper grid products-grid">
+                    <div class="recipes-product-list">
+                        <?php foreach ($productCollection as $k => $product) { ?>
+                            <li class="recipes-ralated-products-item item product product-item">
+                                <div class="pro-inner">
+                                    <a class="product-image-main" href="<?= $block->escapeUrl($product->getProductUrl()); ?>">
+                                        <?php $imageBlock = $block->getImage($product, 'category_page_grid'); ?>
+                                        <?= $imageBlock->toHtml() ?>
+                                    </a>
+                                    <input type="checkbox" class="checkbox related" checked="checked" id="related-checkbox<?= $block->escapeHtmlAttr($product->getId()) ?>"
+                                        name="recipes_related_products[]" value="<?= $block->escapeHtmlAttr($product->getId()) ?>" />
+                                    <div class="product-info">
+                                        <div class="product-name">
+                                            <a class="product-item-link" href="<?= $block->escapeUrl($product->getProductUrl()); ?>" 
+                                                title="<?= $block->escapeHtml($product->getName()); ?>">
+                                                <?= /* @noEscape */$product->getName(); ?>
+                                            </a>
+                                            <?= $block->getReviewsSummaryHtml($product, \Magento\Catalog\Block\Product\ReviewRendererInterface::SHORT_VIEW) ?>
+                                            <div class="price-box">
+                                                    <?= /* @noEscape */ $block->getProductPrice($product); ?>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        <?php } ?>
+                    </div>
+                </div>
+            </div>
+            <div class="actions-toolbar">
+                <div class="primary">                
+                    <button type="submit" data-role="all-tocart" title="<?php echo __('Add to Cart'); ?>" class="action tocart">
+                        <span><?php echo 'Add <span class="cart_product">'.$product_count.'</span> Items to Cart'; ?></span>
+                    </button>
+                </div>            
+            </div>
+        </form>
+</div>
+<?php } ?>
+
+<script type="text/javascript">
+    require(['jquery'], function () {
+        jQuery(document).ready(function () {
+            jQuery('.recipes-ralated-products-item :input[type="checkbox"]').change(function() {
+                var sel_check = jQuery('.recipes-ralated-products-item :input[type="checkbox"]:checked').length;
+                if (sel_check < 1) {
+                    sel_check = '';
+                    jQuery('.tocart').prop('disabled', true);
+                } else {
+                    jQuery('.tocart').prop('disabled', false);
+                }
+                jQuery('.cart_product').html(sel_check);
+            });
+        });
+    });
+</script>

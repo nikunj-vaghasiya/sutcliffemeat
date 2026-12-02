@@ -1,0 +1,31 @@
+<!--@subject {{trans "Your Reward Points Are About to Expire – Don’t Miss Out!"}} @-->
+
+{{template config_path="design/email/header_template"}}
+
+<p class="greeting">{{trans "Hi"}} {{var customer.name}},</p>
+<p>Just a heads-up – some of your <b>Sutcliffe Meats Reward Points are about to expire!</b></p>
+
+<p>We’d hate for you to miss out on the savings you've earned, so make sure to redeem them before they disappear.</p>
+
+<p><strong>Use your points for discounts like:</strong></p>
+
+<ul style="padding: 0;margin: 0;">
+  <li>500 points = $10 off</li>
+  <li>1000 points = $30 off</li>
+  <li>1500 points = $75 off</li>
+</ul>
+
+<p>Whether it’s juicy steaks, BBQ favourites, or gourmet sausages – your next order could cost you less.</p>
+
+<p><a class="emailbutton" style="margin-bottom: 20px;height: 40px; line-height: 40px !important; z-index: 10; position: relative; display: inline-block; text-align: center; white-space: nowrap; vertical-align: middle; border: none; padding: 0 30px; border-radius: 50px; transition: all 0.5s ease 0s; font-weight: 700 !important; font-size: 14px !important;color: #fff; background:#10253f; text-decoration: none;" href="{{store url='customer/account/login'}}">Redeem Your Points Now</a></p>
+
+<p>Your points will expire <strong>12 months from the day they were earned</strong>,so don’t let them go to waste!</p>
+
+<p>Thanks for shopping with us,<br>
+<br>
+<strong>{{trans "The"}} {{var store.getFrontendName()}} {{trans "Team"}}</strong>
+
+<br><br>
+<span style="color:#d4c8c8;font-size:12px;">{{trans "To unsubscribe from points expiring notification click"}} <a href="{{var unsubscribe_url}}">{{trans "here"}}</a></span>
+
+{{template config_path="design/email/footer_template"}}

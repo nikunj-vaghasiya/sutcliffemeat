@@ -1,0 +1,395 @@
+<?php
+/** @var \Magento\Contact\Block\ContactForm $block */
+/** @var \Magento\Contact\ViewModel\UserDataProvider $viewModel */
+
+$viewModel = $block->getViewModel();
+/*@codingStandardsIgnoreStart*/
+$baseHelper = $this->helper(\Digital\Base\Helper\Data::class);
+$helper = $this->helper(\Digital\Careers\Helper\Data::class);
+
+$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+$storeManager = $objectManager->get(
+    \Magento\Store\Model\StoreManagerInterface::class
+);
+$mediaUrl = $storeManager
+    ->getStore()
+    ->getBaseUrl(\Magento\Framework\UrlInterface::URL_TYPE_MEDIA);
+
+/*@codingStandardsIgnoreEnd*/
+if ($helper->isEnabled()): ?>
+    <?php $siteKey = $baseHelper->getCaptchaSitekey(); ?>
+<script src="https://www.google.com/recaptcha/api.js" defer></script>
+
+<div class="contact-form-wrap">
+    <h2 class="contact-leave-title"><?= $block->escapeHtmlAttr(
+        __("Leave us a Message")
+    ) ?></h2>
+    <div class="contact-leave-text"><?= $block->escapeHtmlAttr(
+        __(
+            "Sutcliffe Meats is always looking for talented, motivated and passionate people to join the team. We are committed to provide our customers with exceptional service coupled with in depth product knowledge and cooking tips! If you are bright, bubbly and committed to all of the above, we would love to hear from you!"
+        )
+    ) ?></div>
+
+<p class="p1" style="text-align: center;">Downloads: <a href="<?php echo $mediaUrl .
+    "careers/"; ?>New-Employee-Details-form.pdf" target="_blank">New Employee Details Form</a>&nbsp;| <a href="<?php echo $mediaUrl .
+    "careers/"; ?>82fba3a5-9935-4a9f-b929-43bb11f60c39.pdf" target="_blank">Tax Declaration Form</a></p>
+  </div>
+
+    <?php
+    $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+    $collection = $objectManager->create(
+        \Digital\Careerprocess\Model\ResourceModel\Careerprocess\Collection::class
+    );
+
+    // Optionally add filters if needed
+    $collection->addFieldToFilter("status", 1);
+
+    if ($collection->getSize() > 0) {
+        /**/
+        ?>
+    <div class="contact-leave-text category-careers swiper careersSwiper" data-mage-init='{"swipercareer": {}}'>
+     <div class="careers-sliders swiper-wrapper" id="careers-sliders" data-block="careers-sliders">
+ <?php // Loop through the collection and display
+ foreach ($collection as $item) { ?>
+<div class="job-applications careers-slider swiper-slide">
+<div class="vacancy-title">
+                                        <div class="p1" style="text-align: center;" data-role="trigger">
+                                            <span><?php echo $item->getTitle(); ?></span>
+                                        </div>
+                                    </div>
+                                    <div style="text-align: center;" class="vacancy-content" data-role="content">
+                                        <div class="send-resume">
+                                            <button type="button" title="<?php echo __(
+                                                "Apply Now"
+                                            ); ?>" class="action primary applynow custom_model_popup">
+                                                <span><?php echo __(
+                                                    "Apply Now"
+                                                ); ?></span>
+                                            </button>
+                                        </div>
+                                        <?php echo $item->getShortDescription(); ?>
+                                    </div>
+                                    </div>
+    
+<?php } ?>
+</div>
+<div class="swiper-pagination"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+</div>
+    <?php
+        /**/
+        /**/
+        } else { ?>
+
+  <div class="contact-leave-text category-careers swiper careersSwiper" data-mage-init='{"swiperSlider": {}}'>
+     <div class="careers-sliders swiper-wrapper" id="careers-sliders" data-block="careers-sliders">
+
+
+      <div class="job-applications careers-slider no-vacancies">
+<div class="vacancy-title">
+                                        <div data-role="trigger">
+                                            <p class="p1" style="text-align: center;">There no vacancies currently available</p>
+                                            <p class="p2" style="text-align: center;">There are no vacancies currently available, check back soon.</p>
+                                        </div>
+                                    </div>
+                                    <div class="vacancy-content" data-role="content">
+                                        <div class="send-resume">
+                                            <a href="" title="<?php echo __(
+                                                "Back to homepage"
+                                            ); ?>" class="action primary applynow custom_model_popup">
+                                                <?php echo __(
+                                                    "Back to homepage"
+                                                ); ?>
+                                            </a>
+                                        </div>
+                                        
+                                    </div>
+                                    </div>
+
+
+
+      </div>
+<div class="swiper-pagination"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+</div>
+
+<?php }
+    ?>
+  
+  
+  
+<div class="contact-form-wrap" id="myModel" style="display: none;">
+
+
+    <form enctype="multipart/form-data" class="form contacts"
+          action="<?= $block->escapeUrl($block->getFormAction()) ?>"
+          id="contact-form"
+          method="post"
+          data-hasrequired="<?= $block->escapeHtmlAttr(
+              __("* Required Fields")
+          ) ?>"
+          data-mage-init='{"validation":{}}'>
+      <fieldset class="fieldset">
+        <div class="contact-box">
+          
+<div class="two-filed-col">
+          <div class="field firstname required">
+              <div class="control">
+                <input name="firstname"
+                       id="firstname"
+                       title="<?= $block->escapeHtmlAttr(__("First Name")) ?>"
+                       value="<?= $block->escapeHtmlAttr(
+                           $viewModel->getFirstname()
+                       ) ?>"
+                       class="input-text"
+                       placeholder="<?= $block->escapeHtmlAttr(
+                           __("First Name *")
+                       ) ?>"
+                       type="text"
+                       data-validate="{required:true}"
+                       maxlength="100"/>
+            </div>
+          </div>
+
+          <div class="field lastname required">
+              <div class="control">
+                <input name="lastname"
+                       id="lastname"
+                       title="<?= $block->escapeHtmlAttr(__("Last Name")) ?>"
+                       value="<?= $block->escapeHtmlAttr(
+                           $viewModel->getLastname()
+                       ) ?>"
+                       class="input-text"
+                       placeholder="<?= $block->escapeHtmlAttr(
+                           __("Last Name *")
+                       ) ?>"
+                       type="text"
+                       data-validate="{required:true}"
+                       maxlength="100"/>
+            </div>
+          </div>
+          </div>
+
+<div class="two-filed-col">
+          <div class="field email required">
+              <div class="control">
+                <input name="email"
+                       id="email"
+                       title="<?= $block->escapeHtmlAttr(__("Email")) ?>"
+                       placeholder="<?= $block->escapeHtmlAttr(
+                           __("Email *")
+                       ) ?>"
+                       value="<?= $block->escapeHtmlAttr(
+                           $viewModel->getUserEmail()
+                       ) ?>"
+                       class="input-text"
+                       type="email"
+                       data-validate="{required:true, 'validate-email':true}"
+                       maxlength="75"/>
+              </div>
+          </div>
+          <div class="field phone required">
+              <div class="control">
+                <input name="phone"
+                       id="phone"
+                       title="<?= $block->escapeHtmlAttr(__("Phone")) ?>"
+                       placeholder="<?= $block->escapeHtmlAttr(
+                           __("Phone *")
+                       ) ?>"
+                       class="input-text"
+                       type="number"
+                       data-validate="{required:true}"
+                       minlength="10"
+                       maxlength="25" />
+              </div>
+          </div>
+</div>
+          <div class="field position required">
+                     
+                        <div class="control"><input name="position" id="position" title="<?= $block->escapeHtmlAttr(
+                            __("Position Applied for")
+                        ) ?>" placeholder="<?= $block->escapeHtmlAttr(
+    __("Position Applied for")
+) ?>" class="input-text" type="text" data-validate="{required:true}" readonly />
+                        </div>
+                     
+                  </div>
+
+          <div class="field address required">
+              <div class="control">
+                <input name="address"
+                       id="address"
+                       title="<?= $block->escapeHtmlAttr(__("Address")) ?>"
+                       class="input-text"
+                       placeholder="<?= $block->escapeHtmlAttr(
+                           __("Address *")
+                       ) ?>"
+                       type="text"
+                       data-validate="{required:true}"
+                       maxlength="100"/>
+            </div>
+          </div>
+
+
+          <div class="field message required">
+              <div class="control">
+                <textarea name="message"
+                          id="message"
+                          title="<?= $block->escapeHtmlAttr(__("Message")) ?>"
+                          placeholder="<?= $block->escapeHtmlAttr(
+                              __("Message *")
+                          ) ?>"
+                          class="input-text"
+                          cols="5"
+                          rows="3"
+                          maxlength="5000"
+                          data-validate="{required:true}"
+                ><?= $block->escapeHtml(
+                    $viewModel->getUserMessage()
+                ) ?></textarea>
+              </div>
+          </div>
+
+          <div class="field address required">
+              <div class="control">
+                    <label for="resume">Upload Resume (Required - PDF only):</label>
+                <input name="resume"
+                       id="resume"
+                       accept=".pdf"
+                       title="<?= $block->escapeHtmlAttr(
+                           __("Upload Resume (Required - PDF only)")
+                       ) ?>"
+                       class="input-text"
+                       placeholder="<?= $block->escapeHtmlAttr(
+                           __("Upload Resume (Required - PDF only)")
+                       ) ?>"
+                       type="file"
+                       data-validate="{required:true}"/>
+            </div>
+          </div>
+
+          <div class="field address required">
+              <div class="control">
+                    <label for="cover_letter">Upload Cover Letter (Optional - PDF only):</label>
+                <input name="cover_letter"
+                       id="cover_letter"
+                       title="<?= $block->escapeHtmlAttr(
+                           __("Upload Cover Letter (Optional - PDF only)")
+                       ) ?>"
+                       class="input-text"
+                       placeholder="<?= $block->escapeHtmlAttr(
+                           __("Address *")
+                       ) ?>"
+                       type="file"
+                       accept=".pdf"
+                       data-validate="{required:false}"/>
+            </div>
+          </div>
+
+
+
+          <div class="field-inner">
+                <div class="gcaptcha_wrap">
+                  <div class="g-recaptcha" data-sitekey="<?= $escaper->escapeUrl(
+                      $siteKey
+                  ) ?>"></div>
+                  <div class="recaptcha-error-message validation-advice" style="display:none;" >
+                    <?= $escaper->escapeHtml(
+                        __("Please verify that you are not a robot.")
+                    ) ?>
+                  </div>
+                </div>
+
+                <div class="actions-toolbar">
+        <div class="required">
+          <div class="primary">
+            <?php
+    /* hideit works same as honeypot so no need to put honeypost separately*/
+    ?>
+            <input type="hidden" name="hideit" id="hideit" value="" />
+            <input type="hidden"
+                   name="stores"
+                   id ="<?= /* @noEscape */ $block->getStoreId() ?>"
+                   value="<?= /* @noEscape */ $block->getStoreId() ?>">
+            <input type="hidden" name="recaptcha_response" id="contactrecaptchaResponse">
+
+            <button type="submit"
+                    title="<?= $block->escapeHtmlAttr(__("Submit Request")) ?>"
+                    class="action submit primary">
+              <span><?= $block->escapeHtml(__("Submit Request")) ?></span>
+            </button>
+          </div>
+        </div>
+      </div>
+            </div>
+        </div>
+      </fieldset>
+      
+    </form>
+  </div>
+<?php
+    /*@codingStandardsIgnoreStart*/
+    ?>
+<script>
+   require([
+      'jquery',
+    ], function ($) {
+      $(document).ready(function () {
+        
+   jQuery("#contact-form").submit(function( event ) {
+    var response = grecaptcha.getResponse();
+            if(response.length==0  )
+            {
+              jQuery('.recaptcha-error-message').show();
+              return false;
+            }
+            else
+            {
+               jQuery('.recaptcha-error-message').hide();
+            }
+
+  });
+  var onSuccess = function(response) {
+               var errorDivs = document.getElementsByClassName("recaptcha-error");
+               if (errorDivs.length) {
+               errorDivs[0].className = "";
+               }
+               var errorMsgs = document.getElementsByClassName("recaptcha-error-message");
+               if (errorMsgs.length) {
+               errorMsgs[0].parentNode.removeChild(errorMsgs[0]);
+               }
+             };
+  });
+  });
+  </script>
+  <script>
+   require(['jquery', 'Magento_Ui/js/modal/modal'], function($, modal) {
+    $(document).ready(function() {
+        var vacancyInfo;
+        $('.category-careers .vacancy-content .custom_model_popup').click(function() {
+            
+            vacancyInfo = $('.category-careers .swiper-slide-active .vacancy-title span').text();
+            $('#contact-form .position #position').val(vacancyInfo);
+            var options = {
+                type: 'popup',
+                responsive: true,
+                innerScroll: true,
+                modalClass: 'vacancy-popup',
+                clickableOverlay: true,
+                title: vacancyInfo,
+                closeText: 'Close',
+                buttons: [],
+            };
+            var popup = modal(options, $(myModel));
+            $("#myModel").modal("openModal");
+            $('html').addClass('js');
+        });
+    });
+});
+</script>
+<?php
+    /*@codingStandardsIgnoreEnd*/
+    ?>
+<?php endif; ?>

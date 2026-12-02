@@ -1,0 +1,28 @@
+<?php
+/** @var \Digital\Base\Block\ProductAttribute $block */
+$attributeCode = 'cooking_tips';
+$currentProduct = $block->getCurrentProduct();
+$optionsData = $block->getAttributeOptionsData($currentProduct, $attributeCode);
+$mediaUrl = $block->getMediaUrl();
+?>
+<?php if ($optionsData != '' && $optionsData != null) { ?>
+<div class="cooking-tips-main">
+    <div class="tips-title">
+        <span>Cooking Tips</span>
+    </div>
+    <div class="tips-contain">
+        <?php
+        foreach ($optionsData as $option) {
+            if (isset($option['data']) && is_array($option['data'])) {
+                if (isset($option['data']['slider_image']) && !empty($option['data']['slider_image'])) { ?>
+                    <div class="tips-contain-warper">
+                        <span class="img"><img src="<?= $mediaUrl . 'amasty/shopby/option_images/slider/' . $option['data']['slider_image'] ?>" alt="<?= $option['label'] ?>"></span>
+                        <span class="tips-label"><?= $option['label'] ?></span>
+                    </div>
+                <?php }
+            }
+        }
+        ?>
+    </div>
+</div>
+<?php } ?>

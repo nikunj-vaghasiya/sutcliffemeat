@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+   <type name="Magento\Framework\Console\CommandList">
+       <arguments>
+           <argument name="commands" xsi:type="array">
+                <item name="generateLabel" xsi:type="object">Digital\CustomReport\Console\Command\RunGenerateLabelsCron</item>
+                <item name="generatePicklist" xsi:type="object">Digital\CustomReport\Console\Command\RunPicklistCron</item>
+                <item name="generateOrderInvoice" xsi:type="object">Digital\CustomReport\Console\Command\RunOrderInvoiceCron</item>
+                <item name="sendEmail" xsi:type="object">Digital\CustomReport\Console\Command\Sendemail</item>
+                <item name="cleanupFiles" xsi:type="object">Digital\CustomReport\Console\Command\CleanupFiles</item>
+           </argument>
+       </arguments>
+   </type>
+   <type name="Digital\CustomReport\Logger\CleanupLogger">
+        <arguments>
+            <argument name="name" xsi:type="string">generated_files_cleanup</argument>
+            <argument name="handlers" xsi:type="array">
+                <item name="cleanup_handler" xsi:type="object">Digital\CustomReport\Logger\Handler\CleanupHandler</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

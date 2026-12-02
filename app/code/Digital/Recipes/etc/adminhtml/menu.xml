@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Digital_Recipes::manager" title="Recipes" module="Digital_Recipes" resource="Digital_Recipes::manager" parent="Digital_Base::23Digital" sortOrder="200"/>
+        <add id="Digital_Recipes::recipes" title="Manage Recipes" module="Digital_Recipes" action="recipes/recipes/index" resource="Digital_Recipes::recipes" parent="Digital_Recipes::manager"/>
+        <add id="Digital_Recipes::settings" title="Configuration" module="Digital_Recipes" sortOrder="2" parent="Digital_Recipes::manager" action="adminhtml/system_config/edit/section/recipes_section" resource="Digital_Recipes::settings"/>
+    </menu>
+</config>

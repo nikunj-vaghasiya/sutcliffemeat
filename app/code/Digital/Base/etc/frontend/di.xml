@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <preference for="Magento\Theme\Block\Html\Topmenu" type="Digital\Base\Block\Theme\Html\Topmenu" />
+    <preference for="Magento\Customer\Controller\Account\CreatePost" 
+        type="Digital\Base\Controller\Account\CreatePost"/>
+
+</config>

@@ -1,0 +1,34 @@
+<!--@subject Your Gift certificate has been sent @-->
+<!--@vars
+{"store url=\"\"":"Store Url",
+"var gcard_email.getRecipientName()":"Recipient name",
+"var gcard_email.getSenderName()":"Sender name",
+"var gcard_email.getSenderMessage()":"Sender message",
+"var gcard_email.getBalance()":"Card balance",
+"var store.frontend_name|escape":"Store Name"}
+@-->
+<!--@styles
+@-->
+
+{{template config_path="design/email/header_template"}}
+<table cellspacing="0" cellpadding="0" class="message-container">
+    <tr>
+        <td>
+            {{trans "Dear %sender_name," sender_name=$gcard_email.getSenderName()}}<br>
+            <br>
+            {{trans "You purchased a %balance " balance=$gcard_email.getBalance()}}
+            {{trans "gift card for %recipient_name " recipient_name=$gcard_email.getRecipientName()}}
+            {{trans "at %store_name" store_name=$store.frontend_name}}<br>
+
+            {{if gcard_email.getSenderMessage()}}
+            {{trans "Your message:"}}<br>
+            <br>
+            {{var gcard_email.getSenderMessage()}}<br>
+            {{/if}}
+
+            <br>
+            {{trans "Please note that this gift card can only be redeemed on our online store. We look forward to seeing your order come through!"}}
+        </td>
+    </tr>
+</table>
+{{template config_path="design/email/footer_template"}}

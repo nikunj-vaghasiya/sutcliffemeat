@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">    
+    <body>
+
+        <referenceBlock name="breadcrumbs">
+            <action method="addCrumb">
+                <argument name="crumbName" xsi:type="string">Home</argument>
+                <argument name="crumbInfo" xsi:type="array">
+                    <item name="title" xsi:type="string">Home</item>
+                    <item name="label" xsi:type="string">Home</item>
+                    <item name="link" xsi:type="string">{{baseUrl}}</item>
+                </argument>
+            </action>
+            <action method="addCrumb">
+                <argument name="crumbName" xsi:type="string">Find A Store</argument>
+                <argument name="crumbInfo" xsi:type="array">
+                    <item name="title" xsi:type="string">Find A Store</item>
+                    <item name="label" xsi:type="string">Find A Store</item>
+                </argument>
+            </action>
+        </referenceBlock>
+        
+        <referenceBlock name="page.top">
+            <container name="category.top.section" label="category.top.section" as="category.top.section" htmlTag="div" htmlClass="category-top-section" before="breadcrumbs">
+                <block class="Magento\Cms\Block\Block" name="top.banner.find.a.store.page" before="-">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">top_banner_find_a_store_page</argument>
+                    </arguments>
+                </block>
+                <container name="category.top.section.breadcrumbs" label="category.top.section.breadcrumbs" as="category.top.section.breadcrumbs" htmlTag="div" htmlClass="category-breadcrumbs-wrapper" after="-">
+                        <block class="Magento\Cms\Block\Block" name="find.a.store.text.below.title" before="-">
+                            <arguments>
+                                <argument name="block_id" xsi:type="string">find_a_store_text_below_title</argument>
+                            </arguments>
+                        </block>
+                </container>
+            </container>
+        </referenceBlock>
+        <!--<move element="breadcrumbs" destination="category.top.section.breadcrumbs" after="-"/>-->
+        <move element="page.main.title" destination="category.top.section.breadcrumbs" before="-"/>        
+    </body>
+</page>

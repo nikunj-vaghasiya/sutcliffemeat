@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd" layout="1column">
+    <head>
+        <css src="css/product-list.css" />
+    </head>
+    <body>
+        <referenceBlock name="page.top">
+            <container name="category.top.section" label="category.top.section" as="category.top.section" htmlTag="div" htmlClass="category-top-section" before="breadcrumbs">
+                <container name="category.top.section.breadcrumbs" label="category.top.section.breadcrumbs" as="category.top.section.breadcrumbs" htmlTag="div" htmlClass="category-breadcrumbs-wrapper" after="-">
+                        <block class="Magento\Cms\Block\Block" name="contact.text.below.title" before="-">
+                            <arguments>
+                                <argument name="block_id" xsi:type="string">category_page_text_below_main_title</argument>
+                            </arguments>
+                        </block>
+                </container>
+            </container>
+        </referenceBlock>
+        <referenceBlock name="page.main.title">
+            <action method="setTemplate">
+                <argument name="template" xsi:type="string">Magento_Catalog::category/title.phtml</argument>
+            </action>
+        </referenceBlock>
+        <move element="page.main.title" destination="category.top.section.breadcrumbs" before="-"/>
+        <move element="category.image" destination="category.top.section" before="category.top.section.breadcrumbs" />
+        <!-- <move element="category.description" after="content" destination="main.content" /> -->
+        <referenceBlock name="category.product.addto.compare" remove="true" />
+        <referenceBlock name="category.product.addto.wishlist" remove="true" />
+        <referenceContainer name="main.content">
+            <container name="category.bottom.section" htmlTag="div" htmlClass="category-bottom-section" after="-"/>
+        </referenceContainer>
+        <move element="category.description" destination="category.bottom.section" before="-"/>
+        <move element="digital.faq.page" destination="category.bottom.section" after="-"/>
+        <!-- <move element="product_list_toolbar" destination="content" before="-" /> -->
+    </body>
+</page>

@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="digital" translate="label" sortOrder="10" class="digital-tab">
+            <label>23 Digital Settings</label>
+        </tab>
+        <section id="digital_specials" translate="label" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>specials</class>
+            <label>Specials Setting</label>
+            <tab>digital</tab>
+            <resource>Digital_Specials::specials_config</resource>
+            <group id="general" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Specials Setting</label>
+                <field id="enable" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Enable Specials</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+				
+                <field id="main_banner" translate="label" type="image" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
+                        <label>Main Banner</label>
+                        <backend_model>Magento\Config\Model\Config\Backend\Image</backend_model>
+                        <upload_dir config="system/filesystem/media" scope_info="1">wysiwyg/enquiry</upload_dir>
+                        <base_url type="media" scope_info="1">wysiwyg/enquiry</base_url>
+                        <comment>Image Dimension: W1920px * H350px</comment>
+                </field>
+
+                <field id="top_title" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Top Title</label>
+                </field>
+
+                <field id="bottom_short" translate="label" type="text" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Bottom Short Text</label>
+                </field>
+
+                <field id="bottom_long" translate="label" type="textarea" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Bottom Long Text</label>
+                </field>
+
+            </group>
+        </section>
+    </system>
+</config>

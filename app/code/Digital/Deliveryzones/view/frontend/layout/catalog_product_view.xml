@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+		<!-- <referenceContainer name="content">
+			<block class="Digital\Deliveryzones\Block\Deliveryzones" name="product.delivery.tab" template="Digital_Deliveryzones::catalog/product/view/delivery-info.phtml" />
+		</referenceContainer> -->
+		<referenceBlock name="product.info.details">
+			<block class="Digital\Deliveryzones\Block\Deliveryzones" name="product.delivery.tab" template="Digital_Deliveryzones::catalog/product/view/delivery-info.phtml" group="detailed_info">
+		        <arguments>
+		          <argument name="title" translate="true" xsi:type="string">Delivery Available</argument>
+		          <argument name="sort_order" xsi:type="string">15</argument>
+		        </arguments>
+		    </block>
+		</referenceBlock>	
+    </body>
+</page>

@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+
+    <fieldset name="content">
+        <field name="dynamic_h1" sortOrder="95" formElement="checkbox">
+            <settings>
+                <dataType>boolean</dataType>
+                <label translate="true">Dynamic H1</label>
+            </settings>
+            <formElements>
+                <checkbox>
+                    <settings>
+                        <prefer>toggle</prefer>
+                        <valueMap>
+                            <map xsi:type="number" name="false">0</map>
+                            <map xsi:type="number" name="true">1</map>
+                        </valueMap>
+                    </settings>
+                </checkbox>
+            </formElements>
+        </field>
+
+        <field name="custom_h1_text" sortOrder="96" formElement="input">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Custom H1 Text</label>
+            </settings>
+        </field>
+    </fieldset>
+
+</form>

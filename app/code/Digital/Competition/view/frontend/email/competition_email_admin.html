@@ -1,0 +1,77 @@
+<!--@subject {{trans "New Competition Request Information"}} @-->
+<!--@vars {
+"var data.first_name":"Customer First Name",
+"var data.last_name":"Customer Last Name",
+"var data.email":"Customer Email",
+"var data.mobile":"Customer Mobile",
+"var data.answer":"Customer Answer",
+} @-->
+
+{{template config_path="design/email/header_template"}}
+  <table cellpadding="0" cellspacing="0" border="0" class="competition_form_detail" style="width:100%">
+  	<tr><td><p class="name">Hello,</p><p>A new competition entry has been received see below:</p></td></tr>
+    <tr><td><h3 class="title mt-20" style="text-align:center;">{{trans 'Competition Request Information'}}</h3></td></tr>
+    <tr>
+        <td>
+			<table class="inq-table" border="1" style="width:100%" cellpadding="10" cellspacing="10">
+				{{if data.first_name}}
+				<tr>
+					<td style="width:60px;"><b>First Name</b></td>
+					<td style="width:250px;">{{trans " %first_name" first_name=$data.first_name}}</td>
+				</tr>
+				{{/if}}
+
+				{{if data.last_name}}
+				<tr>
+					<td style="width:60px;"><b>Last Name</b></td>
+					<td style="width:250px;">{{trans " %last_name" last_name=$data.last_name}}</td>
+				</tr>
+				{{/if}}
+
+				{{if data.email}}
+				<tr>
+					<td style="width:60px;"><b>Email</b></td>
+					<td style="width:250px;">{{trans " %email" email=$data.email}}</td>
+				</tr>
+				{{/if}}
+
+        {{if data.mobile}}
+				<tr>
+					<td style="width:60px;"><b>Mobile</b></td>
+					<td style="width:250px;">{{trans " %mobile" mobile=$data.mobile}}</td>
+				</tr>
+				{{/if}}
+
+				{{if data.store}}
+				<tr>
+					<td style="width:60px;"><b>Store</b></td>
+					<td style="width:250px;">{{trans " %store" store=$data.store}}</td>
+				</tr>
+				{{/if}}
+
+				{{if data.competition_name}}
+				<tr>
+					<td style="width:60px;"><b>Competition Name</b></td>
+					<td style="width:250px;">{{trans " %competition_name" competition_name=$data.competition_name}}</td>
+				</tr>
+				{{/if}}
+
+				{{if data.image_url}}
+				<tr>
+					<td style="width:60px;"><b>Image</b></td>
+					<td style="width:250px;"><a href='{{trans " %image_url" image_url=$data.image_url}}' title='{{trans " %image_name" image_name=$data.image_name}}'>{{trans " %image_name" image_name=$data.image_name}}</a></td>
+				</tr>
+				{{/if}}
+
+				{{if data.answer}}
+				<tr>
+					<td style="width:60px;"><b>Answer</b></td>
+					<td style="width:250px;">{{trans " %answer" answer=$data.answer}}</td>
+				</tr>
+				{{/if}}
+			</table>
+        </td>
+    </tr>
+</table>
+
+{{template config_path="design/email/footer_template"}}

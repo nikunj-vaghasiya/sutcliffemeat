@@ -1,0 +1,63 @@
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<!--@subject {{trans "Update to your %store_name order" store_name=$store.frontend_name}} @-->
+<!--@vars {
+"var order.increment_id":"Order Id",
+"var order.getCustomerName()":"Customer Name",
+"var shipping_description":"Shipping Description",
+"var custom_comment":"Custom Comment",
+"var store.frontend_name":"Store Frontend Name",
+"var store_email":"Store Email",
+"var store_phone":"Store Phone",
+"var store_hours":"Store Hours"
+} @-->
+
+{{template config_path="design/email/header_template"}}
+
+<table>
+    <tr class="email-intro">
+        <td>
+            <p class="greeting">{{trans "Hi %name," name=$customer_name}}</p>
+            <p>
+                {{trans
+                    "Your order #%increment_id had its shipping details updated."
+                    increment_id=$order.increment_id
+                }}
+            </p>
+            <p>
+                You can check the status of your order by <a href="{{store url='customer/account'}}">logging into your account</a>.
+            </p>
+        </td>
+    </tr>
+    <tr class="email-information">
+        <td>
+            <table class="message-info">
+                {{depend custom_comment}}
+                <p><strong>{{trans "Reason:"}}</strong></p>
+                <p>{{var custom_comment|escape|nl2br}}</p>
+                {{/depend}}
+                <p><strong>{{trans "New Shipping Date:"}}</strong></p>
+                <p>{{var shipping_description}}</p>
+            </table>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <p>
+                {{trans 'If you have questions about your order, you can email us at <a href="mailto:%store_email">%store_email</a>' store_email=$store_email |raw}}
+                {{depend store_phone}}
+                    {{trans ' or call us at <a href="tel:%store_phone">%store_phone</a>' store_phone=$store_phone |raw}}
+                {{/depend}}.
+                {{depend store_hours}}
+                    {{trans 'Our hours are <span class="no-link">%store_hours</span>.' store_hours=$store_hours |raw}}
+                {{/depend}}
+            </p>
+        </td>
+    </tr>
+</table>
+
+{{template config_path="design/email/footer_template"}}

@@ -1,0 +1,37 @@
+<?php
+
+/** @var \Digital\Suppliers\Block\Cms\Slider $block */
+/** @var \Digital\Suppliers\Model\Suppliers[] $suppliersCollection */
+$suppliersCollection = $block->getSuppliersCollection();
+$helper = $block->getSuppliersHelper();
+$baseHelper = $block->getBaseHelper();
+$pagetitle = $helper->getSuppliersPageTitle();
+?>
+
+<?php if ($pagetitle) { ?><div class="main-page-title"><h2><?= /* @noEscape */ $pagetitle; ?></h2></div> <?php } ?>
+<div class="">At Sutcliffe Meats, our fresh meat are all 100% Australian. We proudly support local farmers and take great pride in the premium quality, freshness and ethical sourcing of our meat products. Our wide range of beef, lamb, pork, chicken and game products are available in-store.</div><br/>
+<div class="suppliers-main-block">
+    <div class="suppliers-main" id="bf-suppliers-sliders">
+        <?php foreach ($suppliersCollection as $suppliers):?>
+            <div class="suppliers-slider ">
+                <div class="suppliers-image">
+                    <?php //$suppliersUrl = $baseHelper->checkUrl($suppliers->getSuppliersUrl()); ?>
+                    <?php $suppliersUrl = $baseHelper->checkUrl("suppliers/".$suppliers->getData("suppliers_url")); ?>
+                    <a href="<?= $suppliersUrl ?: 'javascript:void(0);'?>">
+                        <picture>
+                            <?php if ($imageDesktopUrl = $suppliers->getImageDesktopUrl()):?>
+                                <source srcset="<?= /* @noEscape */ $imageDesktopUrl;?>" media="(min-width: 1024px)">
+                            <?php endif; ?>
+                            <img data-lazy="<?= /* @noEscape */ $imageDesktopUrl;?>"
+                            srcset="<?= /* @noEscape */ $imageDesktopUrl;?>"
+                            alt="<?= /* @noEscape */ $suppliers->getName();?>">
+                        </picture>
+                    </a>
+                </div>
+                <div class="suppliers-content">
+                    <h2 class="suppliers-title"><?= /* @noEscape */ $block->escapeHtml($suppliers->getName()) ?></h2>
+                </div>
+            </div>
+        <?php endforeach;?>
+    </div>
+</div>

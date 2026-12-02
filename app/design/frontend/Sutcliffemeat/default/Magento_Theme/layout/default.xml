@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="css/header.css" />
+        <css src="css/footer.css" />
+        <css src="css/general.css" />
+        <css src="css/common.css" />
+        <css src="css/megamenu.css" />
+        <!-- <remove src="css/print.css" />
+        <remove src="mage/calendar.css" /> -->
+        <remove src="css/styles-m.css" />
+        <remove src="css/styles-l.css" />
+    </head>
+    <body>
+        <referenceBlock name="header.panel.wrapper" remove="true" />
+        <referenceContainer name="footer_links" remove="true" />
+        <referenceContainer name="compare-link-wrapper" remove="true" />
+        <referenceBlock name="form.subscribe" remove="true" />
+        <referenceBlock name="register-link" remove="true" />
+        <referenceBlock name="store.links" remove="true" />
+        <referenceBlock name="sale.reorder.sidebar" remove="true" />
+
+        <referenceContainer name="header.container">
+            <container name="promobar.header" label="Promobar header" htmlTag="div" htmlClass="header-promo-bar" before="-">
+                <block class="Magento\Framework\View\Element\Template" name="promo" template="Magento_Theme::html/promobar.phtml"/>
+            </container>
+        </referenceContainer>
+
+        <referenceContainer name="header-wrapper">
+            <container name="header-right" as="header-right" htmlTag="div" htmlClass="header-right" after="-">
+                <block class="Magento\Framework\View\Element\Template" name="store-link" template="Magento_Theme::html/store-link.phtml"/>
+            </container>
+            <container name="wishlist-wrapper" label="Wishlist Wrapper" as="wishlist-link-wrapper" after="customer-menu-div" htmlTag="ul" htmlClass="wishlist-wrapper">
+                <block class="Magento\Wishlist\Block\Link" name="wish-list-link" after="my-account-link">
+                    <arguments>
+                        <argument name="sortOrder" xsi:type="number">60</argument>
+                    </arguments>
+                </block>
+            </container>
+        </referenceContainer>
+        <move element="navigation.sections" destination="header.container" after="-" />
+        <move element="store-link" destination="header-right" before="-" />
+        <!-- <move element="top.search" destination="header-right" after="header-links-left"/> -->
+        <move element="minicart" destination="header-right" after="-"/>
+        <move element="wishlist-wrapper" destination="header-right" before="minicart"/>
+        <move element="header.links" destination="header-right" after="store-link"/>
+
+        <referenceContainer name="footer-container">
+            <block class="Magento\Framework\View\Element\Template" name="footer-chat" as="footer-chat-backtotop" template="Magento_Theme::html/back-to-top.phtml" after="footer"/>
+        </referenceContainer>
+        <referenceContainer name="footer">
+            <block class="Magento\Framework\View\Element\Template" name="footer-section" as="footer-sections" template="Magento_Theme::html/footer-links.phtml" after="-" >
+                <block class="Magento\Newsletter\Block\Subscribe" name="footer.newsletter" as="footer.newsletter" template="Magento_Newsletter::subscribe.phtml" ifconfig="newsletter/general/active">
+                    <arguments>
+                        <argument name="button_lock_manager" xsi:type="object">Magento\Framework\View\Element\ButtonLockManager</argument>
+                    </arguments>
+                </block>
+                <block class="Magento\Cms\Block\Block" name="footer.quick.links">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">footer_quick_links</argument>
+                    </arguments>
+                </block>
+                <block class="Magento\Cms\Block\Block" name="footer.products.links">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">footer_products_links</argument>
+                    </arguments>
+                </block>
+                <block class="Magento\Cms\Block\Block" name="footer.info.links">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">footer_info_links</argument>
+                    </arguments>
+                </block>
+            </block>
+        </referenceContainer>
+        <move element="copyright" destination="footer" after="-"/>
+    </body>
+</page>

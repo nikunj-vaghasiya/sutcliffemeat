@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="digitalcustomreport" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Automation Report Settings</label>
+            <tab>digital</tab>
+            <resource>Digital_CustomReport::customreport_config</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="automation_email" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Automation Email</label>
+                    <comment>Email address to receive automated reports</comment>
+                    <validate>validate-email</validate>
+                </field>
+            </group>
+            <group id="cleanup" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>File Cleanup Settings</label>
+
+                <field id="custom_downloadable_report_days" translate="label" type="text" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Custom Downloadable Report (days)</label>
+                    <comment>Delete files older than X days</comment>
+                    <validate>validate-number validate-digits-range digits-range-1-365</validate>
+                </field>
+
+                <field id="detrack_labels_days" translate="label" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Detrack Labels (days)</label>
+                    <comment>Delete files older than X days</comment>
+                    <validate>validate-number validate-digits-range digits-range-1-365</validate>
+                </field>
+
+                <field id="reports_days" translate="label" type="text" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Reports (days)</label>
+                    <comment>Delete files and folders older than X days</comment>
+                    <validate>validate-number validate-digits-range digits-range-1-365</validate>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

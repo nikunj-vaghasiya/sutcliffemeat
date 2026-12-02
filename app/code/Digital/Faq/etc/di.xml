@@ -1,0 +1,52 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Digital\Faq\Api\FaqRepositoryInterface" type="Digital\Faq\Model\FaqRepository"/>
+    <preference for="Digital\Faq\Api\Data\FaqInterface" type="Digital\Faq\Model\Faq"/>
+    <preference for="Digital\Faq\Api\Data\FaqSearchResultsInterface" type="Magento\Framework\Api\SearchResults"/>
+	<preference for="Digital\Faq\Api\FaqGroupRepositoryInterface" type="Digital\Faq\Model\FaqGroupRepository"/>
+	<preference for="Digital\Faq\Api\Data\FaqGroupInterface" type="Digital\Faq\Model\FaqGroup"/>
+	<preference for="Digital\Faq\Api\Data\FaqGroupSearchResultsInterface" type="Magento\Framework\Api\SearchResults"/>
+	<type name="Digital\Faq\Model\ResourceModel\FaqGroup\Grid\Collection">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">digital_faqgroup</argument>
+            <argument name="eventPrefix" xsi:type="string">digital_faqgroup_grid_collection</argument>
+            <argument name="eventObject" xsi:type="string">faqgroup_grid_collection</argument>
+            <argument name="resourceModel" xsi:type="string">Digital\Faq\Model\ResourceModel\FaqGroup</argument>
+        </arguments>
+    </type>
+	<type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+		<arguments>
+			<argument name="collections" xsi:type="array">
+				<item name="digital_faqgroup_grid_data_source" xsi:type="string">Digital\Faq\Model\ResourceModel\FaqGroup\Grid\Collection</item>
+				<item name="digital_faq_grid_data_source" xsi:type="string">Digital\Faq\Model\ResourceModel\Faq\Grid\Collection</item>
+			</argument>
+		</arguments>
+	</type>
+	<type name="Digital\Faq\Model\ResourceModel\Faq\Grid\Collection">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">digital_faq</argument>
+            <argument name="eventPrefix" xsi:type="string">digital_faq_grid_collection</argument>
+            <argument name="eventObject" xsi:type="string">faq_grid_collection</argument>
+            <argument name="resourceModel" xsi:type="string">Digital\Faq\Model\ResourceModel\Faq</argument>
+        </arguments>
+    </type>
+	<type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+		<arguments>
+			<argument name="collections" xsi:type="array">
+				<item name="digital_faq_grid_data_source" xsi:type="string">Digital\Faq\Model\ResourceModel\Faq\Grid\Collection</item>
+			</argument>
+		</arguments>
+	</type>
+	<type name="Digital\Faq\Model\ImageUploader">
+		<arguments>
+			<argument name="baseTmpPath" xsi:type="string">faq/tmp/icon</argument>
+			<argument name="basePath" xsi:type="string">faq/icon</argument>
+			<argument name="allowedExtensions" xsi:type="array">
+				<item name="jpg" xsi:type="string">jpg</item>
+				<item name="jpeg" xsi:type="string">jpeg</item>
+				<item name="gif" xsi:type="string">gif</item>
+				<item name="png" xsi:type="string">png</item>
+			</argument>
+		</arguments>
+	</type>
+</config>

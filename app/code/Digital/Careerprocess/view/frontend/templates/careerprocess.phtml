@@ -1,0 +1,67 @@
+<?php $_zdcsHelper = $this->helper('Zdcs\Digital\Helper\Data'); ?>
+<?php $_pageIdentifier = $_zdcsHelper->getCurrentCategory()->getId(); ?>
+<?php $bannerUrl = $_zdcsHelper->getCareerParallaxBanner(); ?>
+<div class="career-description">
+    <?php if($_pageIdentifier == '474'|| $_pageIdentifier == '475'){ ?>
+        <?php echo $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('graduate_description')->toHtml(); ?>
+    <?php } else{ ?>
+        <?php echo $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('career_description')->toHtml(); ?>
+    <?php } ?>
+</div>
+<div class="career-program peralex-box" style="background-image: url(<?php echo $bannerUrl; ?>);">
+    <div class="container">
+        <?php if($_pageIdentifier == '474' || $_pageIdentifier == '475'){ 
+            $processFilter = 2;
+        } elseif($_pageIdentifier == '203' || $_pageIdentifier == '441'){
+            $processFilter = 1;
+        }?>
+        <?php $collection = $block->getCareerProcess($processFilter);?>
+        <div class="career_process owl-carousel">
+        <?php
+            $j =1; $i=1;
+            foreach ($collection as $career_var) { ?>
+                <div class="program-information">
+                    <div class="content">
+                        <div class="title title-<?php echo $j ?>"><h3><?php echo $career_var->getTitle(); ?></h3></div>
+                        <div class="short_description"><?php echo $career_var->getShortDescription(); ?></div>
+                        <div class="more_info"><a href="javascript:void(0);" class="click-me action primary" id="<?php echo $j; ?>"><?php echo __('Find Out More') ?></a></div>
+                    </div>
+                    <div id="popup-mpdal-<?php echo $i; ?>" style="display:none;">
+                        <div class="content">
+                            <?php $htmlContent = $block->getCmsFilterContent($career_var->getDescription()); ?>
+                            <div class="description"><?php echo $htmlContent; ?></div>         
+                        </div>
+                    </div>
+                </div>
+                <?php $j++; $i++;
+            } ?>
+        </div>
+    </div>
+</div>
+<div class="career-information-section">
+    <div class="container">
+        <?php if($_pageIdentifier == '474' || $_pageIdentifier == '475'){ ?>
+            <?php echo $this->getLayout()->createBlock("Digital\Career\Block\Career")->setTemplate("Digital_Career::graduate-career.phtml")->toHtml(); ?>
+        <?php } elseif($_pageIdentifier == '203' || $_pageIdentifier == '441'){ ?>
+            <?php echo $this->getLayout()->createBlock("Digital\Career\Block\Career")->setTemplate("Digital_Career::career.phtml")->toHtml(); ?>
+        <?php } ?>
+    </div>
+</div>
+<script>
+require(['jquery','Magento_Ui/js/modal/modal'], function($,modal) {
+    var programTitle;
+    jQuery("a.click-me").on('click',function(){
+        var btn_id = jQuery(this).attr('id');
+        programTitle = jQuery('.program-information .content .title-'+btn_id).text();
+        var options = {
+            title: programTitle,
+            type: 'popup',
+            responsive: true,
+            innerScroll: true,
+            buttons: []
+        };
+        var popup = modal(options, jQuery('#popup-mpdal-'+btn_id));
+        jQuery("#popup-mpdal-"+btn_id).modal("openModal");        
+    });
+});
+</script>

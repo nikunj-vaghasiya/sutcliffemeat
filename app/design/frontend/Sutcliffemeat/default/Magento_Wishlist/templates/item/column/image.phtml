@@ -1,0 +1,73 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/** @var \Magento\Wishlist\Block\Customer\Wishlist\Item\Column\Image $block */
+
+/** @var \Magento\Wishlist\Model\Item $item */
+$item = $block->getItem();
+$product = $item->getProduct();
+?>
+<a class="product-item-photo" tabindex="-1" href="<?= $block->escapeUrl($block->getProductUrl($item)) ?>" title="<?= $block->escapeHtmlAttr($product->getName()) ?>">
+    <?= $block->getImage($block->getProductForThumbnail($item), 'wishlist_thumbnail')->toHtml() ?>
+</a>
+<?php if($product->getSpecialPrice()): ?>
+    <span class="sales-banner">On Sale!</span>
+<?php endif; ?>
+<?php
+    $tierPriceInfo = null;
+
+    if ($product->getTypeId() === \Magento\ConfigurableProduct\Model\Product\Type\Configurable::TYPE_CODE) {
+        /** @var \Magento\ConfigurableProduct\Model\Product\Type\Configurable $configurableType */
+        $configurableType = $product->getTypeInstance();
+        $usedProducts = $configurableType->getUsedProducts($product);
+
+        $lowestTier = null;
+        $lowestPriceQty = null;
+        $lowestTierValue = null;
+
+        foreach ($usedProducts as $childProduct) {
+            $tierPrices = $childProduct->getTierPrice();
+
+            if (!empty($tierPrices)) {
+                $lastTier = end($tierPrices);
+                $priceQty = intval($lastTier['price_qty']);
+                $tierPrice = $lastTier['price'] * $priceQty;
+
+                // Get the lowest tier price (optional logic)
+                if ($lowestTier === null || $tierPrice < $lowestTierValue) {
+                    $lowestTier = $lastTier;
+                    $lowestPriceQty = $priceQty;
+                    $lowestTierValue = $tierPrice;
+                }
+            }
+        }
+
+        if ($lowestTier) {
+            $tierPriceInfo = [
+                'qty' => $lowestPriceQty,
+                'price' => $lowestTierValue
+            ];
+        }
+    } else {
+        $tierPrices = $product->getTierPrice();
+        if (!empty($tierPrices)) {
+            $lastTier = end($tierPrices);
+            $priceQty = intval($lastTier['price_qty']);
+            $tierPrice = $lastTier['price'] * $priceQty;
+
+            $tierPriceInfo = [
+                'qty' => $priceQty,
+                'price' => $tierPrice
+            ];
+        }
+    }
+?>
+
+<?php if ($tierPriceInfo): ?>
+    <span class="tier-price">
+        <?= $tierPriceInfo['qty'] . ' for $' . number_format($tierPriceInfo['price'], 2) ?>
+    </span>
+<?php endif; ?>

@@ -1,0 +1,127 @@
+<?xml version="1.0"?>
+
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+
+<page layout="1column" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+	<head>
+        <css src="css/product-detail.css" />
+    </head>
+	<body>
+		<referenceBlock name="page.main.title" remove="true" />
+        <referenceBlock name="product.info.sku" remove="true" />
+		<referenceBlock name="view.addto.wishlist" remove="true" />
+		<referenceBlock name="related.product.addto.wishlist" remove="true"/>
+		<referenceBlock name="upsell.product.addto.wishlist" remove="true"/>
+		<referenceBlock name="crosssell.product.addto.wishlist" remove="true"/>
+		<move element="product.info.overview" destination="product.info.main" before="product.info.review"/>
+		<move element="product.price.final" destination="product.info.main" after="product.info.review"/>
+		<move element="product.info.details" destination="product.info.main" after="-"/>
+		<move element="product.info.media" destination="product.detail.main" before="-"/>
+		<move element="product.info.main" destination="product.detail.main" after="product.info.media"/>
+		<!-- <move element="product.price.final" destination="product.info.main" after="product.info.review"/> -->
+
+		<referenceContainer name="content">
+            <container name="product.detail.main" as="product_detail_main" label="Product Detail Main" htmlTag="div" htmlClass="product-detail-main">
+            	<!-- <container name="product.media" as="product_media" />
+                <container name="product.info.main" as="product_info_main" /> -->
+            </container>
+        </referenceContainer>
+
+        <referenceContainer name="main">
+            <container name="column.main.combine" htmlTag="div" htmlClass="product-info-custom" before="-"/>
+            <block class="Magento\Catalog\Block\Product\View" name="device.setion" template="Magento_Catalog::product/view/device.phtml" before="-" />
+        </referenceContainer>
+
+		<referenceContainer name="product.info.main">
+            <container name="product.info.header" htmlTag="div" htmlClass="product-info-header" before="-">
+                    <container name="product.info.header.inner" htmlTag="div" htmlClass="product-info-header-inner" before="-">
+                        <block class="Magento\Catalog\Block\Product\View" name="product.name" template="Magento_Catalog::product/view/product_name.phtml" />
+                    </container>                   
+            </container>
+            <container name="product.cooking.tips" htmlTag="div" htmlClass="product-cooking-tips" before="product.info.details">
+                <block class="Digital\Base\Block\ProductAttribute" name="cooking.tips" template="Magento_Catalog::product/view/cooking_tips.phtml" />
+            </container>
+        </referenceContainer>
+
+        <referenceBlock name="product.info.details">  
+        	<referenceBlock name="product.info.description">
+		        <arguments>
+		          <argument name="title" translate="true" xsi:type="string">Product Description</argument>
+		        </arguments>
+		     </referenceBlock>            
+
+		    <block class="Magento\Catalog\Block\Product\View" name="product-specifications" template="Magento_Catalog::product/view/product_specifications.phtml" group="detailed_info">
+		        <arguments>
+		          <argument name="at_call" xsi:type="string">getProductSpecifications</argument>
+		          <argument name="at_code" xsi:type="string">product_specifications</argument>
+		          <argument name="css_class" xsi:type="string">product_specifications</argument>
+		          <argument name="at_label" xsi:type="string">product_specifications</argument>
+		          <argument name="title" translate="true" xsi:type="string">Product Specifications</argument>
+		          <argument name="sort_order" xsi:type="string">20</argument>
+		        </arguments>
+		    </block>
+
+		    <block class="Magento\Catalog\Block\Product\View" name="ingredients" template="Magento_Catalog::product/view/ingredients.phtml" group="detailed_info">
+		        <arguments>
+		          <argument name="at_call" xsi:type="string">getIngredients</argument>
+		          <argument name="at_code" xsi:type="string">ingredients</argument>
+		          <argument name="css_class" xsi:type="string">ingredients</argument>
+		          <argument name="at_label" xsi:type="string">ingredients</argument>
+		          <argument name="title" translate="true" xsi:type="string">Ingredients</argument>
+		          <argument name="sort_order" xsi:type="string">30</argument>
+		        </arguments>
+		    </block>
+
+		    <block class="Magento\Catalog\Block\Product\View" name="cooking-instruction" template="Magento_Catalog::product/view/cooking_instruction.phtml" group="detailed_info">
+		        <arguments>
+		          <argument name="at_call" xsi:type="string">getCookingInstruction</argument>
+		          <argument name="at_code" xsi:type="string">cooking_instruction</argument>
+		          <argument name="css_class" xsi:type="string">cooking_instruction</argument>
+		          <argument name="at_label" xsi:type="string">cooking_instruction</argument>
+		          <argument name="title" translate="true" xsi:type="string">Cooking Instruction</argument>
+		          <argument name="sort_order" xsi:type="string">40</argument>
+		        </arguments>
+		    </block>
+
+		    <block class="Magento\Catalog\Block\Product\View" name="how-to-store" template="Magento_Catalog::product/view/how_to_store.phtml" group="detailed_info">
+		        <arguments>
+		          <argument name="at_call" xsi:type="string">getHowToStore</argument>
+		          <argument name="at_code" xsi:type="string">how_to_store</argument>
+		          <argument name="css_class" xsi:type="string">how_to_store</argument>
+		          <argument name="at_label" xsi:type="string">how_to_store</argument>
+		          <argument name="title" translate="true" xsi:type="string">How To Store</argument>
+		          <argument name="sort_order" xsi:type="string">50</argument>
+		        </arguments>
+		    </block>
+
+		    <block class="Magento\Catalog\Block\Product\View" name="nutritional-information" template="Magento_Catalog::product/view/nutritional_information.phtml" group="detailed_info">
+		        <arguments>
+		          <argument name="at_call" xsi:type="string">getNutritionalInformation</argument>
+		          <argument name="at_code" xsi:type="string">nutritional_information</argument>
+		          <argument name="css_class" xsi:type="string">nutritional_information</argument>
+		          <argument name="at_label" xsi:type="string">nutritional_information</argument>
+		          <argument name="title" translate="true" xsi:type="string">Nutritional Information</argument>
+		          <argument name="sort_order" xsi:type="string">60</argument>
+		        </arguments>
+		    </block>
+
+		    <block class="Pronko\Feefo\Block\Product\Reviews" name="feefo.reviews.block" template="Pronko_Feefo::product/reviews.phtml" group="detailed_info">
+				<arguments>
+					<argument name="title" translate="true" xsi:type="string">Reviews</argument>
+					<argument name="sort_order" xsi:type="string">80</argument>
+				</arguments>
+			</block>
+
+		    <referenceBlock name="reviews.tab">
+				<arguments>
+					<argument name="sort_order" xsi:type="string">70</argument>
+				</arguments>
+			</referenceBlock>
+	    </referenceBlock>
+	</body>
+</page>

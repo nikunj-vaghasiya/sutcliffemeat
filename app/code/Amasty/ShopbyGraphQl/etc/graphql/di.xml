@@ -1,0 +1,116 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @author Amasty Team
+ * @copyright Copyright (c) Amasty (https://www.amasty.com)
+ * @package Improved Layered Navigation GraphQl for Magento 2 (System)
+ */-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <type name="Magento\StoreGraphQl\Model\Resolver\Store\StoreConfigDataProvider">
+        <arguments>
+            <argument name="extendedConfigData" xsi:type="array">
+                <item name="amshopby_general_slider_style" xsi:type="string">amshopby/slider/slider_style</item>
+                <item name="amshopby_general_unfolded_options_state" xsi:type="string">amshopby/general/unfolded_options_state</item>
+                <item name="amshopby_general_keep_single_choice_visible" xsi:type="string">amshopby/general/keep_single_choice_visible</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="Magento\UrlRewriteGraphQl\Model\Resolver\Route">
+        <plugin name="Amasty_ShopbyGraphQl::ValidateSeoCategoryUrl"
+                type="Amasty\ShopbyGraphQl\Plugin\UrlRewriteGraphQl\Model\Resolver\Route\ValidateSeoCategoryUrl" />
+    </type>
+
+    <virtualType name="categoryFilterList" type="Amasty\Shopby\Model\Layer\FilterList">
+        <arguments>
+            <argument name="filterableAttributes" xsi:type="object">Amasty\Shopby\Model\Layer\Category\FilterableAttributeList</argument>
+            <argument name="filters" xsi:type="array">
+                <item name="attribute" xsi:type="string">Amasty\Shopby\Model\Layer\Filter\Attribute</item>
+                <item name="price" xsi:type="string">Amasty\Shopby\Model\Layer\Filter\Price</item>
+                <item name="decimal" xsi:type="string">Amasty\Shopby\Model\Layer\Filter\Decimal</item>
+                <item name="category" xsi:type="string">Amasty\Shopby\Model\Layer\Filter\Category</item>
+            </argument>
+            <argument name="place" xsi:type="string">sidebar</argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="searchFilterList" type="Amasty\Shopby\Model\Layer\FilterList">
+        <arguments>
+            <argument name="filters" xsi:type="array">
+                <item name="attribute" xsi:type="string">Amasty\Shopby\Model\Layer\Filter\Attribute</item>
+                <item name="price" xsi:type="string">Amasty\Shopby\Model\Layer\Filter\Price</item>
+                <item name="decimal" xsi:type="string">Amasty\Shopby\Model\Layer\Filter\Decimal</item>
+                <item name="category" xsi:type="string">Amasty\Shopby\Model\Layer\Filter\Category</item>
+            </argument>
+            <argument name="place" xsi:type="string">sidebar</argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="categoryFilterListTop" type="Amasty\Shopby\Model\Layer\FilterList">
+        <arguments>
+            <argument name="filterableAttributes"
+                      xsi:type="object">Magento\Catalog\Model\Layer\Category\FilterableAttributeList</argument>
+            <argument name="filters" xsi:type="array">
+                <item name="attribute" xsi:type="string">Amasty\Shopby\Model\Layer\Filter\Attribute</item>
+                <item name="price" xsi:type="string">Amasty\Shopby\Model\Layer\Filter\Price</item>
+                <item name="decimal" xsi:type="string">Amasty\Shopby\Model\Layer\Filter\Decimal</item>
+                <item name="category" xsi:type="string">Amasty\Shopby\Model\Layer\Filter\Category</item>
+            </argument>
+            <argument name="place" xsi:type="string">top</argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="searchFilterListTop" type="Amasty\Shopby\Model\Layer\FilterList">
+        <arguments>
+            <argument name="filterableAttributes"
+                      xsi:type="object">Magento\Catalog\Model\Layer\Search\FilterableAttributeList</argument>
+            <argument name="filters" xsi:type="array">
+                <item name="attribute" xsi:type="string">Amasty\Shopby\Model\Layer\Filter\Attribute</item>
+                <item name="price" xsi:type="string">Amasty\Shopby\Model\Layer\Filter\Price</item>
+                <item name="decimal" xsi:type="string">Amasty\Shopby\Model\Layer\Filter\Decimal</item>
+                <item name="category" xsi:type="string">Amasty\Shopby\Model\Layer\Filter\Category</item>
+            </argument>
+            <argument name="place" xsi:type="string">top</argument>
+        </arguments>
+    </virtualType>
+
+    <type name="Amasty\ShopbyGraphQl\Model\Resolver\GetCategoryFilters">
+        <arguments>
+            <argument name="filterList" xsi:type="object">categoryFilterList</argument>
+        </arguments>
+    </type>
+
+    <type name="Amasty\ShopbyGraphQl\Model\Resolver\GetSearchFilters">
+        <arguments>
+            <argument name="filterList" xsi:type="object">searchFilterList</argument>
+        </arguments>
+    </type>
+
+    <!-- Configuration for Search START -->
+    <type name="Magento\CatalogGraphQl\Model\Layer\Context">
+        <arguments>
+            <argument name="collectionProvider" xsi:type="object">Amasty\ShopbyGraphQl\Model\Layer\Search\ItemCollectionProvider</argument>
+            <argument name="stateKey" xsi:type="object">Magento\Catalog\Model\Layer\Category\StateKey</argument>
+            <argument name="collectionFilter" xsi:type="object">Magento\Catalog\Model\Layer\Search\CollectionFilter</argument>
+        </arguments>
+    </type>
+
+    <type name="Amasty\ShopbyGraphQl\Model\Layer\Search\ItemCollectionProvider">
+        <arguments>
+            <argument name="collectionFactory" xsi:type="object">Amasty\Shopby\Model\ResourceModel\Fulltext\SearchVirtualCollectionFactory</argument>
+        </arguments>
+    </type>
+
+    <virtualType name="Amasty\Shopby\Model\ResourceModel\Fulltext\SearchVirtualCollectionFactory" type="Amasty\Shopby\Model\ResourceModel\Fulltext\CollectionFactory">
+        <arguments>
+            <argument name="instanceName" xsi:type="string">Amasty\Shopby\Model\ResourceModel\Fulltext\VirtualCollection</argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="Amasty\Shopby\Model\ResourceModel\Fulltext\VirtualCollection" type="Amasty\Shopby\Model\ResourceModel\Fulltext\Collection">
+        <arguments>
+            <argument name="searchRequestName" xsi:type="string">quick_search_container</argument>
+        </arguments>
+    </virtualType>
+    <!-- Configuration for Search END -->
+</config>

@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="careers_view_email_template" label="Careers Enquiry Email" file="careers_form.html" type="html" module="Digital_Careers" area="frontend"/>
+     <template id="careers_view_admin_email" label="Careers Enquiry Email to Admin" file="careers_email_admin.html" type="html" module="Digital_Careers" area="frontend"/>
+</config>

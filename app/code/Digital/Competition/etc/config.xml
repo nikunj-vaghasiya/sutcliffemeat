@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <competition_section>
+            <general>
+                <enable>1</enable>
+            
+    			<recipient_email>
+                        <![CDATA[hello@example.com]]>
+                </recipient_email>
+    			<competition_view_email_template>competition_view_email_template</competition_view_email_template>
+    			<competition_view_admin_email>competition_view_admin_email</competition_view_admin_email>
+            </general>
+        </competition_section>
+    </default>
+</config>

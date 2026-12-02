@@ -1,0 +1,89 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <meta name="title" content="Australian Butcher Store | Butcher Sydney | Sutcliffe Meats" />
+        <css src="css/homepage.css" />
+        <remove src="css/print.css" />
+        <remove src="mage/calendar.css" />
+        <remove src="Mageplaza_Blog::css/mpBlogIcon.css" />
+        <remove src="Amasty_Storelocator::vendor/chosen/chosen.min.css" />
+        <remove src="jquery/uppy/dist/uppy-custom.css" />
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <container name="usp-section" htmlTag="section" htmlClass="usp-section" before="homeboxes"> 
+                <block class="Magento\Cms\Block\Block" name="usp_section">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">usp_section</argument>
+                    </arguments>
+                </block>
+            </container>
+            <container name="customer-favorite-section" htmlTag="section" htmlClass="customer-favorite-section section_padding" after="homeboxes"> 
+                <block class="Magento\Cms\Block\Block" name="customer_favorite">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">customer_favorite</argument>
+                    </arguments>
+                </block>
+            </container>
+            <container name="premium-meat-cuts-our-special-section" htmlTag="section" htmlClass="premium-special-section" after="customer-favorite-section"> 
+                <block class="Magento\Cms\Block\Block" name="premium_meat_cuts">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">premium_meat_cuts_our_special</argument>
+                    </arguments>
+                </block>
+            </container>
+            <container name="weekly-specials-section" htmlTag="section" htmlClass="weekly-specials-section section_padding" after="premium-meat-cuts-our-special-section"> 
+                <block class="Magento\Cms\Block\Block" name="weekly_specials">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">weekly_specials</argument>
+                    </arguments>
+                </block>
+            </container>
+            <container name="free-delivery-section" htmlTag="section" htmlClass="free-delivery-section content_img_wrapper" after="weekly-specials-section"> 
+                <block class="Magento\Cms\Block\Block" name="free_delivery">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">free_delivery</argument>
+                    </arguments>
+                </block>
+            </container>
+            <container name="discover-difference-section" htmlTag="section" htmlClass="discover-difference-section section_padding content_img_wrapper" after="free-delivery-section"> 
+                <block class="Magento\Cms\Block\Block" name="discover_difference">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">discover_the_difference</argument>
+                    </arguments>
+                </block>
+            </container>
+            <container name="about-us-section" htmlTag="section" htmlClass="about-us-section content_img_wrapper" after="discover-difference-section"> 
+                <block class="Magento\Cms\Block\Block" name="aboutus">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">about_us</argument>
+                    </arguments>
+                </block>
+            </container>
+            <container name="australian-pacific-section" htmlTag="section" htmlClass="australian-pacific-section section_padding" after="about-us-section"> 
+                <block class="Magento\Cms\Block\Block" name="australian-pacific">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">australian_pacific</argument>
+                    </arguments>
+                </block>
+            </container>
+            <!-- <container name="recipes-section" htmlTag="section" htmlClass="recipes-section section_padding" after="australian-pacific-section">
+                <block class="Magento\Framework\View\Element\Template" name="home-recipes" template="Magento_Cms::recipes.phtml" />
+            </container> -->
+            <block class="Digital\Testimonials\Block\Testimonials" name="review.section" template="Digital_Testimonials::testimonials.phtml" after="recipes-section" ifconfig="digital_testimonials/general/enable" />
+            <container name="seo-section" htmlTag="section" htmlClass="productsale_wrapper section_padding" after="review.section"> 
+                <block class="Magento\Cms\Block\Block" name="seo">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">homepage_seo_content</argument>
+                    </arguments>
+                </block>
+            </container>
+        </referenceContainer>
+    </body>
+</page>

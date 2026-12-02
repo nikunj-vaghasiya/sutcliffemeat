@@ -1,0 +1,75 @@
+<?php
+
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+?>
+
+<div class="delivery-form-section">
+    <form class="form delivery-form"
+      action="javascript:void(0)"
+      id="delivery_form"
+      method="post"
+      data-mage-init='{"validation":{}}'
+      enctype="multipart/form-data">
+        <div class="field postcode required">
+            <input name="postcode" id="postcode" title="<?= /* @noEscape */__('Enter Postcode*'); ?>" 
+            class="input-text effect-2" type="text" data-validate="{required:true}" 
+            maxlength="10" placeholder="<?= /* @noEscape */__('Enter Postcode*'); ?>" autocomplete="off" />
+        </div>
+        <button type="submit" title="<?= $escaper->escapeHtmlAttr(__('Submit')) ?>" class="action submit primary submit_delivery">
+            <span><?= $escaper->escapeHtml(__('Submit')) ?></span>
+        </button>
+        <div class="same-day-yes del-msg" id="same_day_yes" style="display:none;">
+            <div class="delivery-text" id="delivery_text"></div>
+            <div class="shipping-text" id="shipping_text"></div>
+        </div>
+        <div class="same-day-no del-msg" id="same_day_no" style="display:none;">
+            <p>Sorry, unfortunately we don’t currently deliver to your suburb.</p>
+            <p>Check our <a href="<?php echo $block->getBaseUrl().'store-locator';?>">store locations</a> to see which store is closest to you.</p>
+        </div>
+    </form>
+</div>
+<script>
+    require(['jquery'], function ($) {
+        jQuery(document).ready(function () {
+            function submitform() {
+            	var postcode = jQuery('#postcode').val();
+            	if (postcode.length < 4) {
+            		return false;
+            	}
+
+                jQuery('.del-msg').hide();
+
+                if (postcode) {
+                    jQuery('html').addClass('html-show-loader');
+                    jQuery.ajax({
+                        url: BASE_URL+'deliveryzones/index/post',
+                        data: "postcode="+postcode,
+                        type: "POST",
+                        success: function(response){
+                            if (response['status']=='success') {
+                                jQuery('html').removeClass('html-show-loader');
+                                jQuery('#delivery_text').html(response['delivery_text']);
+                                jQuery('#shipping_text').html(response['shipping_text']);
+                                jQuery('#same_day_yes').show();
+                            } else {
+                                jQuery('html').removeClass('html-show-loader');
+                                jQuery('#same_day_no').show();
+                            }
+                        },
+                        error : function(error){
+                         location.reload();
+                        }
+                    });
+                }
+            }
+
+            jQuery("#delivery_form").on( "submit", function( event ) {
+                submitform();
+                event.preventDefault();
+            });
+        });
+    });
+</script>

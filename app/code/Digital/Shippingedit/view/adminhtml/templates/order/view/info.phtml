@@ -1,0 +1,123 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/**
+ * @var $block \Magento\Sales\Block\Adminhtml\Order\AbstractOrder
+ * @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer
+ */
+
+/** @var \Magento\Shipping\Helper\Data $shippingHelper */
+$shippingHelper = $block->getData('shippingHelper');
+/** @var \Magento\Tax\Helper\Data $taxHelper */
+$taxHelper = $block->getData('taxHelper');
+?>
+<?php $order = $block->getOrder() ?>
+<?php if ($order->getIsVirtual()):
+    return '';
+endif; ?>
+<?php
+$shipping_code = explode('_', $order->getShippingMethod())[0];
+?>
+
+<?php /* Shipping Method */ ?>
+<div class="admin__page-section-item order-shipping-method">
+    <div class="admin__page-section-item-title">
+        <span class="title"><?= $block->escapeHtml(__('Shipping &amp; Handling Information')) ?></span>
+        <?php if(!$block->isEditShipment() && $shipping_code === 'digitalshipping'): ?>
+            <div class="actions"><a href="<?= $block->getShippingEditUrl(); ?>"><?= __('Edit') ?></a></div>
+        <?php endif; ?>
+    </div>
+    <div class="admin__page-section-item-content">
+        <?php  if ($order->getTracksCollection()->count()): ?>
+            <p>
+                <a href="#" id="linkId" title="<?= $block->escapeHtmlAttr(__('Track Order')) ?>">
+                    <?= $block->escapeHtml(__('Track Order')) ?>
+                </a>
+            </p>
+            <?= /* @noEscape */ $secureRenderer->renderEventListenerAsTag(
+                'onclick',
+                "popWin('" . $block->escapeJs($shippingHelper->getTrackingPopupUrlBySalesModel($order)) .
+                "','trackorder','width=800,height=600,resizable=yes,scrollbars=yes')",
+                'a#linkId'
+            ) ?>
+        <?php endif; ?>
+        <?php if ($order->getShippingDescription()): ?>
+            <?php if($block->isEditShipment()): ?>
+                <form class="entry-edit form-inline" id="edit-shipment-description" action="<?= $block->getShippingPostUrl(); ?>">
+                    <fieldset class="admin__fieldset">
+                        <div class="admin__field field-shipping-description" style="margin-bottom: 1.5rem !important;">
+                            <div class="admin__field-control">
+                                <input class="admin__control-text required-entry"
+                                    type="text"
+                                    name="shipping_description"
+                                    id="shipping_description"
+                                    value="<?= $block->escapeHtml($order->getShippingDescription()) ?>" />
+                            </div>
+                        </div>
+                         <div class="admin__field" style="margin-bottom: 1rem;">
+                            <label for="custom_comment" class="admin__field-label"><?= $block->escapeHtml(__('Comment')) ?></label>
+                            <div class="admin__field-control">
+                                <textarea id="custom_comment" name="custom_comment" rows="3" class="admin__control-textarea"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="admin__field admin__field-option" style="margin-bottom: 1.5rem;">
+                            <input type="checkbox" id="notify_customer" name="notify_customer" class="admin__control-checkbox" value="1" checked />
+                            <label for="notify_customer" class="admin__field-label" style="width: auto !important;"><?= $block->escapeHtml(__('Notify Customer by Email')) ?></label>
+                        </div>
+                        <div class="actions">
+                            <button type="button" style="margin-right: 10px !important;"
+                                class="action-default scalable save"
+                                title="<?= $block->escapeHtml(__('Update')) ?>"
+                                onclick="shippingDescrController.updateShippingDescription('edit-shipment-description');">
+                                <span><?= $block->escapeHtml(__('Update')) ?></span>
+                            </button>
+                            <button type="button"
+                                class="action-secondary scalable back"
+                                title="<?= $block->escapeHtml(__('Cancel')) ?>"
+                                onclick="setLocation('<?= $block->getBackUrl(); ?>')">
+                                <span><?= $block->escapeHtml(__('Cancel')) ?></span>
+                            </button>
+                        </div>
+                    </fieldset>
+                </form>
+            <?php else: ?>
+                <strong><?= $block->escapeHtml($order->getShippingDescription()) ?></strong>
+
+                <?php if ($taxHelper->displayShippingPriceIncludingTax()): ?>
+                    <?php $_excl = $block->displayShippingPriceInclTax($order); ?>
+                <?php else: ?>
+                    <?php $_excl = $block->displayPriceAttribute('shipping_amount', false, ' '); ?>
+                <?php endif; ?>
+                <?php $_incl = $block->displayShippingPriceInclTax($order); ?>
+
+                <?= /** @noEscape */ $_excl ?>
+                <?php if ($taxHelper->displayShippingBothPrices() && $_incl != $_excl): ?>
+                    (<?= $block->escapeHtml(__('Incl. Tax')) ?> <?= /** @noEscape */ $_incl ?>)
+                <?php endif; ?>
+            <?php endif; ?>
+        <?php else: ?>
+            <?= $block->escapeHtml(__('No shipping information available')) ?>
+        <?php endif; ?>
+    </div>
+</div>
+<?php if ($block->isEditShipment()): ?>
+<script type="text/javascript">
+require(['jquery', 'mage/adminhtml/events'], function($) {
+    Event.observe(window, 'load', function() {
+        var pathname = window.location.pathname;
+        if (pathname.includes('edit_section/shipdescription')) {
+            var $input = $('#shipping_description');
+            if ($input.length) {
+                $input.focus();
+                $input[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+    });
+});
+</script>
+
+<?php endif; ?>

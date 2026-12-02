@@ -1,0 +1,36 @@
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<!--@subject {{trans "Welcome to %store_name Rewards – Let the Earning Begin!" store_name=$store.frontend_name}} @-->
+<!--@vars {
+"var store.frontend_name":"Store Name",
+"var this.getUrl($store,'customer/account/',[_nosid:1])":"Customer Account URL",
+"var store.url":"Store Base URL",
+"var this.getUrl($store,'customer/account/createPassword/',[_query:[id:$customer.id,token:$customer.rp_token],_nosid:1])":"Password Reset URL",
+"var customer.email":"Customer Email",
+"var customer.name":"Customer Name"
+} @-->
+
+{{template config_path="design/email/header_template"}}
+
+<p class="greeting">{{trans "Hi %name," name=$customer.name}}</p>
+<p>Welcome to <b>Sutcliffe Meats Rewards</b> – our way of saying thanks for shopping with us!</p>
+<p style="font-size: 16px;font-weight: 600;">Here’s how it works:</p>
+<p><strong>Earn Points</strong><br> You’ll earn <b>1 point for every $1 you spend</b> – simple as that.</p>
+<p><strong>Redeem for Discounts</strong><br> Turn your points into juicy savings:<br>     
+        <ul style="padding: 0;margin: 0;">
+                <li>500 points = $10 off</li>
+                <li>1000 points = $30 off</li>
+                <li>1500 points = $75 off</li>
+        </ul>
+</p> 
+<p><strong>Points Lifespan</strong><br> Your points are valid for <b>12 months from the date they’re earned</b> – so use them while they’re hot!</p>
+<p><strong>Refer & Be Rewarded</strong><br> Love sharing good food? Give your friends <b>$10 off their first order</b>, and when they spend <b>$120 or more</b>, you’ll get <b>500 reward points</b> in return!</p>
+<p>You're officially part of the inner circle. Now it’s time to shop, earn, and save on the meats you love.</p>
+<p><a class="emailbutton" href="{{var this.getUrl($store, '')}}" style="margin-bottom: 20px;height: 40px; line-height: 40px !important; z-index: 10; position: relative; display: inline-block; text-align: center; white-space: nowrap; vertical-align: middle; border: none; padding: 0 30px; border-radius: 50px; transition: all 0.5s ease 0s; font-weight: 700 !important; font-size: 14px !important;color: #fff; background:#10253f; text-decoration: none;" >Start Shopping & Earning</a></p>
+<p><b>The Sutcliffe Meats Team</b></p>
+
+{{template config_path="design/email/footer_template"}}

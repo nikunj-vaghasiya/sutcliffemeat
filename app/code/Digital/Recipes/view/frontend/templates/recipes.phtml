@@ -1,0 +1,293 @@
+<?php
+
+/** @var \Digital\Recipes\Block\Cms\Slider $block */
+/** @var \Digital\Recipes\Model\Recipes[] $recipesCollection */
+$recipesCollection = $block->getRecipesCollection();
+$helper = $block->getRecipesHelper();
+$baseHelper = $block->getBaseHelper();
+$pagetitle = $helper->getRecipesPageTitle();
+$currentServes = $block->getCurrentServes();
+$currentCategories = $block->getCurrentCategories();
+$currentProtein = $block->getCurrentProtein();
+$mediaUrl = $this->helper('\Magento\Cms\Helper\Wysiwyg\Images')->getBaseUrl();
+?>
+
+<?php $current_url = $block->getCurrentUrl(); ?>
+<div class="recipes-filter-section">
+    <div class="reci_left">
+        <?php /*
+        <div class="rec-filter-main cookathome">
+            <div class="rec-filter-one cook-at-home-filter">
+                <label for="cookathome">Cook At Home</label>
+                <select name="cookathome" id="cookathome" class="options-change">
+                    <?php 
+                        if ($options = $block->CookathomeOptions()) {   
+                            foreach ($options as $option) {
+                                $filter_url = '';
+                                if ($option['value'] > 0) {
+                                    $filter_url = $current_url.'?cookathome='.$option['value'];
+                                } else {
+                                    $filter_url = $current_url;
+                                }
+                    ?>
+                                <option value="<?php echo $filter_url; ?>"><?php echo $option['label']; ?></option>
+                    <?php } } ?>
+                </select>
+            </div>
+        </div>  
+
+        <div class="rec-filter-main cookemup">
+            <div class="rec-filter-one cook-at-home-filter">
+                <label for="cookemup">CookemUp Camping Recipes</label>
+                <select name="cookemup" id="cookemup" class="options-change">
+                    <?php 
+                        if ($options = $block->CookemUpCampingRecipesOptions()) {    
+                            foreach ($options as $option) { 
+                                $filter_url = '';
+                                if ($option['value'] > 0) {
+                                    $filter_url = $current_url.'?cookemup='.$option['value'];
+                                } else {
+                                    $filter_url = $current_url;
+                                }
+                    ?>
+                                <option value="<?php echo $filter_url; ?>"><?php echo $option['label']; ?></option>
+                    <?php } } ?>
+                </select>
+            </div>
+        </div>
+
+        <div class="rec-filter-main christmas">
+            <div class="rec-filter-one cook-at-home-filter">
+                <label for="christmas">Christmas Recipes</label>
+                <select name="christmas" id="christmas" class="options-change">
+                    <?php 
+                        if ($options = $block->ChristmasRecipesOptions()) {    
+                            foreach ($options as $option) { 
+                                $filter_url = '';
+                                if ($option['value'] > 0) {
+                                    $filter_url = $current_url.'?christmas='.$option['value'];
+                                } else {
+                                    $filter_url = $current_url;
+                                }
+                    ?>
+                                <option value="<?php echo $filter_url; ?>"><?php echo $option['label']; ?></option>
+                    <?php } } ?>
+                </select>
+            </div>
+        </div>
+
+            <div class="rec-filter-main winter">
+                <div class="rec-filter-one cook-at-home-filter">
+                    <label for="christmas">Winter Warmer Recipes</label>
+                    <select name="winter" id="winter" class="options-change">
+                        <?php 
+                            if ($options = $block->WinterWarmerRecipesOptions()) {    
+                                foreach ($options as $option) { 
+                                    $filter_url = '';
+                                    if ($option['value'] > 0) {
+                                        $filter_url = $current_url.'?winter='.$option['value'];
+                                    } else {
+                                        $filter_url = $current_url;
+                                    }
+                        ?>
+                                    <option value="<?php echo $filter_url; ?>"><?php echo $option['label']; ?></option>
+                        <?php } } ?>
+                    </select>
+                </div>
+            </div>
+            */?>
+
+        <div class="rec-filter-main categories">
+            <div class="rec-filter-one cook-at-home-filter">
+                <label for="categories">Categories</label>
+                <select name="categories" id="categories" class="options-change">
+                    <?php 
+                        if ($options = $block->CategoriesRecipesoptions()) {    
+                            foreach ($options as $option) { 
+                                $filter_url = '';
+                                if ($option['value'] > 0) {
+                                    $filter_url = $current_url.'?categories='.$option['value'];
+                                } else {
+                                    $filter_url = $current_url;
+                                }
+                    ?>
+                               
+                                <option value="<?= $filter_url; ?>" <?= ($currentCategories == $option['value']) ? 'selected' : '' ?>>
+                                <?= $option['label'] ?>
+                            </option>
+                    <?php } } ?>
+                </select>
+            </div>
+        </div>
+
+        <div class="rec-filter-main protein">
+            <div class="rec-filter-one cook-at-home-filter">
+                <label for="protein">Protein</label>
+                <select name="protein" id="protein" class="options-change">
+                    <?php 
+                        if ($options = $block->ProteinRecipesoptions()) {    
+                            foreach ($options as $option) { 
+                                $filter_url = '';
+                                if ($option['value'] > 0) {
+                                    $filter_url = $current_url.'?protein='.$option['value'];
+                                } else {
+                                    $filter_url = $current_url;
+                                }
+                    ?>
+                               
+                                <option value="<?= $filter_url; ?>" <?= ($currentProtein == $option['value']) ? 'selected' : '' ?>>
+                                <?= $option['label'] ?>
+                            </option>
+                    <?php } } ?>
+                </select>
+            </div>
+        </div>
+            
+        <div class="rec-filter-main serving">
+            <div class="rec-filter-one cook-at-home-filter">
+                <label for="christmas">Serving Size</label>
+                <select name="serving" id="winter" class="options-change">
+                    <option value="<?= $current_url ?>"
+                        <?= empty($currentServes) ? 'selected' : '' ?>>
+                        -- Please select --
+                    </option>
+                    <?php 
+                        $shownServes = []; // To store unique 'serves' values
+                        foreach ($block->getAllUniqueServes() as $recipe):
+                            $serves = $recipe->getServes();
+                            if ($serves && !in_array($serves, $shownServes)):
+                                $shownServes[] = $serves;
+                                $filter_url = $current_url . '?serves=' . urlencode($serves);
+                            ?>
+                            <option value="<?= $filter_url; ?>" <?= ($currentServes == $serves) ? 'selected' : '' ?>>
+                                <?= $serves ?>
+                            </option>
+                        <?php endif; endforeach; ?>
+                </select>
+            </div>
+        </div>
+
+        <div class="rec-filter-main sortby">
+            <div class="rec-filter-one sortby-filter">
+                <label for="sortby">Sort by Defaults</label>
+                <select name="sortby" id="sortby" class="options-change">
+                    <option value="<?php echo $current_url; ?>">-- Please Select --</option>
+                    <option value="<?php echo $current_url.'?sortby=order'; ?>">Sort by Order</option>
+                    <option value="<?php echo $current_url.'?sortby=title'; ?>">Sort by Title</option>                        
+                </select>
+            </div>
+        </div>
+    </div>
+    
+    <?php /*
+    <div class="reci_right">    
+        <div class="rec-filter-main sortby">
+            <div class="rec-filter-one sortby-filter">
+                <label for="sortby">Sort by Defaults</label>
+                <?php
+                    $currentUrl = $block->getUrl('*//*/*', ['_current' => true, '_use_rewrite' => true]);
+                    $parsedUrl = parse_url($currentUrl);
+                    $queryParams = [];
+                    $query = [];
+                    if (isset($parsedUrl['query'])) {
+                        parse_str($parsedUrl['query'], $queryParams);
+                    }
+                    if(!isset($queryParams['sortby']) && count($queryParams) > 0) {
+                        $query = '&';
+                    }  else if (isset($queryParams['sortby']) && count($queryParams) == 2) {
+                        $query = '&';
+                    } else if (isset($queryParams['sortby']) && count($queryParams) == 1) {
+                        $query = '?';
+                    } else {
+                        $query = '?';
+                    }
+
+                    unset($queryParams['sortby']);
+                    $newQueryString = http_build_query($queryParams);
+                    $updateUrl = $parsedUrl['scheme'] . "://" . $parsedUrl['host'] . $parsedUrl['path'];
+                    if (!empty($newQueryString)) {
+                        $updateUrl .= "?" . $newQueryString;
+                    }
+                ?>
+                <select name="sortby" id="sortby" class="options-change">
+                    <option value="">-- Please Select --</option>
+                    <option value="<?php echo $updateUrl . $query . 'sortby=order' ?>">Sort by Order</option>
+                    <option value="<?php echo $updateUrl . $query .'sortby=title' ?>">Sort by Title</option>
+                </select>
+            </div>
+        </div>
+    </div> */?>
+</div>
+
+<script type="text/javascript">
+    require(['jquery'], function () {
+        jQuery(document).ready(function () {
+            var pageURL = jQuery(location).attr("href");
+            var id = '';
+            if (pageURL.indexOf('cookathome') != -1) {
+                id = '#cookathome';
+            } else if (pageURL.indexOf('cookemup') != -1) {
+                id = '#cookemup';
+            } else if (pageURL.indexOf('christmas') != -1) {
+                id = '#christmas';
+            } else if (pageURL.indexOf('winter') != -1) {
+                id = '#winter';
+            } else if (pageURL.indexOf('sortby') != -1) {
+                id = '#sortby';
+            }
+
+            if (pageURL) {
+                jQuery(id).val(pageURL).change();
+                if (!jQuery(id).val()) {
+                    jQuery(id).val(jQuery(id+" option:first").val());
+                }                
+            }
+
+            jQuery('.options-change').on('change', function () {
+                var url = jQuery(this).val();
+                if (url) {
+                    window.location = url;
+                }
+                return false;
+            });
+        });
+    });
+</script>
+
+<div class="full_container">
+    <div class="recipes-content">
+        <div class="swiper recipes-swiper">
+            <div class="recipes-items">
+                <?php foreach ($recipesCollection as $recipes):?>
+                    <div class="content-main">
+                        <div class="items-image">
+                            <?php $recipesUrl = $baseHelper->checkUrl("recipes/".$recipes->getData("recipes_url")); ?>
+                            <a href="<?= $recipesUrl ?: 'javascript:void(0);'?>">
+                                <picture>
+                                    <?php if ($imageDesktopUrl = $recipes->getImageDesktopUrl()):?>
+                                        <source srcset="<?= /* @noEscape */ $imageDesktopUrl;?>" media="(min-width: 1024px)">
+                                    <?php endif; ?>
+                                    <img data-lazy="<?= /* @noEscape */ $imageDesktopUrl;?>"
+                                    srcset="<?= /* @noEscape */ $imageDesktopUrl;?>"
+                                    alt="<?= /* @noEscape */ $recipes->getTitle();?>">
+                                </picture>
+                            </a>
+                        </div>
+                        <div class="item-info">
+                            <h4 class="item-name"><?= /* @noEscape */ $block->escapeHtml($recipes->getTitle()) ?></h4>
+                            <?php if($recipes->getCooktime()){ ?>
+                                    <p class="item-time"><span><img src="<?= $mediaUrl.'wysiwyg/Cook-Time-icon.svg'; ?>"></span>Cook Time: <?= /* @noEscape */ $block->escapeHtml($recipes->getCooktime()) ?></p>
+                            <?php } ?>
+                            <?php if($recipes->getServes()){ ?>
+                                    <p class="item-serves"><span><img src="<?= $mediaUrl.'wysiwyg/Serves-icon.svg'; ?>"></span>Serves : <?= /* @noEscape */ $block->escapeHtml($recipes->getServes()) ?></p>
+                            <?php } ?>
+                        </div>
+                    </div>
+                <?php endforeach;?>
+                <?php if ($block->getPagerHtml()) { ?>
+                        <div class="order-products-toolbar toolbar bottom"><?php echo $block->getPagerHtml(); ?></div>
+                <?php } ?>
+            </div>
+        </div>
+    </div>
+</div>

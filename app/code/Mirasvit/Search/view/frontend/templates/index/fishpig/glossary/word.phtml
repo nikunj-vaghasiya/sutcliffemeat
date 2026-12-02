@@ -1,0 +1,15 @@
+<?php
+//@codingStandardsIgnoreFile
+/** @var \Mirasvit\Search\Block\Index\Base $block */
+?>
+<div class="mst-search__index">
+    <?= $block->getPager(); ?>
+    <ul class="mst-search__list">
+        <?php foreach ($block->getCollection() as $word): ?>
+            <li>
+                <a href="<?= $block->escapeUrl($word->getUrl()) ?>"><?= $block->escapeHtml($word->getData('word')); ?></a>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+    <?= $block->getPager(); ?>
+</div>

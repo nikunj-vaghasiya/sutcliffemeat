@@ -1,0 +1,24 @@
+<?php /** @var \Mirasvit\RewardsCatalog\Pricing\Render\Adjustment $block */ ?>
+<?php if ($block->isShowPoints() && $block->isFront()): ?>
+    <span class="rewards__product-earn-points rewards__product-points" data-role="rewards__product-earn-points"
+          data-rewards-base-price="<?= $block->escapeHtml($block->getBaseProductPrice()) ?>"
+          data-rewards-min-price="<?= $block->escapeHtml($block->getMinProductPrice()) ?>"
+          data-rewards-max-price="<?= $block->escapeHtml($block->getMaxProductPrice()) ?>"
+          data-origin-rewards-base-price="<?= $block->escapeHtml($block->getBaseProductPrice()) ?>"
+          data-default-selected-rewards-product-price-amount="<?= $block->escapeHtml($block->getDefaultSelectedProductPriceAmount())?>"
+          data-product-id="<?= $block->escapeHtml($block->getProductId()) ?>"
+    >
+        <span class="price" style="font-size: 20px;"></span>
+        <img class="points-loader loader" src="<?= $block->escapeUrl($block->getViewFileUrl('images/loader-1.gif')) ?>" alt="Reward Points Loader" style="display: none; width: 25px;">
+    </span>
+
+    <script type="text/x-magento-init">
+    {
+        "[data-role=rewards__product-earn-points]": {
+            "Mirasvit_RewardsCatalog/js/product/earn-points-renderer": {
+                "requestUrl": "<?php /* @noEscape */ echo $block->getPointsRequestUrl() ?>"
+            }
+        }
+    }
+    </script>
+<?php endif; ?>

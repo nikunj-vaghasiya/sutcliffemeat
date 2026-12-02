@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="digital_competition" resource="default" engine="innodb" comment="Competition Table">
+        <column xsi:type="smallint" name="competition_id" unsigned="false" nullable="false" identity="true" comment="Competition ID"/>
+        <column xsi:type="varchar" name="title" nullable="false" length="255" comment="Name"/>
+        <column xsi:type="smallint" name="status" nullable="false" comment="Status"/>
+        <column xsi:type="varchar" name="competition_url" nullable="true" length="255" comment="Competition URL"/>
+        <column xsi:type="text" name="description" nullable="true" comment="Short Desc."/>
+        <column xsi:type="varchar" name="image" nullable="true" length="255" comment="Image"/>
+        <column xsi:type="timestamp" name="created_at" nullable="true" default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <column xsi:type="timestamp" name="updated_at" nullable="true" default="CURRENT_TIMESTAMP" on_update="true" comment="Updated At"/>
+        <!-- <index referenceId="DIGITAL_COMPETITION_NAME" indexType="fulltext">
+            <column name="name"/>
+        </index> -->
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="competition_id"/>
+        </constraint>
+    </table>
+    <table name="digital_competition_store" resource="default" engine="innodb" comment="Competition To Store Linkage Table">
+        <column xsi:type="smallint" name="competition_id" padding="6" unsigned="false" nullable="false" identity="false"
+                comment="Competition Entity ID"/>
+        <column xsi:type="smallint" name="store_id" padding="5" unsigned="true" nullable="false" identity="false"
+                comment="Store ID"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="competition_id"/>
+            <column name="store_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="DIGITAL_COMPETITION_STORE_COMPETITION_ID_DIGITAL_COMPETITION_COMPETITION_ID" table="digital_competition_store" column="competition_id" referenceTable="digital_competition" referenceColumn="competition_id" onDelete="CASCADE"/>
+
+        <constraint xsi:type="foreign" referenceId="DIGITAL_COMPETITION_STORE_STORE_ID_STORE_STORE_ID" table="digital_competition_store" column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+
+        <index referenceId="DIGITAL_COMPETITION_STORE_STORE_ID" indexType="btree">
+            <column name="store_id"/>
+        </index>
+    </table>
+    <table name="digital_competition_entry" resource="default" engine="innodb" comment="Competition Entry Table">
+        <column xsi:type="smallint" name="entry_id" unsigned="false" nullable="false" identity="true" comment="Competition ID"/>
+        <column xsi:type="varchar" name="first_name" nullable="false" length="255" comment="First Name"/>
+        <column xsi:type="varchar" name="last_name" nullable="false" length="255" comment="Last Name"/>
+        <column xsi:type="varchar" name="mobile" nullable="false" length="255" comment="Mobile"/>
+        <column xsi:type="varchar" name="email" nullable="false" length="255" comment="Email Id"/>
+        <column xsi:type="varchar" name="store" nullable="false" length="255" comment="Store"/>
+        <column xsi:type="varchar" name="image" nullable="false" length="255" comment="Image"/>
+        <column xsi:type="text" name="answer" nullable="false" comment="Answer"/>
+        <column xsi:type="varchar" name="competition_name" nullable="false" length="255" comment="Competition Name"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entry_id"/>
+        </constraint>
+    </table>
+</schema>

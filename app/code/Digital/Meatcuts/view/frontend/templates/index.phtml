@@ -1,0 +1,29 @@
+<?php
+$isModuleEnabled = $block->getMeatcutsHelper()->isEnabled();
+$meatcutsHelper = $block->getMeatcutsHelper();
+
+if ($isModuleEnabled) {
+$meatcutsData = $block->getMeatcutsCollections();
+?>
+	<?php if ($meatcutsData->getSize() > 0) { ?>
+		<?= $this->getChildHtml('meatcuts_nav_tabs') ?>
+		<div class="meatcuts-content">
+			<ul>
+				<?php foreach ($meatcutsData as $data) { ?>
+					<li>
+						<div class="meatcuts-contain-wraper">
+							<div class="image">
+								<?php $categoryUrl = $block->getBaseUrl().$data->getUrl(); ?>
+								<a href="<?= $block->escapeUrl($categoryUrl) ?>" title="<?= $block->escapeHtml($data->getName()) ?>">
+									<?php $imageUrl = $meatcutsHelper->getMeatcutsCategoryImage($data->getImage()); ?>
+									<img src="<?= $block->escapeUrl($imageUrl) ?>" alt="<?= $block->escapeHtml($data->getTitle()) ?>" title="<?= $block->escapeHtml($data->getTitle()) ?>" />
+								</a>
+							</div>
+							<h3><?= $block->escapeHtml($data->getName()) ?></h3>
+						</div>
+					</li>
+				<?php } ?>
+			</ul>
+		</div>
+	<?php } ?>
+<?php } ?>

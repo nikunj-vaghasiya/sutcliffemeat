@@ -1,0 +1,13 @@
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="digital_specials">
+        <column xsi:type="int" name="specials_id" padding="10" unsigned="true" identity="true" nullable="false" comment="Specials Id" />
+        <column xsi:type="varchar" name="name" nullable="true" length="255" comment="Specials Name"/>
+        <column xsi:type="varchar" name="image" nullable="true" length="255" comment="Specials Image"/>
+        <column xsi:type="varchar" name="url" nullable="true" length="255" comment="Specials URL"/> 
+        <column xsi:type="smallint" name="sortorder" unsigned="true" nullable="false" comment="Sortorder"/>        
+        <column xsi:type="smallint" name="status" unsigned="true" nullable="false" default="1" comment="Status"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+        <column name="specials_id"/>
+        </constraint>
+    </table>
+</schema>
