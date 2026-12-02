@@ -122,3 +122,5 @@ desktop.ini
 # Temporary files
 *.tmp
 *.swp
+
+pub/error_log
