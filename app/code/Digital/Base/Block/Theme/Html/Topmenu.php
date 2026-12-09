@@ -149,7 +149,7 @@ class Topmenu extends \Magento\Theme\Block\Html\Topmenu{
             if (($childLevel == 1)) {
             if (isset($customAttrData['image']) && $customAttrData['image'] != '') {
                 $html .= '<div class="submenu-img">';
-                $html .= '<img loading="lazy" decoding="async" src="'.$customAttrData['image'].'" alt="'.$this->escapeHtml($this->getCategoryName($child->getId())).'" title="'.$this->escapeHtml($this->getCategoryName($child->getId())).'">';
+                $html .= '<img loading="lazy" width="70" height="70" decoding="async" src="'.$customAttrData['image'].'" alt="'.$this->escapeHtml($this->getCategoryName($child->getId())).'" title="'.$this->escapeHtml($this->getCategoryName($child->getId())).'">';
                 $html .= '</div>';
             }
             }
@@ -196,7 +196,7 @@ class Topmenu extends \Magento\Theme\Block\Html\Topmenu{
             $html .= '<div class="megamenu-block">';
             if (isset($customAttrData['image']) && $customAttrData['image'] != '') {
                 $html .= '<div class="megamenu-img">';
-                $html .= '<img loading="lazy" decoding="async" src="'.$customAttrData['image'].'" alt="'.$this->escapeHtml($this->getCategoryName($child->getId())).'" title="'.$this->escapeHtml($this->getCategoryName($child->getId())).'">';
+                $html .= '<img loading="lazy" width="412" height="270" decoding="async" src="'.$customAttrData['image'].'" alt="'.$this->escapeHtml($this->getCategoryName($child->getId())).'" title="'.$this->escapeHtml($this->getCategoryName($child->getId())).'">';
                 $html .= '</div>';
             }
             if (isset($customAttrData['image_link']) && $customAttrData['image_link'] != '') {

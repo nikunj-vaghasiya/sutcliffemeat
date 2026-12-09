@@ -50,7 +50,7 @@ data-mage-init='{"swiperSlider": {}}'>
                         <?php if ($imageMobileUrl = $block->escapeUrl($banner->getImageMobileUrl())):?>
                             <source srcset="<?= /* @noEscape */ $imageMobileUrl;?>" media="(max-width: 767px)">
                         <?php endif; ?>
-                        <img src="<?= /* @noEscape */ $imageMobileUrl ?: $imageDesktopUrl;?>"
+                        <img width="1920" height="700" src="<?= /* @noEscape */ $imageMobileUrl ?: $imageDesktopUrl;?>"
                              alt="<?= /* @noEscape */ $block->escapeHtml($banner->getTitle() ?: $banner->getName());?>"
                              title="<?= /* @noEscape */ $block->escapeHtml($banner->getTitle());?>"
                              decoding="async"
