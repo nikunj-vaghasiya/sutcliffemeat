@@ -46,3 +46,13 @@ Stack trace:
 Stack trace:
 #0 {main}
   thrown in /home/sutcliffemeatcom/public_html/pub/check_street_line.php on line 4
+[02-Dec-2026 10:36:48 UTC] PHP Warning:  require(/home/sutcliffemeatcom/staging/vendor/composer/../magento/framework/registration.php): Failed to open stream: No such file or directory in /home/sutcliffemeatcom/staging/vendor/composer/autoload_real.php on line 41
+[02-Dec-2026 10:36:48 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/sutcliffemeatcom/staging/vendor/composer/../magento/framework/registration.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/sutcliffemeatcom/staging/vendor/composer/autoload_real.php:41
+Stack trace:
+#0 /home/sutcliffemeatcom/staging/vendor/composer/autoload_real.php(45): {closure}()
+#1 /home/sutcliffemeatcom/staging/vendor/autoload.php(22): ComposerAutoloaderInit7751ed0397e3ca8bd0dbea512a722686::getLoader()
+#2 /home/sutcliffemeatcom/staging/app/autoload.php(51): include('/home/sutcliffe...')
+#3 /home/sutcliffemeatcom/staging/app/bootstrap.php(44): require_once('/home/sutcliffe...')
+#4 /home/sutcliffemeatcom/staging/pub/index.php(17): require('/home/sutcliffe...')
+#5 {main}
+  thrown in /home/sutcliffemeatcom/staging/vendor/composer/autoload_real.php on line 41
