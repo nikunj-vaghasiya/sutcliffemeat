@@ -27,7 +27,7 @@ data-mage-init='{"swiperboxes": {}}'>
                             <?php if ($imageMobileUrl = $boxes->getImageMobileUrl()):?>
                                 <source srcset="<?= /* @noEscape */ $imageMobileUrl;?>" media="(max-width: 767px)">
                             <?php endif; ?>
-                            <img data-lazy="<?= /* @noEscape */ $imageDesktopUrl;?>"
+                            <img width="633" height="400" loading="lazy" data-lazy="<?= /* @noEscape */ $imageDesktopUrl;?>"
                             srcset="<?= /* @noEscape */ $imageDesktopUrl;?>"
                             alt="<?= /* @noEscape */ $boxes->getTitle();?>"
                             title="<?= /* @noEscape */ $boxes->getTitle();?>">
